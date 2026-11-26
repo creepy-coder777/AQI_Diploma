@@ -1,0 +1,92 @@
+{
+  "scope": "city",
+  "time_utc": "2026-11-26T15:57:36.4187297+00:00",
+  "note": "Rebuilt from local inventory after successfully refreshing the 2026 hourly archive.",
+  "files": [
+    {
+      "bytes": 297724,
+      "file": "city_avg_daily.csv",
+      "url": "https://airquality.am/data/city_avg_daily.csv",
+      "status": "existing",
+      "sha256": "4c92bdec2be33815ae62bbb337e51d1dd83908f06968ee866b6a2fe6253fb759"
+    },
+    {
+      "bytes": 2374,
+      "file": "LICENSE.txt",
+      "url": "https://airquality.am/data/LICENSE.txt",
+      "status": "existing",
+      "sha256": "3cbfa990f26df856c6a7d3fff3d1f236e3b0165b1e8257ca0d00f15758754f81"
+    },
+    {
+      "bytes": 6057,
+      "file": "README.txt",
+      "url": "https://airquality.am/data/README.txt",
+      "status": "existing",
+      "sha256": "daa774cbea996a60b99cb3e2bf6885a95ceb9fea0ec6f67daf788b662f922e70"
+    },
+    {
+      "bytes": 152666,
+      "file": "sensors.csv",
+      "url": "https://airquality.am/data/sensors.csv",
+      "status": "existing",
+      "sha256": "da4187ab37198536b448462454d52f51cca5ae6af8c4a123162dde8091489b80"
+    },
+    {
+      "bytes": 380646,
+      "file": "city_avg_hourly/city_avg_hourly_2019.csv",
+      "url": "https://airquality.am/data/city_avg_hourly/city_avg_hourly_2019.csv",
+      "status": "existing",
+      "sha256": "efed6f534cac413380aced77b39529eb8c7935773b7854358c4f21fcb6474103"
+    },
+    {
+      "bytes": 417413,
+      "file": "city_avg_hourly/city_avg_hourly_2020.csv",
+      "url": "https://airquality.am/data/city_avg_hourly/city_avg_hourly_2020.csv",
+      "status": "existing",
+      "sha256": "eaabbdf68fa8f9ea1b9ba06c9a96f04419d5b9085008ef96894f6427d485c860"
+    },
+    {
+      "bytes": 418987,
+      "file": "city_avg_hourly/city_avg_hourly_2021.csv",
+      "url": "https://airquality.am/data/city_avg_hourly/city_avg_hourly_2021.csv",
+      "status": "existing",
+      "sha256": "7d6af0aae5cfa160a1ff3531faef273432402014d811ccdbfcf98794584838c0"
+    },
+    {
+      "bytes": 417359,
+      "file": "city_avg_hourly/city_avg_hourly_2022.csv",
+      "url": "https://airquality.am/data/city_avg_hourly/city_avg_hourly_2022.csv",
+      "status": "existing",
+      "sha256": "ab02f29875c43607ea054cafc78ec2c8bc4b56b13c793a3c1c46fb4611836c21"
+    },
+    {
+      "bytes": 1143243,
+      "file": "city_avg_hourly/city_avg_hourly_2023.csv",
+      "url": "https://airquality.am/data/city_avg_hourly/city_avg_hourly_2023.csv",
+      "status": "existing",
+      "sha256": "a3ee4f6a051688b8959c8a83856e453d7f1a3ed3df651ee7b08dd1ff2034e8ad"
+    },
+    {
+      "bytes": 1195694,
+      "file": "city_avg_hourly/city_avg_hourly_2024.csv",
+      "url": "https://airquality.am/data/city_avg_hourly/city_avg_hourly_2024.csv",
+      "status": "existing",
+      "sha256": "2e4f4b67b04e4873e4ceff223b7dcca4c4047bf406344ea6bba6f14fca4cdb9e"
+    },
+    {
+      "bytes": 1210979,
+      "file": "city_avg_hourly/city_avg_hourly_2025.csv",
+      "url": "https://airquality.am/data/city_avg_hourly/city_avg_hourly_2025.csv",
+      "status": "existing",
+      "sha256": "cf7046b626507f1ab4ca2a50e447b1c20ae1a5a3fe13ff76f7ab80b50b1baaca"
+    },
+    {
+      "bytes": 1093166,
+      "file": "city_avg_hourly/city_avg_hourly_2026.csv",
+      "url": "https://airquality.am/data/city_avg_hourly/city_avg_hourly_2026.csv",
+      "status": "downloaded",
+      "sha256": "59b22fba2628fa9d7fd66cd98a47bc8410df8ba7376eb4e7ae62e7e6dfdd1a0e"
+    }
+  ],
+  "failures": 0
+}

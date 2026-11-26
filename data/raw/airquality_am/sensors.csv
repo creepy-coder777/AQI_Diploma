@@ -1,0 +1,816 @@
+id,station_id,city_slug,district_slug,address_en,title,provider,external_id,sensor_type,latitude,longitude,altitude,first_measurement_time,last_measurement_time,is_suspicious
+2,1,yerevan,nor-nork,Bagrevand,"Engineering City (ArmAqi.org)",sensor_community,80681,SDS011,40.200000,44.582000,1373.10,"2023-06-01 04:00:35","2025-11-11 18:20:18",false
+3,1,yerevan,nor-nork,Bagrevand,"Engineering City (ArmAqi.org)",sensor_community,80682,BME280,40.200000,44.582000,1373.10,"2023-05-08 19:30:46","2025-11-11 18:20:18",false
+4,235,yerevan,arabkir,"Komitas street, 17",,sensor_community,80868,SDS011,40.204000,44.500000,1121.40,"2023-06-01 04:00:00","2026-11-08 17:14:13",false
+5,235,yerevan,arabkir,"Komitas street, 17",,sensor_community,80869,BME280,40.204000,44.500000,1121.40,"2023-05-21 01:00:09","2026-11-08 17:14:12",false
+7,3,yerevan,davtashen,"2nd quarter","Davidashen 2nd block (ArmAqi.org)",sensor_community,82926,SDS011,40.224000,44.492000,1132.30,"2023-09-08 19:59:41","2026-04-04 15:02:52",true
+8,3,yerevan,davtashen,"2nd quarter","Davidashen 2nd block (ArmAqi.org)",sensor_community,82927,BME280,40.224000,44.492000,1132.30,"2023-09-08 19:59:41","2026-04-04 15:02:52",true
+9,4,yerevan,arabkir,"Aygektsi street","Aygektci street (ArmAqi.org)",sensor_community,83115,SDS011,40.206000,44.498000,927.60,"2023-09-25 15:09:48","2025-03-24 21:45:20",false
+10,4,yerevan,arabkir,"Aygektsi street","Aygektci street (ArmAqi.org)",sensor_community,83116,BME280,40.206000,44.498000,927.60,"2023-09-25 15:09:52","2025-03-24 21:45:20",false
+11,19,yerevan,arabkir,"Adonts street","Chekhov street (ArmAqi.org)",sensor_community,83131,SDS011,40.213672,44.523279,1210.30,"2023-09-26 17:12:47","2026-11-08 11:43:24",false
+12,19,yerevan,arabkir,"Adonts street",,sensor_community,83132,BME280,40.213672,44.523279,1210.30,"2023-09-26 17:12:47","2026-11-08 11:43:25",false
+13,6,gyumri,,"Shirakatsi Street","Shirakatsi street (ArmAqi.org)",sensor_community,83495,SDS011,40.794000,43.836000,1552.20,"2023-10-17 18:01:38","2026-11-08 17:13:55",false
+14,6,gyumri,,"Shirakatsi Street","Shirakatsi street (ArmAqi.org)",sensor_community,83496,BME280,40.794000,43.836000,1552.20,"2023-10-17 18:01:39","2026-11-08 17:13:55",false
+15,7,yerevan,arabkir,"st. Hayrik Muradyan","Hayrik Muradyan street (ArmAqi.org)",sensor_community,84319,SDS011,40.203215,44.515569,1162.70,"2023-11-28 13:09:38","2025-11-15 16:35:04",false
+16,7,yerevan,arabkir,"st. Hayrik Muradyan","Hayrik Muradyan street (ArmAqi.org)",sensor_community,84320,BME280,40.203215,44.515569,1162.70,"2023-11-29 10:33:43","2025-11-15 16:35:04",false
+17,8,yerevan,kanaker-zeytun,"Shovroyan street","Shovroyan street (ArmAqi.org)",sensor_community,84664,SDS011,40.200708,44.547009,1259.50,"2023-12-12 14:53:43","2025-08-15 07:15:45",false
+18,8,yerevan,kanaker-zeytun,"Shovroyan street","Shovroyan street (ArmAqi.org)",sensor_community,84665,BME280,40.200708,44.547009,1259.50,"2023-12-12 14:53:44","2025-08-15 07:15:45",true
+19,9,yerevan,kanaker-zeytun,"Hrachya Nersisyan street","Hrachya Nersisyan Street (ArmAqi.org)",sensor_community,84695,SDS011,40.204000,44.532000,1213.10,"2023-12-13 21:58:16","2025-03-15 04:10:56",false
+20,9,yerevan,kanaker-zeytun,"Hrachya Nersisyan street","Hrachya Nersisyan Street (ArmAqi.org)",sensor_community,84696,BME280,40.204000,44.532000,1213.10,"2023-12-13 21:58:16","2025-03-15 04:56:22",false
+21,211,yerevan,arabkir,"Aram Khachaturyan Street","Gevorg Chaush street (ArmAqi.org)",sensor_community,84847,SDS011,40.202596,44.491078,1089.70,"2023-12-21 05:49:13","2026-11-08 17:13:12",false
+22,211,yerevan,arabkir,"Aram Khachaturyan Street","Gevorg Chaush street (ArmAqi.org)",sensor_community,84848,BME280,40.202596,44.491078,1089.70,"2023-12-21 05:49:14","2026-11-08 17:13:12",false
+23,11,yerevan,shengavit,"Garegin Nzhdeh street","Garegin Nzhdeh Street (ArmAqi.org)",sensor_community,85218,SDS011,40.152000,44.490000,927.90,"2024-01-09 21:03:47","2026-11-08 17:13:33",false
+24,12,yerevan,arabkir,"Keru street","Qeri street (ArmAqi.org)",sensor_community,85546,SDS011,40.201493,44.487354,1074.20,"2024-01-22 23:29:25","2025-03-15 04:27:45",false
+25,12,yerevan,arabkir,"Keru street","Qeri street (ArmAqi.org)",sensor_community,85547,BME280,40.201493,44.487354,1074.20,"2024-01-22 23:41:34","2025-03-15 04:27:46",false
+26,275,gyumri,,"Shahumyan Street","Hovhannes Shiraz 1st backstreet (ArmAqi.org)",sensor_community,85809,SDS011,40.796000,43.844000,1552.00,"2024-02-03 12:12:17","2025-11-06 17:35:26",false
+27,14,yerevan,kanaker-zeytun,"Babayan street","Green Green Ecocenter (ArmAqi.org)",sensor_community,86195,SDS011,40.198069,44.520984,1137.10,"2024-02-23 17:24:30","2025-03-15 04:43:13",false
+28,14,yerevan,kanaker-zeytun,"Babayan street","Green Green Ecocenter (ArmAqi.org)",sensor_community,86196,BME280,40.198069,44.520984,1137.10,"2024-02-23 17:34:56","2025-03-15 04:40:20",false
+29,15,vanadzor,,"Nersisyan Lane","Nersisyan lane (ArmAqi.org)",sensor_community,86292,SDS011,40.797236,44.512433,1382.00,"2024-02-28 19:35:25","2026-11-08 17:12:43",false
+30,16,vanadzor,,"Myasnikyan Street","Myasnikyan street (ArmAqi.org)",sensor_community,86333,SDS011,40.802651,44.487345,1367.50,"2024-03-01 22:51:27","2026-11-08 17:14:02",false
+31,16,vanadzor,,"Myasnikyan Street","Myasnikyan street (ArmAqi.org)",sensor_community,86334,BME280,40.802651,44.487345,1367.50,"2024-03-01 22:51:27","2026-11-08 17:14:02",false
+32,17,yerevan,malatia-sebastia,"Sebastia street","Sebastia street (ArmAqi.org)",sensor_community,86420,SDS011,40.188522,44.463030,1013.00,"2024-03-07 16:48:34","2025-04-09 15:57:32",false
+33,17,yerevan,malatia-sebastia,"Sebastia street","Sebastia street (ArmAqi.org)",sensor_community,86421,BME280,40.188522,44.463030,1013.00,"2024-03-07 16:53:24","2025-04-09 15:57:33",false
+34,18,yerevan,kentron,"Adana street","Adana street (ArmAqi.org)",sensor_community,87542,SDS011,40.173888,44.491450,981.40,"2024-05-01 18:27:26","2025-07-31 23:40:43",false
+35,18,yerevan,kentron,"Adana street","Adana street (ArmAqi.org)",sensor_community,87543,BME280,40.173888,44.491450,981.40,"2024-05-01 18:27:28","2025-07-31 23:40:44",false
+36,212,yerevan,arabkir,"Adonts st","Nikoghayos Adonts street (ArmAqi.org)",sensor_community,88230,SDS011,40.213376,44.524329,1211.50,"2024-06-08 18:42:55","2026-11-08 17:12:15",false
+37,212,yerevan,arabkir,"Adonts st","Nikoghayos Adonts street (ArmAqi.org)",sensor_community,88231,BME280,40.213376,44.524329,1211.50,"2024-06-08 18:42:55","2026-11-08 17:12:15",false
+38,20,gyumri,,"Aghasi Khanjyan Street","Khanjyan street (ArmAqi.org)",sensor_community,89708,SDS011,40.806000,43.854000,1563.00,"2024-10-23 14:11:50","2026-11-08 17:11:50",false
+39,21,yerevan,kentron,Kond,"Kond (ArmAqi.org)",sensor_community,90711,SDS011,40.184000,44.504000,1009.00,"2024-12-16 21:46:28","2025-03-15 04:53:55",false
+40,21,yerevan,kentron,Kond,"Kond (ArmAqi.org)",sensor_community,90712,BME280,40.184000,44.504000,1009.00,"2024-12-16 21:46:29","2025-03-15 04:48:06",false
+41,28,yerevan,avan,Kuchak,"1/4 Alma-Ata street, Yerevan, Armenia",clarity,DACWA9824,CLARITY,40.218822,44.576525,,"2024-03-26 04:00:00","2025-11-03 03:00:00",false
+42,29,yerevan,kanaker-zeytun,"Dro street, 13/1","13/1 Dro street, Yerevan, Armenia",clarity,DADDF8497,CLARITY,40.203692,44.540715,,"2024-04-16 18:00:00","2026-11-08 16:00:00",false
+43,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","3 Tsitsernakaberd street, Yerevan, Armenia",clarity,DBJGM2682,CLARITY,40.182333,44.480884,,"2024-06-12 04:00:00","2026-03-16 03:00:00",false
+44,53,yerevan,nork-marash,"Aytsemnik Urartu Street, 82/5","82/5 Aytsemnik Urartu street, Yerevan, Armenia",clarity,DCBEG1774,CLARITY,40.177851,44.542843,,"2024-07-12 17:00:00","2026-09-29 16:00:00",false
+45,43,yerevan,nor-nork,"Nansen Street, 24","24 Nansen street, Yerevan, Armenia",clarity,DCIKP1594,CLARITY,40.197623,44.556469,,"2024-06-18 17:00:00","2026-01-12 17:00:00",true
+46,42,yerevan,malatia-sebastia,"Leningradyan street , 23/18","23/18 Leningradyan street, Yerevan, Armenia",clarity,DCJGV0900,CLARITY,40.189063,44.472001,,"2024-07-08 17:00:00","2026-07-29 20:00:00",false
+47,37,yerevan,arabkir,"Griboyedov street, 17","17 Griboyedov street, Yerevan, Armenia",clarity,DDBZY8999,CLARITY,40.210690,44.513995,,"2024-06-26 16:00:00","2026-09-29 14:00:00",false
+48,38,yerevan,shengavit,"Arshakunyats avenue, 192","192 Arshakunyats street, Yerevan, Armenia",clarity,DDGDP6324,CLARITY,40.144987,44.496617,,"2024-06-06 17:00:00","2025-06-19 16:00:00",false
+49,50,yerevan,kentron,"Edvard Mirzoyan street, 5","5 E.Mirzoyan street, Yerevan, Armenia",clarity,DDGDZ7324,CLARITY,40.196105,44.508530,,"2024-07-05 04:00:00","2026-01-23 07:00:00",false
+50,48,yerevan,ajapnyak,"Lukashina street, 37/47","37/47 Lukashin street, Yerevan, Armenia",clarity,DDKAS9056,CLARITY,40.193658,44.447000,,"2024-06-03 04:00:00","2025-06-23 20:00:00",false
+51,43,yerevan,nor-nork,"Nansen Street, 24","24 Nansen street, Yerevan, Armenia",clarity,DDUGL5981,CLARITY,40.197450,44.557409,,"2024-06-20 04:00:00","2026-01-12 17:00:00",false
+52,44,yerevan,kanaker-zeytun,"David Anhaght street, 25","25 D.Anhaght street, Yerevan, Armenia",clarity,DEEWK1417,CLARITY,40.200003,44.536476,,"2024-03-26 04:00:00","2026-03-17 15:00:00",false
+53,34,yerevan,kentron,"Verin Antarain street, 136/2","136/2 Verin antarayin street, Yerevan, Armenia",clarity,DERNX1436,CLARITY,40.197576,44.511123,,"2024-07-03 16:00:00","2026-07-24 07:00:00",false
+54,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","4 Tsitsernakaberd street, Yerevan, Armenia",clarity,DETFB5758,CLARITY,40.182570,44.481232,,"2024-06-12 04:00:00","2025-12-22 05:00:00",false
+55,50,yerevan,kentron,"Edvard Mirzoyan street, 5","5 E.Mirzoyan street, Yerevan, Armenia",clarity,DGIJE1070,CLARITY,40.196353,44.507888,,"2024-07-05 04:00:00","2025-05-12 06:00:00",false
+56,51,yerevan,davtashen,"1st quarter Davtashen, 61","61 Davtashen 1-st street, Yerevan, Armenia",clarity,DGXRI2364,CLARITY,40.219206,44.486441,,"2024-04-05 04:00:00","2026-08-10 01:00:00",false
+57,36,yerevan,davtashen,"10th street Davtashen, 15/5","15/5 Davtashen 10-th street, Yerevan, Armenia",clarity,DHBVD3360,CLARITY,40.220139,44.483960,,"2024-06-05 21:00:00","2025-06-04 09:00:00",false
+58,31,yerevan,kanaker-zeytun,"Dro street, 22","22 Dro street, Yerevan, Armenia",clarity,DHXDH8620,CLARITY,40.205293,44.544327,,"2024-04-02 16:00:00","2026-11-08 16:00:00",false
+59,51,yerevan,davtashen,"1st quarter Davtashen, 61","61 Davtashen 1-st street, Yerevan, Armenia",clarity,DIDDH8878,CLARITY,40.219126,44.485678,,"2024-04-02 16:00:00","2025-10-31 07:00:00",false
+60,29,yerevan,kanaker-zeytun,"Dro street, 13/1","13/1 Dro street, Yerevan, Armenia",clarity,DIWGN3527,CLARITY,40.203171,44.541504,,"2024-04-16 23:00:00","2026-11-08 16:00:00",false
+61,40,yerevan,arabkir,"Svetlana Grigoryan street, 21","21 S.Grigoryan street, Yerevan, Armenia",clarity,DJBDR9588,CLARITY,40.201274,44.515686,,"2024-06-14 10:00:00","2026-11-08 16:00:00",false
+62,48,yerevan,ajapnyak,"Lukashina street, 37/47","37/47 Lukashin street, Yerevan, Armenia",clarity,DJZDY4081,CLARITY,40.194010,44.446711,,"2024-05-31 09:00:00","2025-06-23 20:00:00",false
+63,40,yerevan,arabkir,"Svetlana Grigoryan street, 21","21 S.Grigoryan street, Yerevan, Armenia",clarity,DKBFQ1957,CLARITY,40.201072,44.515867,,"2024-06-14 10:00:00","2026-11-08 16:00:00",false
+64,52,yerevan,nork-marash,"Garegin Hovsepyan Street, 64/7","64/7 G.Hovsepyan street, Yerevan, Armenia",clarity,DKGCF5916,CLARITY,40.174524,44.535180,,"2024-07-08 17:00:00","2026-11-03 16:00:00",false
+65,45,yerevan,kanaker-zeytun,"Rubinyants street, 27/16","27/16 Rubinyants street, Yerevan, Armenia",clarity,DMHSU5577,CLARITY,40.206480,44.552813,,"2024-06-27 10:00:00","2026-11-08 16:00:00",false
+66,33,yerevan,kentron,"Gevorg Emin street, 6, 12","12 G.Emin street, Yerevan, Armenia",clarity,DMZDT9732,CLARITY,40.194690,44.509668,,"2024-06-25 18:00:00","2025-06-23 20:00:00",false
+67,33,yerevan,kentron,"Gevorg Emin street, 6, 12","12 G.Emin street, Yerevan, Armenia",clarity,DNHWJ9492,CLARITY,40.194414,44.509602,,"2024-06-25 18:00:00","2025-06-23 20:00:00",false
+68,36,yerevan,davtashen,"10th street Davtashen, 15/5","15/5 Davtashen 10-th street, Yerevan, Armenia",clarity,DNNKY6129,CLARITY,40.221115,44.484391,,"2024-06-05 21:00:00","2025-05-11 16:00:00",false
+69,47,yerevan,kentron,"Aram street, 32","32 Aram street, Yerevan, Armenia",clarity,DPHGS0528,CLARITY,40.180954,44.513608,,"2024-07-12 14:00:00","2026-11-08 16:00:00",false
+70,35,yerevan,shengavit,"Garegin Nzhdeh Street, 15/1","15/1 Nzhdeh street, Yerevan, Armenia",clarity,DPRZF2958,CLARITY,40.151925,44.486616,,"2024-06-05 17:00:00","2026-01-12 13:00:00",false
+71,41,yerevan,malatia-sebastia,"Isakov Avenue, 22/1","22/1 Isakov street, Yerevan, Armenia",clarity,DQHQF5746,CLARITY,40.157701,44.461070,,"2024-07-03 11:00:00","2026-08-27 14:00:00",false
+72,31,yerevan,kanaker-zeytun,"Dro street, 22","22 Dro street, Yerevan, Armenia",clarity,DQRWI9606,CLARITY,40.205636,44.544678,,"2024-04-05 04:00:00","2026-11-08 16:00:00",false
+73,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","2 Tsitsernakaberd street, Yerevan, Armenia",clarity,DQXAQ6339,CLARITY,40.181398,44.480768,,"2024-06-12 04:00:00","2026-03-30 08:00:00",false
+74,38,yerevan,shengavit,"Arshakunyats avenue, 192","192 Arshakunyats street, Yerevan, Armenia",clarity,DRCFM5700,CLARITY,40.144860,44.497045,,"2024-06-06 16:00:00","2025-06-19 16:00:00",false
+75,49,yerevan,kanaker-zeytun,"Karapet Ulnetsi street, 45/1","45/1 Ulnetsi street, Yerevan, Armenia",clarity,DRYZY9931,CLARITY,40.202882,44.533607,,"2024-05-13 16:00:00","2025-05-13 13:00:00",false
+76,47,yerevan,kentron,"Aram street, 32","32 Aram street, Yerevan, Armenia",clarity,DTKWP1685,CLARITY,40.181230,44.513889,,"2024-07-12 14:00:00","2026-11-08 16:00:00",false
+77,44,yerevan,kanaker-zeytun,"David Anhaght street, 25","25 D.Anhaght street, Yerevan, Armenia",clarity,DTMAJ8003,CLARITY,40.200325,44.536883,,"2024-03-26 04:00:00","2026-03-17 15:00:00",false
+78,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","1 Tsitsernakaberd street, Yerevan, Armenia",clarity,DTWVL0717,CLARITY,40.181915,44.481152,,"2024-06-11 18:00:00","2026-02-26 20:00:00",false
+79,32,yerevan,shengavit,"Artashat Highway, 101/2","101/2 Artashat street, Yerevan, Armenia",clarity,DTYQT4045,CLARITY,40.109148,44.471665,,"2024-07-12 15:00:00","2025-06-23 20:00:00",false
+80,46,yerevan,shengavit,"Arshakunyats Avenue, 27/3","27/3 Arshakunyats street, Yerevan, Armenia",clarity,DUHPI8625,CLARITY,40.157646,44.504469,,"2024-06-04 01:00:00","2026-11-08 16:00:00",false
+81,42,yerevan,malatia-sebastia,"Leningradyan street , 23/18","23/18 Leningradyan street, Yerevan, Armenia",clarity,DUPKV6193,CLARITY,40.189605,44.471517,,"2024-07-08 15:00:00","2026-11-08 16:00:00",false
+82,46,yerevan,shengavit,"Arshakunyats Avenue, 27/3","27/3 Arshakunyats street, Yerevan, Armenia",clarity,DVBEJ8996,CLARITY,40.157959,44.504909,,"2024-06-03 18:00:00","2026-11-08 16:00:00",false
+83,34,yerevan,kentron,"Verin Antarain street, 136/2","136/2 Verin antarayin street, Yerevan, Armenia",clarity,DVJBD7236,CLARITY,40.198153,44.509898,,"2024-07-05 04:00:00","2026-07-24 07:00:00",false
+84,39,yerevan,nork-marash,"Nork Street, 19","19 Nork street, Yerevan, Armenia",clarity,DVNPH2193,CLARITY,40.191890,44.542738,,"2024-03-21 04:00:00","2025-09-30 16:00:00",false
+85,28,yerevan,avan,Kuchak,"1/4 Alma-Ata street, Yerevan, Armenia",clarity,DVWCH7779,CLARITY,40.219185,44.575643,,"2024-03-26 04:00:00","2025-04-15 06:00:00",false
+86,35,yerevan,shengavit,"Garegin Nzhdeh Street, 15/1","15/1 Nzhdeh street, Yerevan, Armenia",clarity,DWHYR4927,CLARITY,40.151826,44.485872,,"2024-06-05 21:00:00","2026-11-08 16:00:00",false
+87,53,yerevan,nork-marash,"Aytsemnik Urartu Street, 82/5","82/5 Aytsemnik Urartu street, Yerevan, Armenia",clarity,DWVEY0910,CLARITY,40.177916,44.543395,,"2024-07-12 17:00:00","2026-09-29 16:00:00",false
+88,32,yerevan,shengavit,"Artashat Highway, 101/2","101/2 Artashat street, Yerevan, Armenia",clarity,DWXDC2269,CLARITY,40.108538,44.470834,,"2024-07-12 15:00:00","2025-06-23 20:00:00",false
+89,41,yerevan,malatia-sebastia,"Isakov Avenue, 22/1","22/1 Isakov street, Yerevan, Armenia",clarity,DXZFS6100,CLARITY,40.157575,44.459894,,"2024-07-04 04:00:00","2026-08-27 14:00:00",false
+90,37,yerevan,arabkir,"Griboyedov street, 17","17 Griboyedov street, Yerevan, Armenia",clarity,DYTXC0986,CLARITY,40.211421,44.512735,,"2024-06-26 16:00:00","2025-06-23 20:00:00",false
+91,49,yerevan,kanaker-zeytun,"Karapet Ulnetsi street, 45/1","45/1 Ulnetsi street, Yerevan, Armenia",clarity,DZXUU3538,CLARITY,40.202509,44.533042,,"2024-05-13 21:00:00","2025-05-13 16:00:00",false
+92,23,yerevan,,"Zvartnots airport","Yerevan - Isakov",purple_air,23049,PURPLE_AIR,40.162746,44.399690,,"2019-02-06 16:00:00","2024-10-03 13:00:00",false
+93,24,yerevan,ajapnyak,Vahagni,"Yerevan - Vahakni",purple_air,23069,PURPLE_AIR,40.224964,44.451405,,"2019-02-06 14:00:00","2026-09-25 07:46:43",false
+94,183,yerevan,kentron,"Yerevan Downtown","Yerevan - Downtown",purple_air,23077,PURPLE_AIR,40.188520,44.513910,,"2019-02-01 00:00:00","2020-02-06 03:00:00",false
+95,24,yerevan,ajapnyak,Vahagni,"Yerevan - Vahagni",purple_air,48043,PURPLE_AIR,40.219788,44.448303,,"2020-02-06 03:00:00","2026-05-14 00:02:41",false
+96,25,yerevan,kentron,"Lovers' Park","Lover's Park Apartment (balcony)",purple_air,58673,PURPLE_AIR,40.191296,44.505783,,"2020-06-29 22:00:00","2026-11-08 17:13:53",false
+98,26,yerevan,arabkir,"Komitas street","AQI on Komitas by FRANKYANTS.ORG",purple_air,109474,PURPLE_AIR,40.206780,44.518063,,"2024-05-05 15:00:00","2026-04-08 21:02:31",false
+99,27,yerevan,ajapnyak,"Abelyan street","AQI Near Tumo Center by FRANKYANTS.ORG",purple_air,109478,PURPLE_AIR,40.198456,44.477913,,"2021-06-19 00:00:00","2025-08-16 13:12:08",false
+101,52,yerevan,nork-marash,"Garegin Hovsepyan Street, 64/7","64/7 G.Hovsepyan street, Yerevan, Armenia",clarity,DTTNF8055,CLARITY,40.174193,44.535540,,"2024-07-08 17:00:00","2026-11-03 16:00:00",false
+102,13,gyumri,,"Shaginyan Street","next to church (ArmAqi.org)",sensor_community,83835/0,SDS011,40.262000,44.590000,1372.70,"2024-12-07 04:00:24","2026-07-30 03:32:57",true
+103,13,gyumri,,"Shaginyan Street","next to church (ArmAqi.org)",sensor_community,83836/0,BME280,40.262000,44.590000,1372.70,"2024-12-07 04:00:25","2026-07-30 03:32:57",true
+104,35,yerevan,shengavit,"Garegin Nzhdeh Street, 15/1","Գ․ Նժդեհ 15/1",yerevan_gis,DWHYR4927,CLARITY_NODE,40.151826,44.485872,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+109,77,yerevan,nor-nork,"Gyurjyan street, 14/1","Նոր Նորք, Գյուրջյան փողոց 14/1",yerevan_gis,DWLAC2855,CLARITY_NODE,40.187523,44.555965,,"2024-11-25 16:00:00","2026-11-08 17:00:00",true
+110,52,yerevan,nork-marash,"Garegin Hovsepyan Street, 64/7","Գ․Հովսփյան փ․ 64/7",yerevan_gis,DKGCF5916,CLARITY_NODE,40.174524,44.535180,,"2024-11-25 16:00:00","2026-10-16 04:00:00",false
+111,43,yerevan,nor-nork,"Nansen Street, 24","ք. Երևան, Նորք 1-ին զ, Նանսեն 24",yerevan_gis,DCIKP1594,CLARITY_NODE,40.197623,44.556469,,"2024-11-25 16:00:00","2025-04-03 08:00:00",false
+112,76,yerevan,nor-nork,"Tevosyan street, 1/5","ք․ Երևան, Հովհանես Թևոսյան 1/5",yerevan_gis,DSNDV4890,CLARITY_NODE,40.185334,44.572730,,"2024-11-25 16:00:00","2025-10-16 04:00:00",false
+113,43,yerevan,nor-nork,"Nansen Street, 24","Նանսեն 24",yerevan_gis,DDUGL5981,CLARITY_NODE,40.197450,44.557409,,"2024-11-25 16:00:00","2025-12-31 04:00:00",false
+114,52,yerevan,nork-marash,"Garegin Hovsepyan Street, 64/7","Գ․Հովսփյան փ․ 64/7",yerevan_gis,DTTNF8055,CLARITY_NODE,40.174193,44.535540,,"2024-11-25 16:00:00","2026-10-16 04:00:00",false
+115,86,yerevan,arabkir,"Near the Institute of Chemistry","Արղության 10/15 ",yerevan_gis,DISWI5141,CLARITY_NODE,40.213450,44.511689,,"2024-12-06 16:00:00","2025-12-01 22:00:00",false
+116,58,yerevan,nor-nork,"Gyurjyan street, 11/3","ք․ Երևան, Գյուրջյան 11/3",yerevan_gis,DAQTQ5862,CLARITY_NODE,40.192600,44.562380,,"2024-11-25 16:00:00","2025-09-24 10:00:00",false
+117,93,yerevan,kanaker-zeytun,"Zakaria Kanakertsi Street, 141/3","ք․ Երևան, Քանաքեռցու 141/3",yerevan_gis,DENUU9926,CLARITY_NODE,40.229583,44.551058,,"2024-11-25 16:00:00","2025-09-30 20:00:00",false
+118,55,yerevan,nor-nork,"Lvovyan street, 30","ք․ Երևան,   Նոր Նորք Լվովյան փ. 30 հողամաս",yerevan_gis,DSLZB1796,CLARITY_NODE,40.202491,44.559915,,"2024-11-25 16:00:00","2025-08-16 04:00:00",false
+119,76,yerevan,nor-nork,"Tevosyan street, 1/5","ք․ Երևան, Հովհանես Թևոսյան 1/5",yerevan_gis,DQBIN9374,CLARITY_NODE,40.185929,44.572820,,"2024-11-25 16:00:00","2025-10-16 04:00:00",false
+120,28,yerevan,avan,Kuchak,"ք. Երևան, Ալմա-Աթայի փ. հ.1/4",yerevan_gis,DACWA9824,CLARITY_NODE,40.218822,44.576525,,"2024-11-25 16:00:00","2025-11-03 08:00:00",false
+121,93,yerevan,kanaker-zeytun,"Zakaria Kanakertsi Street, 141/3","ք․ Երևան, Քանաքեռցու 141/3",yerevan_gis,DNCFE9588,CLARITY_NODE,40.229327,44.550823,,"2024-11-25 16:00:00","2025-09-30 20:00:00",false
+122,92,yerevan,davtashen,"4th quarter Davtashen, 46/12","Դավթաշեն 4-րդ թաղ․, 46/12",yerevan_gis,DYPCQ7947,CLARITY_NODE,40.228586,44.504157,,"2024-11-25 16:00:00","2026-10-16 04:00:00",true
+123,51,yerevan,davtashen,"1st quarter Davtashen, 61","Դավթաշեն 1-ին թաղամաս 61",yerevan_gis,DGXRI2364,CLARITY_NODE,40.219206,44.486441,,"2024-11-25 16:00:00","2026-08-10 07:00:00",false
+124,28,yerevan,avan,Kuchak,"ք. Երևան, Ալմա-Աթայի փ. հ.1/4",yerevan_gis,DVWCH7779,CLARITY_NODE,40.219185,44.575643,,"2024-11-25 16:00:00","2025-04-15 06:00:00",false
+125,39,yerevan,nork-marash,"Nork Street, 19","ք. Երևան, Նորք 19",yerevan_gis,DVNPH2193,CLARITY_NODE,40.191890,44.542738,,"2024-11-25 16:00:00","2025-09-30 16:00:00",false
+126,36,yerevan,davtashen,"10th street Davtashen, 15/5","ք. Երևան, Դավթաշեն 10-րդ փ. հ.15/5",yerevan_gis,DHBVD3360,CLARITY_NODE,40.220139,44.483960,,"2024-11-25 16:00:00","2025-06-04 09:00:00",false
+127,58,yerevan,nor-nork,"Gyurjyan street, 11/3","ք․ Երևան, Գյուրջյան 11/3",yerevan_gis,DEFCG5828,CLARITY_NODE,40.192589,44.561654,,"2024-11-25 16:00:00","2025-09-24 10:00:00",false
+128,51,yerevan,davtashen,"1st quarter Davtashen, 61","ՀՀ Ք.Երևան,  Դավթաշեն 1-ին թաղամաս 61",yerevan_gis,DIDDH8878,CLARITY_NODE,40.219126,44.485678,,"2024-11-25 16:00:00","2025-10-31 07:00:00",false
+129,75,yerevan,nork-marash,"Norki Ayginer street, 180","ք․ Երևան, Նորքի Այգիներ 180",yerevan_gis,DIMLF2308,CLARITY_NODE,40.183089,44.536401,,"2024-11-25 16:00:00","2025-04-18 16:00:00",false
+130,39,yerevan,nork-marash,"Nork Street, 19","ք. Երևան, Նորք 19",yerevan_gis,DZZRU3761,CLARITY_NODE,40.192033,44.543061,,"2024-11-25 16:00:00","2025-09-15 19:00:00",false
+131,33,yerevan,kentron,"Gevorg Emin street, 6, 12","ք. Երևան, Գևորգ Էմին 12",yerevan_gis,DNHWJ9492,CLARITY_NODE,40.194414,44.509602,,"2024-11-25 16:00:00","2025-06-25 22:00:00",false
+132,48,yerevan,ajapnyak,"Lukashina street, 37/47","ք. Երևան, Ս․ Լուկաշինի 37/47 ",yerevan_gis,DJZDY4081,CLARITY_NODE,40.194010,44.446711,,"2024-11-25 16:00:00","2025-05-15 04:00:00",false
+133,66,yerevan,davtashen,"Pirumyanneri street, 7/6, 13","Փիրումյանների փ. 7/6 ",yerevan_gis,DCRGP4112,CLARITY_NODE,40.220359,44.495534,,"2024-11-25 16:00:00","2026-10-16 04:00:00",false
+134,91,yerevan,davtashen,"Tigran Petrosyan Street, 81/4"," Տ. Պետրոսյան փ. 81/2 ",yerevan_gis,DDXGH4889,CLARITY_NODE,40.226542,44.499558,,"2024-11-25 16:00:00","2026-11-08 17:00:00",true
+135,55,yerevan,nor-nork,"Lvovyan street, 30","ք․ Երևան,   Նոր Նորք Լվովյան փ. 30 հողամաս",yerevan_gis,DABEH2406,CLARITY_NODE,40.202362,44.559832,,"2024-11-25 16:00:00","2025-08-16 04:00:00",false
+136,75,yerevan,nork-marash,"Norki Ayginer street, 180","Նորքի Այգիներ 180",yerevan_gis,DRWQD4757,CLARITY_NODE,40.183095,44.536303,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+137,79,yerevan,kentron,"Verin Antarayin Street, 144, 123/4, 125/4","ք․ Երևան,   Վ․ Անտառային փողոց հ․ 144 հողամաս",yerevan_gis,DLSZB7762,CLARITY_NODE,40.195397,44.513715,,"2024-11-25 16:00:00","2025-08-16 04:00:00",false
+138,66,yerevan,davtashen,"Pirumyanneri street, 7/6, 13","Փիրումյաներ 13",yerevan_gis,DKZZE2240,CLARITY_NODE,40.219682,44.496958,,"2024-11-25 16:00:00","2026-06-16 07:00:00",true
+139,66,yerevan,davtashen,"Pirumyanneri street, 7/6, 13","Փիրումյաներ 13",yerevan_gis,DXUCN3222,CLARITY_NODE,40.219706,44.496090,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+140,67,yerevan,davtashen,"4th quarter Davtashen, 31","ք․ Երևան,   Դավթաշեն Ա.Միկոյան 31",yerevan_gis,DFZDS8491,CLARITY_NODE,40.217598,44.494874,,"2024-11-25 16:00:00","2025-03-04 16:00:00",false
+141,82,yerevan,kanaker-zeytun,"Gogol Street, 24/23","ք․ Երևան, Գոգոլի փ. 24/23",yerevan_gis,DHVQJ4213,CLARITY_NODE,40.197894,44.539424,,"2024-11-25 16:00:00","2025-03-12 08:00:00",false
+142,133,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 9/1","Ծիծեռնակաբերդի խճ. 9/1",yerevan_gis,DAQPW0821,CLARITY_NODE,40.179727,44.484220,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+143,134,yerevan,malatia-sebastia,"Leningradyan street , 19/11","Նոր Արեշի 26-րդ փ 45 շենք",yerevan_gis,DDQBG4377,CLARITY_NODE,40.189968,44.473776,,"2024-12-16 17:00:00","2026-11-08 17:00:00",false
+144,71,yerevan,nor-nork,"David-Bek street, 105","ք․ Երևան,  Դավիթ Բեկի 105",yerevan_gis,DFZMU1615,CLARITY_NODE,40.170107,44.548831,,"2024-11-25 16:00:00","2025-09-11 10:00:00",false
+145,80,yerevan,ajapnyak,"Grigor Hasratyan Street, 19","Գ.Հասրաթյան 19",yerevan_gis,DIUJP5671,CLARITY_NODE,40.195849,44.461971,,"2024-11-25 16:00:00","2026-03-01 04:00:00",false
+146,94,yerevan,avan,"Acharyan Street, 37/1",,yerevan_gis,DTXJI3871,CLARITY_NODE,40.229663,44.556577,,"2024-11-25 16:00:00","2026-10-09 14:00:00",false
+147,91,yerevan,davtashen,"Tigran Petrosyan Street, 81/4","Տ. Պետրոսյան փ. 81/2",yerevan_gis,DZNGH2624,CLARITY_NODE,40.227134,44.498699,,"2024-11-25 16:00:00","2026-06-01 07:00:00",true
+148,45,yerevan,kanaker-zeytun,"Rubinyants street, 27/16","Ռուբինյանց 27/16",yerevan_gis,DVKEQ8487,CLARITY_NODE,40.205870,44.552834,,"2024-11-25 16:00:00","2026-11-08 17:00:00",true
+149,59,yerevan,ajapnyak,"Alabyan street, 20/1","Հալաբյան 20/16",yerevan_gis,DNHUJ4567,CLARITY_NODE,40.201205,44.480282,,"2024-11-25 16:00:00","2026-01-22 07:00:00",false
+150,77,yerevan,nor-nork,"Gyurjyan street, 14/1","Նոր Նորք, Գյուրջյան փողոց 14/1",yerevan_gis,DSMVG0492,CLARITY_NODE,40.187989,44.555432,,"2024-11-25 16:00:00","2026-08-31 07:00:00",false
+151,36,yerevan,davtashen,"10th street Davtashen, 15/5",,yerevan_gis,DNNKY6129,CLARITY_NODE,40.221149,44.484628,,"2024-11-25 16:00:00","2025-05-12 09:00:00",false
+152,90,yerevan,davtashen,"Anastas Mikoyan Street, 107/4","ք․ Երևան,    Ա. Միկոյան փողոց հ․107/4",yerevan_gis,DMPCV1759,CLARITY_NODE,40.224853,44.506273,,"2024-11-25 16:00:00","2025-08-16 04:00:00",false
+153,92,yerevan,davtashen,"4th quarter Davtashen, 46/12","Դավթաշեն 4-րդ թաղ․, 46/12 հողատարածք",yerevan_gis,DXUYC8213,CLARITY_NODE,40.227693,44.503210,,"2024-11-25 16:00:00","2026-07-22 08:00:00",true
+154,53,yerevan,nork-marash,"Aytsemnik Urartu Street, 82/5","Այծեմնիկ Ուրարտուի 82/5",yerevan_gis,DWVEY0910,CLARITY_NODE,40.177916,44.543395,,"2024-11-25 16:00:00","2026-09-18 04:00:00",false
+155,49,yerevan,kanaker-zeytun,"Karapet Ulnetsi street, 45/1","ՀՀ, ք․ Երևան,Կ․ Ուլնեցու 45/1",yerevan_gis,DZXUU3538,CLARITY_NODE,40.202509,44.533042,,"2024-11-25 16:00:00","2025-05-13 16:00:00",false
+156,65,yerevan,kanaker-zeytun,"David Anhaght street, 6","Դավիթ Անհաղթ հ 6",yerevan_gis,DDSJJ2944,CLARITY_NODE,40.201765,44.532603,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+157,67,yerevan,davtashen,"4th quarter Davtashen, 31","ք․ Երևան,   Դավթաշեն Ա.Միկոյան 31",yerevan_gis,DCYBL6171,CLARITY_NODE,40.217109,44.494424,,"2024-11-25 16:00:00","2025-03-04 16:00:00",false
+158,94,yerevan,avan,"Acharyan Street, 37/1","Ավան Աճառյան 37/1",yerevan_gis,DIWVR7506,CLARITY_NODE,40.230070,44.556424,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+159,49,yerevan,kanaker-zeytun,"Karapet Ulnetsi street, 45/1","ՀՀ, ք․ Երևան,Կ․ Ուլնեցու 45/1",yerevan_gis,DRYZY9931,CLARITY_NODE,40.202882,44.533607,,"2024-11-25 16:00:00","2025-05-13 13:00:00",false
+160,85,yerevan,kanaker-zeytun,"Avetis Aharonyan Street, 2","Ահարոնյան 2",yerevan_gis,DSQKF1929,CLARITY_NODE,40.207908,44.532404,,"2024-11-25 16:00:00","2026-09-04 07:00:00",false
+161,66,yerevan,davtashen,"Pirumyanneri street, 7/6, 13","Փիրումյանների փ. 7/6",yerevan_gis,DNLGJ0451,CLARITY_NODE,40.220032,44.496169,,"2024-11-25 16:00:00","2026-10-16 04:00:00",false
+162,134,yerevan,malatia-sebastia,"Leningradyan street , 19/11","Լենինգրադյան փ. 19/11 և 5/4",yerevan_gis,DTQSG9333,CLARITY_NODE,40.189413,44.473470,,"2024-12-16 17:00:00","2026-11-08 17:00:00",false
+163,31,yerevan,kanaker-zeytun,"Dro street, 22","Քանաքեռ-Զեյթուն, Դրոյի փ. հ.22",yerevan_gis,DQRWI9606,CLARITY_NODE,40.205636,44.544678,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+164,59,yerevan,ajapnyak,"Alabyan street, 20/1","Հալաբյան 20/1",yerevan_gis,DAWMP3930,CLARITY_NODE,40.201051,44.479910,,"2024-11-25 16:00:00","2026-02-16 04:00:00",false
+165,85,yerevan,kanaker-zeytun,"Avetis Aharonyan Street, 2","Ահարոնյան 2",yerevan_gis,DPZLU2801,CLARITY_NODE,40.207516,44.532790,,"2024-11-25 16:00:00","2026-09-16 04:00:00",false
+166,29,yerevan,kanaker-zeytun,"Dro street, 13/1","Քանաքեռ-Զեյթուն, Դրոյի փ. հ. 13/1",yerevan_gis,DIWGN3527,CLARITY_NODE,40.203171,44.541504,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+167,44,yerevan,kanaker-zeytun,"David Anhaght street, 25","Դ․ Անհաղթ h․25",yerevan_gis,DEEWK1417,CLARITY_NODE,40.200003,44.536476,,"2024-11-25 16:00:00","2026-03-17 15:00:00",false
+168,71,yerevan,nor-nork,"David-Bek street, 105","ք․ Երևան,  Դավիթ Բեկի 105",yerevan_gis,DYTKG4591,CLARITY_NODE,40.170744,44.548314,,"2024-11-25 16:00:00","2025-11-24 08:00:00",true
+169,45,yerevan,kanaker-zeytun,"Rubinyants street, 27/16","Ռուբինյանց 27/16",yerevan_gis,DMHSU5577,CLARITY_NODE,40.206480,44.552813,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+170,90,yerevan,davtashen,"Anastas Mikoyan Street, 107/4","ք․ Երևան,    Ա. Միկոյան փողոց հ․107/4",yerevan_gis,DJCYX4080,CLARITY_NODE,40.225458,44.506152,,"2024-11-25 16:00:00","2025-08-16 04:00:00",false
+171,42,yerevan,malatia-sebastia,"Leningradyan street , 23/18","Լենինգրադյան 23/18",yerevan_gis,DCJGV0900,CLARITY_NODE,40.189063,44.472001,,"2024-11-25 16:00:00","2026-07-30 10:00:00",false
+172,37,yerevan,arabkir,"Griboyedov street, 17","Գրիբոյեդովի 17",yerevan_gis,DDBZY8999,CLARITY_NODE,40.210690,44.513995,,"2024-11-25 16:00:00","2026-07-01 04:00:00",false
+173,53,yerevan,nork-marash,"Aytsemnik Urartu Street, 82/5","Այծեմնիկ Ուրարտուի 82/5",yerevan_gis,DCBEG1774,CLARITY_NODE,40.177851,44.542843,,"2024-11-25 16:00:00","2026-09-18 04:00:00",false
+174,89,yerevan,avan,"Acharyan Street, 37/41","ք․ Երևան,   Աճառյան փողոց հ․37/41",yerevan_gis,DGWZI3926,CLARITY_NODE,40.220286,44.549814,,"2024-11-25 16:00:00","2025-08-15 04:00:00",false
+175,29,yerevan,kanaker-zeytun,"Dro street, 13/1","Քանաքեռ-Զեյթուն, Դրոյի փ. հ. 13/1",yerevan_gis,DADDF8497,CLARITY_NODE,40.203692,44.540715,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+176,82,yerevan,kanaker-zeytun,"Gogol Street, 24/23","ք․ Երևան, Գոգոլի փ. 24/23",yerevan_gis,DSMWI7337,CLARITY_NODE,40.197735,44.538873,,"2024-11-25 16:00:00","2025-03-12 08:00:00",false
+177,48,yerevan,ajapnyak,"Lukashina street, 37/47","ք. Երևան, Ս․ Լուկաշինի 37/47 ",yerevan_gis,DDKAS9056,CLARITY_NODE,40.193658,44.447000,,"2024-11-25 16:00:00","2025-05-15 04:00:00",false
+178,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","Ծիծեռնակաբերդի խճ - 4",yerevan_gis,DETFB5758,CLARITY_NODE,40.182570,44.481232,,"2024-11-25 16:00:00","2025-12-22 05:00:00",false
+179,40,yerevan,arabkir,"Svetlana Grigoryan street, 21","Հ. Էմինի փ. 1-ին նրբ. 23 ",yerevan_gis,DKBFQ1957,CLARITY_NODE,40.201072,44.515867,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+180,65,yerevan,kanaker-zeytun,"David Anhaght street, 6","Դավիթ Անհաղթ հ 6",yerevan_gis,DCPBL5466,CLARITY_NODE,40.201018,44.532340,,"2024-11-25 16:00:00","2026-11-08 17:00:00",true
+181,89,yerevan,avan,"Acharyan Street, 37/41","ք․ Երևան,   Աճառյան փողոց հ․37/41",yerevan_gis,DHEYY9062,CLARITY_NODE,40.220339,44.550733,,"2024-11-25 16:00:00","2025-08-15 04:00:00",false
+182,56,yerevan,kentron,"Paronyan street, 15/5","ք․ Երևան,  Պարոնյան 15/5",yerevan_gis,DKDPZ6762,CLARITY_NODE,40.179120,44.499216,,"2024-11-25 16:00:00","2025-05-05 10:00:00",false
+183,246,yerevan,arabkir,"17 Hrachya Tamrazyan Street",,yerevan_gis,DQPEE8209,CLARITY_NODE,40.201929,44.508619,,"2024-11-25 16:00:00","2026-03-16 04:00:00",false
+184,42,yerevan,malatia-sebastia,"Leningradyan street , 23/18","Լենինգրադյան 23/18",yerevan_gis,DUPKV6193,CLARITY_NODE,40.189605,44.471517,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+185,86,yerevan,arabkir,"Near the Institute of Chemistry","Արղության 10/15 ",yerevan_gis,DCZEG8644,CLARITY_NODE,40.212904,44.512271,,"2024-12-06 16:00:00","2025-12-01 22:00:00",false
+186,31,yerevan,kanaker-zeytun,"Dro street, 22","Քանաքեռ-Զեյթուն, Դրոյի փ. հ.22",yerevan_gis,DHXDH8620,CLARITY_NODE,40.205293,44.544327,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+187,74,yerevan,kentron,"Manuk Abeghyan street, 5","Մանուկ Աբեղյան 5 տուն",yerevan_gis,DMDLV0980,CLARITY_NODE,40.178973,44.525809,,"2024-11-25 16:00:00","2026-03-01 04:00:00",false
+188,87,yerevan,arabkir,"Adonts Street, 19/4","ք․ Երևան, Ն. Ադոնցի փողոց 19/4",yerevan_gis,DXAXN2259,CLARITY_NODE,40.213219,44.518443,,"2024-11-25 16:00:00","2025-11-07 12:00:00",false
+189,78,yerevan,arabkir,"Orbeli Brothers Street, 23","Օրբելի 23",yerevan_gis,DPRGK2893,CLARITY_NODE,40.193519,44.493397,,"2024-11-25 16:00:00","2026-10-01 04:00:00",true
+190,44,yerevan,kanaker-zeytun,"David Anhaght street, 25","Դ․ Անհաղթ h․25",yerevan_gis,DTMAJ8003,CLARITY_NODE,40.200325,44.536883,,"2024-11-25 16:00:00","2026-03-17 15:00:00",false
+191,34,yerevan,kentron,"Verin Antarain street, 136/2","Վերին Անտառային փ. 136/2",yerevan_gis,DERNX1436,CLARITY_NODE,40.197576,44.511123,,"2024-11-25 16:00:00","2026-07-16 04:00:00",false
+192,80,yerevan,ajapnyak,"Grigor Hasratyan Street, 19","Գ.Հասրաթյան 19",yerevan_gis,DXRLZ6994,CLARITY_NODE,40.195894,44.462050,,"2024-11-25 16:00:00","2026-03-01 04:00:00",false
+193,88,yerevan,arabkir,"Khapantsyan Street, 4/9",,yerevan_gis,DWACB2584,CLARITY_NODE,40.215990,44.522588,,"2024-11-25 16:00:00","2025-08-20 08:00:00",false
+194,88,yerevan,arabkir,"Khapantsyan Street, 4/9","ք․ Երևան, Ղափանցյան 4/9",yerevan_gis,DKIVN4006,CLARITY_NODE,40.216414,44.522480,,"2024-11-25 16:00:00","2025-09-30 17:00:00",false
+195,246,yerevan,arabkir,"17 Hrachya Tamrazyan Street","ք․ Երևան, Ռ. Սևակի փ. 30/32",yerevan_gis,DSBTZ4028,CLARITY_NODE,40.201985,44.508868,,"2024-11-25 16:00:00","2025-09-24 10:00:00",false
+196,79,yerevan,kentron,"Verin Antarayin Street, 144, 123/4, 125/4","Վ.Անտառային փ.123/4և 125/4  հողամաս",yerevan_gis,DWAXX3582,CLARITY_NODE,40.195678,44.512276,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+197,79,yerevan,kentron,"Verin Antarayin Street, 144, 123/4, 125/4","ք․ Երևան,   Վ․ Անտառային փողոց հ․ 144 հողամաս",yerevan_gis,DFJYG7679,CLARITY_NODE,40.194974,44.513207,,"2024-11-25 16:00:00","2025-08-16 04:00:00",false
+198,83,yerevan,arabkir,"Maro Margaryan Street, 7","Մարո Մարգարյան 7",yerevan_gis,DSCBJ3306,CLARITY_NODE,40.199928,44.509661,,"2024-11-25 16:00:00","2026-11-08 17:00:00",true
+199,40,yerevan,arabkir,"Svetlana Grigoryan street, 21","Հ. Էմինի փ. 1-ին նրբ. 23 ",yerevan_gis,DJBDR9588,CLARITY_NODE,40.201274,44.515686,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+200,34,yerevan,kentron,"Verin Antarain street, 136/2","Վերին Անտառային փ. 136/2",yerevan_gis,DVJBD7236,CLARITY_NODE,40.198153,44.509898,,"2024-11-25 16:00:00","2026-07-16 04:00:00",false
+201,81,yerevan,kentron,"Verin Antarayin Street, 146/7","ք․ Երևան, Վերին Անտառային 146/7",yerevan_gis,DEBKM2841,CLARITY_NODE,40.196947,44.511526,,"2024-11-25 16:00:00","2025-08-25 10:00:00",false
+202,73,yerevan,kentron,"Sergey Parajanov street, 8","Ս. Փարաջանովի փ. 8 ",yerevan_gis,DSQLJ6398,CLARITY_NODE,40.178361,44.500135,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+203,74,yerevan,kentron,"Manuk Abeghyan street, 5","Մանուկ Աբեղյան 5 տուն",yerevan_gis,DZCIN9955,CLARITY_NODE,40.179055,44.525881,,"2024-11-25 16:00:00","2026-03-01 04:00:00",false
+204,87,yerevan,arabkir,"Adonts Street, 19/4","Ն. Ադոնցի փողոց 19/4",yerevan_gis,DEARB6557,CLARITY_NODE,40.213233,44.518601,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+205,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","Ծիծեռնակաբերդի խճ - 3",yerevan_gis,DBJGM2682,CLARITY_NODE,40.182333,44.480884,,"2024-11-25 16:00:00","2026-03-16 07:00:00",false
+206,50,yerevan,kentron,"Edvard Mirzoyan street, 5","ք․Երևան, Էդվարդ Միրզոյան 5",yerevan_gis,DGIJE1070,CLARITY_NODE,40.196353,44.507888,,"2024-11-25 16:00:00","2025-05-12 09:00:00",false
+207,251,yerevan,kentron,"Antarayin Street, 154-156","Անտառային 154-156 ",yerevan_gis,DHMZP2748,CLARITY_NODE,40.193874,44.510538,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+208,33,yerevan,kentron,"Gevorg Emin street, 6, 12","ք. Երևան, Գևորգ Էմին 12",yerevan_gis,DMZDT9732,CLARITY_NODE,40.193993,44.509110,,"2024-11-25 16:00:00","2025-06-25 14:00:00",false
+209,50,yerevan,kentron,"Edvard Mirzoyan street, 5","Էդվարդ Միրզոյան 5 ",yerevan_gis,DDGDZ7324,CLARITY_NODE,40.196105,44.508530,,"2024-11-25 16:00:00","2026-01-16 04:00:00",false
+210,81,yerevan,kentron,"Verin Antarayin Street, 146/7","ք․ Երևան, Վերին Անտառային 146/7",yerevan_gis,DXIFK4964,CLARITY_NODE,40.196616,44.511492,,"2024-11-25 16:00:00","2025-08-25 10:00:00",false
+211,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4",,yerevan_gis,DQXAQ6339,CLARITY_NODE,40.181398,44.480768,,"2024-11-25 16:00:00","2026-03-30 10:00:00",false
+212,33,yerevan,kentron,"Gevorg Emin street, 6, 12","Գևորգ Էմինի փողոց 6 ",yerevan_gis,DEHYR2941,CLARITY_NODE,40.194708,44.509532,,"2024-11-25 16:00:00","2026-03-31 04:00:00",true
+213,83,yerevan,arabkir,"Maro Margaryan Street, 7","Մարո Մարգարյան 7",yerevan_gis,DDDXI1494,CLARITY_NODE,40.199584,44.509644,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+214,61,yerevan,kentron,"Derenik Demirchyan street, 20-22","Դ.Դեմիրճյան փողոց 20-22    ",yerevan_gis,DZVAY7205,CLARITY_NODE,40.188695,44.507454,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+215,37,yerevan,arabkir,"Griboyedov street, 17","ք. Երևան, Գրիբոյեդովի 17",yerevan_gis,DYTXC0986,CLARITY_NODE,40.211421,44.512735,,"2024-11-25 16:00:00","2025-07-21 07:00:00",false
+216,61,yerevan,kentron,"Derenik Demirchyan street, 20-22","Դ.Դեմիրճյան փողոց 20-22    ",yerevan_gis,DBTIH2735,CLARITY_NODE,40.188680,44.506769,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+217,79,yerevan,kentron,"Verin Antarayin Street, 144, 123/4, 125/4","Վ.Անտառային փ.123/4և 125/4  հողամաս",yerevan_gis,DZUYW6771,CLARITY_NODE,40.195330,44.512448,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+218,245,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 11/1","Ծիծեռնակաբերդի խճղ., 11/1",yerevan_gis,DBUSN1566,CLARITY_NODE,40.181138,44.482055,,"2024-11-25 16:00:00","2025-12-16 09:00:00",false
+219,33,yerevan,kentron,"Gevorg Emin street, 6, 12","Գևորգ Էմինի փողոց 6",yerevan_gis,DQQZR9142,CLARITY_NODE,40.194601,44.509852,,"2024-11-25 16:00:00","2026-03-31 04:00:00",false
+220,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","Ծիծեռնակաբերդի խճ - 1",yerevan_gis,DTWVL0717,CLARITY_NODE,40.181915,44.481152,,"2024-11-25 16:00:00","2026-02-26 20:00:00",false
+221,251,yerevan,kentron,"Antarayin Street, 154-156","ք․ Երևան, Անտառային 154-156",yerevan_gis,DPTBQ0362,CLARITY_NODE,40.193620,44.510298,,"2024-11-25 16:00:00","2025-10-07 07:00:00",false
+222,250,yerevan,kentron,"Antarayin Street, 164/2","Անտառային 164/2",yerevan_gis,DBPRG2226,CLARITY_NODE,40.194212,44.508743,,"2024-11-25 16:00:00","2026-08-16 04:00:00",false
+223,133,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 9/1","ք․ Երևան,   Ծիծեռնակաբերդի խճ. 9/1",yerevan_gis,DEJPA4447,CLARITY_NODE,40.179791,44.484947,,"2024-11-25 16:00:00","2025-06-17 10:00:00",false
+224,72,yerevan,kentron,"Khanjyan street, 7/2","Խանջյան 7/2",yerevan_gis,DGZPK5230,CLARITY_NODE,40.174033,44.516316,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+225,248,yerevan,kentron,"Rafael Israelyan Street, 41","Իսրայելյան 41",yerevan_gis,DPPJN2027,CLARITY_NODE,40.178392,44.501001,,"2024-11-27 17:00:00","2026-11-08 17:00:00",false
+226,246,yerevan,arabkir,"17 Hrachya Tamrazyan Street",,yerevan_gis,DIGQF0442,CLARITY_NODE,40.202092,44.508796,,"2024-11-25 16:00:00","2026-03-16 04:00:00",false
+227,250,yerevan,kentron,"Antarayin Street, 164/2","Անտառային 164/2",yerevan_gis,DJEHP7348,CLARITY_NODE,40.194102,44.508729,,"2024-11-25 16:00:00","2026-08-16 04:00:00",false
+228,78,yerevan,arabkir,"Orbeli Brothers Street, 23","Օրբելի 23",yerevan_gis,DZRTD4449,CLARITY_NODE,40.192768,44.496073,,"2024-11-25 16:00:00","2026-10-01 04:00:00",false
+229,47,yerevan,kentron,"Aram street, 32","Արամի 32",yerevan_gis,DTKWP1685,CLARITY_NODE,40.181230,44.513889,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+230,72,yerevan,kentron,"Khanjyan street, 7/2","Խանջյան 7/2",yerevan_gis,DRSDU7948,CLARITY_NODE,40.174163,44.516232,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+231,246,yerevan,arabkir,"17 Hrachya Tamrazyan Street","ք․ Երևան, Ռ. Սևակի փ. 30/32",yerevan_gis,DVCPY4588,CLARITY_NODE,40.201658,44.508831,,"2024-11-25 16:00:00","2025-09-24 10:00:00",false
+232,73,yerevan,kentron,"Sergey Parajanov street, 8","Ս. Փարաջանովի փ. 8 ",yerevan_gis,DKLLG7097,CLARITY_NODE,40.177913,44.500317,,"2024-11-25 16:00:00","2026-11-08 17:00:00",true
+233,135,yerevan,kentron,"Tigran Mets avenue, 15","Կենտրոն վարչական շրջան, 33-րդ,թաղամաս, լոտեր՝ 10-11-12",yerevan_gis,DJIGQ6663,CLARITY_NODE,40.174953,44.514403,,"2024-12-12 12:00:00","2026-11-08 17:00:00",false
+234,56,yerevan,kentron,"Paronyan street, 15/5","Պարոնյան 15/5",yerevan_gis,DALJL4933,CLARITY_NODE,40.180281,44.499183,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+235,248,yerevan,kentron,"Rafael Israelyan Street, 41","Իսրայելյան 41",yerevan_gis,DQRXZ7486,CLARITY_NODE,40.178387,44.501193,,"2024-11-27 17:00:00","2026-11-08 17:00:00",false
+236,47,yerevan,kentron,"Aram street, 32","Արամի 32",yerevan_gis,DPHGS0528,CLARITY_NODE,40.180954,44.513608,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+237,135,yerevan,kentron,"Tigran Mets avenue, 15","Կենտրոն վարչական շրջան, 33-րդ,թաղամաս, լոտեր՝ 10-11-12",yerevan_gis,DQXUC3608,CLARITY_NODE,40.174153,44.514431,,"2024-12-12 12:00:00","2026-11-08 17:00:00",false
+238,68,yerevan,shengavit,"Frunze street, 10/4","ք․ Երևան, Մ․ Ֆրունզեի 10/4",yerevan_gis,DNILK5927,CLARITY_NODE,40.148484,44.493498,,"2024-11-25 16:00:00","2025-07-01 04:00:00",false
+239,64,yerevan,kentron,"Arshakunyats avenue, 9/2","Սիլիկյան թաղամաս, 12-րդ փողոց, 84 հողամաս",yerevan_gis,DFJWB2382,CLARITY_NODE,40.166703,44.506554,,"2024-11-25 16:00:00","2026-07-01 14:00:00",false
+240,38,yerevan,shengavit,"Arshakunyats avenue, 192","ք․ Երևան, Արշակունյաց պողոտա 192",yerevan_gis,DDGDP6324,CLARITY_NODE,40.144987,44.496617,,"2024-11-25 16:00:00","2025-06-15 04:00:00",false
+241,244,yerevan,shengavit,"Arshakunyats Avenue, 33/2","ք․ Երևան, Արշակունյաց 33 ,33/2",yerevan_gis,DDYQM1120,CLARITY_NODE,40.157477,44.503175,,"2024-11-25 16:00:00","2025-09-30 20:00:00",false
+242,46,yerevan,shengavit,"Arshakunyats Avenue, 27/3","Արշակունյաց 27/3",yerevan_gis,DUHPI8625,CLARITY_NODE,40.157646,44.504469,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+243,64,yerevan,kentron,"Arshakunyats avenue, 9/2","Սիլիկյան թաղամաս, 12-րդ փողոց, 84 հողամաս",yerevan_gis,DCECC3579,CLARITY_NODE,40.166690,44.508234,,"2024-11-25 16:00:00","2026-07-01 14:00:00",false
+244,243,yerevan,kentron,"Arshakunyats avenue, 11/4","ք․ Երևան, Արշակունյաց 11/4",yerevan_gis,DFXCV9419,CLARITY_NODE,40.167501,44.507287,,"2024-11-25 16:00:00","2025-10-01 00:00:00",false
+245,244,yerevan,shengavit,"Arshakunyats Avenue, 33/2","ք․ Երևան, Արշակունյաց 33 ,33/2",yerevan_gis,DDQBM5249,CLARITY_NODE,40.158154,44.502631,,"2024-11-25 16:00:00","2025-09-30 20:00:00",false
+246,243,yerevan,kentron,"Arshakunyats avenue, 11/4","ք․ Երևան, Արշակունյաց 11/4",yerevan_gis,DFRAH8659,CLARITY_NODE,40.166701,44.506045,,"2024-11-25 16:00:00","2025-10-01 00:00:00",false
+247,38,yerevan,shengavit,"Arshakunyats avenue, 192","ք․ Երևան, Արշակունյաց պողոտա 192",yerevan_gis,DRCFM5700,CLARITY_NODE,40.144860,44.497045,,"2024-11-25 16:00:00","2025-06-15 04:00:00",false
+248,41,yerevan,malatia-sebastia,"Isakov Avenue, 22/1","Իսակովի 22/1",yerevan_gis,DXZFS6100,CLARITY_NODE,40.157575,44.459894,,"2024-11-25 16:00:00","2026-08-01 04:00:00",false
+249,46,yerevan,shengavit,"Arshakunyats Avenue, 27/3","Արշակունյաց 27/3",yerevan_gis,DVBEJ8996,CLARITY_NODE,40.157959,44.504909,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+250,41,yerevan,malatia-sebastia,"Isakov Avenue, 22/1","Իսակովի 22/1",yerevan_gis,DQHQF5746,CLARITY_NODE,40.157701,44.461070,,"2024-11-25 16:00:00","2026-08-01 04:00:00",false
+251,68,yerevan,shengavit,"Frunze street, 10/4","ք․ Երևան, Մ․ Ֆրունզեի 10/4",yerevan_gis,DGMHN9316,CLARITY_NODE,40.148754,44.493423,,"2024-11-25 16:00:00","2025-06-30 04:00:00",false
+252,62,yerevan,shengavit,"Hayk Hovsepyan street, 31","ք․ Երևան, Հ.Հովսեփյան 31",yerevan_gis,DVDGW3773,CLARITY_NODE,40.147822,44.480929,,"2024-11-25 16:00:00","2025-05-19 08:00:00",false
+253,70,yerevan,malatia-sebastia,"Zoravar Andranik street, 121/6","ք․ Երևան, Զորավար Անդրանիկի փ․ 121/6",yerevan_gis,DNJML2195,CLARITY_NODE,40.166821,44.446097,,"2024-11-25 16:00:00","2025-10-13 13:00:00",false
+254,35,yerevan,shengavit,"Garegin Nzhdeh Street, 15/1","ք․Երևան, Գ․ Նժդեհ 15/1",yerevan_gis,DPRZF2958,CLARITY_NODE,40.151925,44.486616,,"2024-11-25 16:00:00","2026-01-12 13:00:00",false
+255,70,yerevan,malatia-sebastia,"Zoravar Andranik street, 121/6","ք․ Երևան, Զորավար Անդրանիկի փ․ 121/6",yerevan_gis,DDZLB1609,CLARITY_NODE,40.166857,44.446470,,"2024-11-25 16:00:00","2025-10-13 13:00:00",false
+256,32,yerevan,shengavit,"Artashat Highway, 101/2","ք․ Երևան, Արտաշատի խճ․101/2",yerevan_gis,DWXDC2269,CLARITY_NODE,40.108538,44.470834,,"2024-11-25 16:00:00","2025-07-11 17:00:00",false
+257,62,yerevan,shengavit,"Hayk Hovsepyan street, 31","Հ.Հովսեփյան 31",yerevan_gis,DBTYK4585,CLARITY_NODE,40.147693,44.479588,,"2024-11-25 16:00:00","2026-11-08 17:00:00",false
+258,32,yerevan,shengavit,"Artashat Highway, 101/2","ք․ Երևան, Արտաշատի խճ․101/2",yerevan_gis,DTYQT4045,CLARITY_NODE,40.109151,44.471606,,"2024-11-25 16:00:00","2025-07-11 17:00:00",false
+259,95,yerevan,arabkir,"Khapantsyan street, 13","ք. Երևան, Տիգրան Պետրոսյան 31/12",yerevan_gis,DTMXP9985,CLARITY_NODE,40.217206,44.520681,,"2024-12-25 13:00:00","2025-10-16 08:00:00",false
+260,95,yerevan,arabkir,"Khapantsyan street, 13","ք. Երևան, Տիգրան Պետրոսյան 31/12",yerevan_gis,DGIPP3404,CLARITY_NODE,40.216703,44.520668,,"2024-12-25 13:00:00","2025-10-16 11:00:00",false
+261,96,yerevan,kentron,"Khorenatsi street","English Park (ArmAqi.org)",sensor_community,90849,SDS011,40.174000,44.510000,973.30,"2024-12-27 18:41:08","2025-11-21 12:07:39",false
+262,97,yerevan,kentron,"Tsaturyan street","Tsaturyan street (ArmAqi.org)",sensor_community,90858,SDS011,40.162000,44.518000,976.90,"2024-12-28 01:58:23","2025-02-23 17:02:42",false
+263,97,yerevan,kentron,"Tsaturyan street","Tsaturyan street (ArmAqi.org)",sensor_community,90859,BME280,40.162000,44.518000,976.90,"2024-12-28 01:58:23","2025-02-23 17:02:43",false
+264,98,yerevan,kanaker-zeytun,"Surenyan street","Surenyan st (ArmAqi.org)",sensor_community,90872,SDS011,40.203489,44.526290,1191.50,"2024-12-28 21:37:16","2026-06-25 18:19:05",false
+265,99,yerevan,erebuni,"Glinka street","Glinki st (ArmAqi.org)",sensor_community,90874,SDS011,40.160000,44.512000,961.00,"2024-12-28 22:35:24","2026-11-07 03:57:55",true
+266,99,yerevan,erebuni,"Glinka street","Glinki st (ArmAqi.org)",sensor_community,90875,BME280,40.160000,44.512000,961.00,"2024-12-28 22:35:25","2026-11-07 03:57:56",true
+267,98,yerevan,kanaker-zeytun,"Surenyan street","Surenyan st (ArmAqi.org)",sensor_community,90873,BME280,40.203489,44.526290,1191.50,"2024-12-29 16:05:01","2026-06-25 18:19:05",false
+268,100,yerevan,nor-nork,"Ashot Hovhannisyan street, 21","ք. Երևան, Աշոտ Հովհաննիսյան 21",yerevan_gis,DPWHJ0148,CLARITY_NODE,40.192423,44.575337,,"2024-12-30 12:00:00","2025-08-11 03:00:00",false
+270,58,yerevan,nor-nork,"Gyurjyan street, 11/3",Magas,clarity,DAQTQ5862,CLARITY,40.192600,44.562380,,"2024-09-19 10:00:00","2025-09-24 10:00:00",false
+271,67,yerevan,davtashen,"4th quarter Davtashen, 31","Yeghvard Hwy",clarity,DCYBL6171,CLARITY,40.217109,44.494424,,"2024-08-09 16:00:00","2025-03-04 16:00:00",false
+272,86,yerevan,arabkir,"Near the Institute of Chemistry",Armstory,clarity,DCZEG8644,CLARITY,40.212904,44.512271,,"2024-12-06 16:00:00","2025-12-15 11:00:00",false
+273,70,yerevan,malatia-sebastia,"Zoravar Andranik street, 121/6","Arm construct",clarity,DDZLB1609,CLARITY,40.166857,44.446470,,"2024-08-15 09:00:00","2025-10-13 13:00:00",false
+274,67,yerevan,davtashen,"4th quarter Davtashen, 31","Yeghvard Hwy",clarity,DFZDS8491,CLARITY,40.217598,44.494874,,"2024-08-09 16:00:00","2025-03-04 16:00:00",false
+275,75,yerevan,nork-marash,"Norki Ayginer street, 180",Technotun,clarity,DIMLF2308,CLARITY,40.183089,44.536401,,"2024-09-06 17:00:00","2025-04-18 01:00:00",false
+276,86,yerevan,arabkir,"Near the Institute of Chemistry",Armstory,clarity,DISWI5141,CLARITY,40.213450,44.511689,,"2024-12-06 16:00:00","2025-12-15 11:00:00",false
+277,94,yerevan,avan,"Acharyan Street, 37/1","Hrach ev Ruben",clarity,DIWVR7506,CLARITY,40.230070,44.556424,,"2024-08-30 09:00:00","2026-11-08 16:00:00",false
+278,90,yerevan,davtashen,"Anastas Mikoyan Street, 107/4","Yeghvard Hwy",clarity,DJCYX4080,CLARITY,40.225458,44.506152,,"2024-08-06 16:00:00","2025-09-18 11:00:00",false
+279,250,yerevan,kentron,"Antarayin Street, 164/2","Harutyun Margaryan",clarity,DJEHP7348,CLARITY,40.194102,44.508729,,"2024-08-06 10:00:00","2026-09-14 13:00:00",false
+280,66,yerevan,davtashen,"Pirumyanneri street, 7/6, 13",Pars,clarity,DKZZE2240,CLARITY,40.219682,44.496958,,"2024-07-25 16:00:00","2026-06-15 23:00:00",false
+281,90,yerevan,davtashen,"Anastas Mikoyan Street, 107/4","Yeghvard Hwy",clarity,DMPCV1759,CLARITY,40.224853,44.506273,,"2024-08-06 16:00:00","2025-09-18 11:00:00",false
+282,66,yerevan,davtashen,"Pirumyanneri street, 7/6, 13"," Pirumyanshin",clarity,DNLGJ0451,CLARITY,40.220032,44.496169,,"2024-10-15 11:00:00","2026-11-08 16:00:00",false
+283,92,yerevan,davtashen,"4th quarter Davtashen, 46/12",Pavilion,clarity,DXUYC8213,CLARITY,40.227693,44.503210,,"2024-10-02 10:00:00","2026-07-16 16:00:00",false
+284,92,yerevan,davtashen,"4th quarter Davtashen, 46/12",Pavilion,clarity,DYPCQ7947,CLARITY,40.228586,44.504157,,"2024-10-02 10:00:00","2026-11-03 14:00:00",true
+285,91,yerevan,davtashen,"Tigran Petrosyan Street, 81/4","Crowd effort development",clarity,DZNGH2624,CLARITY,40.227134,44.498699,,"2024-09-25 10:00:00","2026-06-01 00:00:00",true
+286,79,yerevan,kentron,"Verin Antarayin Street, 144, 123/4, 125/4","Park residence",clarity,DZUYW6771,CLARITY,40.195330,44.512448,,"2024-08-06 15:00:00","2026-11-08 16:00:00",false
+287,101,hrazdan,,"7-th st.","Раздан (ArmAQI.org)",sensor_community,91030,SDS011,40.552000,44.758000,1713.10,"2025-01-06 11:24:19","2026-06-13 12:51:05",false
+288,102,yerevan,kentron,"Tairov street",Yerevan,purple_air,255131,PURPLE_AIR,40.172375,44.496975,,"2025-01-09 23:14:21","2026-03-06 09:44:24",false
+289,100,yerevan,nor-nork,"Ashot Hovhannisyan street, 21","Աշոտ Հովհաննիսյան 21 ",yerevan_gis,DQYBQ6469,CLARITY_NODE,40.193365,44.574050,,"2025-01-10 12:00:00","2026-11-08 17:00:00",false
+290,275,gyumri,,"Shahumyan Street","Hovhannes Shiraz 1st backstreet (ArmAqi.org)",sensor_community,85810,BME280,40.796000,43.844000,1552.00,"2025-01-13 16:00:55","2025-11-06 17:35:26",false
+291,20,gyumri,,"Aghasi Khanjyan Street","Khanjyan street (ArmAqi.org)",sensor_community,89709,BME280,40.806000,43.854000,1563.00,"2025-01-13 16:01:17","2026-11-08 17:11:50",false
+292,101,hrazdan,,"7-th st.","Раздан (ArmAQI.org)",sensor_community,91031,BME280,40.552000,44.758000,1713.10,"2025-01-13 15:59:48","2026-06-13 12:04:24",false
+293,15,vanadzor,,"Nersisyan Lane","Nersisyan lane (ArmAqi.org)",sensor_community,86293,BME280,40.797236,44.512433,1382.00,"2025-01-14 14:28:36","2026-11-08 17:12:43",false
+294,104,yerevan,nor-nork,"Djuhai street","Djuhai street (ArmAqi.org)",sensor_community,82952,SDS011,40.196000,44.560000,1283.10,"2025-01-14 23:03:28","2025-01-19 01:40:08",true
+295,104,yerevan,nor-nork,"Djuhai street","Djuhai street (ArmAqi.org)",sensor_community,82953,BME280,40.196000,44.560000,1283.10,"2025-01-14 23:03:29","2025-01-19 01:40:10",true
+296,103,yerevan,kentron,"Residential Complex Horizon (Dalma)","Վերֆելի 40/2",yerevan_gis,DAUEZ7315,CLARITY_NODE,40.177902,44.488740,,"2025-01-16 17:00:00","2026-01-30 11:00:00",false
+297,103,yerevan,kentron,"Residential Complex Horizon (Dalma)","Վերֆելի 40/2",yerevan_gis,DLJLI0227,CLARITY_NODE,40.177805,44.489150,,"2025-01-16 17:00:00","2026-01-30 11:00:00",false
+298,110,yerevan,nor-nork,"Shopron street","Yerevan, V. Sargsyan",climate_net,8,climatenet-v1,40.185285,44.560020,,"2023-11-16 21:12:30","2026-11-08 17:15:00",false
+299,182,maralik,,"Tumo Labs","Shirak, Maralik",climate_net,1,climatenet-v1,40.580711,43.869261,,"2024-03-07 15:33:17","2026-11-08 17:15:00",false
+300,181,panik,,"Tumo Labs","Shirak, Panik",climate_net,2,climatenet-v1,40.659164,43.971953,,"2024-03-06 15:54:47","2026-11-08 17:15:00",false
+301,126,azatan,,"Tumo Station","Shirak, Azatan",climate_net,3,climatenet-v1,40.724777,43.829406,,"2024-03-07 13:56:47","2026-11-08 17:15:00",false
+302,125,artik,,"Tumo Station","Shirak, Artik",climate_net,4,climatenet-v1,40.625502,43.957910,,"2024-03-06 13:57:31","2026-11-08 17:15:00",false
+303,124,sevan,,"Tumo Station","Gegharkunik, Sevan",climate_net,9,climatenet-v1,40.542608,44.957909,,"2024-06-18 12:56:00","2026-11-08 17:15:00",false
+304,190,gavar,,"Tumo Labs","Gegharkunik, Gavar",climate_net,6,climatenet-v1,40.345572,45.125700,,"2024-06-18 16:09:08","2026-11-08 17:15:00",false
+305,187,ashotsk,,"Tumo Labs","Shirak, Ashotsk",climate_net,5,climatenet-v1,41.038679,43.857348,,"2024-06-20 14:40:36","2026-11-06 12:45:00",false
+306,191,amasia,,"Tumo Labs","Shirak, Amasia",climate_net,11,climatenet-v1,40.952267,43.786408,,"2024-06-20 15:41:59","2026-11-08 17:15:00",false
+307,123,akhuryan,,"Tumo Station","Shirak, Akhuryan",climate_net,7,climatenet-v1,40.780987,43.886296,,"2024-06-21 12:46:02","2026-11-08 17:15:00",false
+308,189,yerazgavors,,"Tumo Labs","Shirak, Yerazgavors",climate_net,12,climatenet-v1,40.703253,43.775969,,"2024-06-21 15:32:40","2026-03-01 10:30:00",false
+309,106,yerevan,ajapnyak,Tumo,"Yerevan, TUMO",climate_net,14,climatenet-v1,40.197641,44.479521,,"2024-07-04 16:30:00","2026-11-08 17:15:00",false
+310,188,chambarak,,"Tumo Labs","Gegharkunik, Chambarak",climate_net,17,climatenet-v1,40.596135,45.352558,,"2024-07-11 13:00:00","2026-11-08 17:15:00",true
+311,122,berd,,"Tumo Station","Tavush, Berd",climate_net,16,climatenet-v1,40.881753,45.395091,,"2024-07-11 15:30:00","2026-11-08 17:15:00",false
+312,378,artsvaberd,,"Tumo Station","Tavush, Artsvaberd",climate_net,13,climatenet-v1,40.841126,45.470587,,"2024-07-11 17:15:00","2026-11-08 17:15:00",false
+313,121,ijevan,,"Tumo Station","Tavush, Ijevan",climate_net,15,climatenet-v1,40.879216,45.157368,,"2024-07-12 13:00:00","2026-11-08 17:15:00",false
+314,120,azatamut,,"Tumo Station","Tavush, Azatamut",climate_net,18,climatenet-v1,40.989997,45.208300,,"2024-07-12 14:30:00","2026-11-08 17:15:00",false
+315,119,spitak,,"Tumo Station","Lori, Spitak",climate_net,19,climatenet-v1,40.831840,44.279795,,"2024-07-24 13:30:00","2026-11-08 17:15:00",false
+316,117,stepanavan,,"Tumo Station","Lori, Stepanavan",climate_net,20,climatenet-v1,41.020310,44.382210,,"2024-07-24 15:15:00","2026-11-08 17:15:00",false
+317,276,areni,,"Tumo Labs","Vayots Dzor, Areni",climate_net,22,climatenet-v1,39.718260,45.177451,,"2024-07-25 13:30:00","2026-11-08 17:15:00",false
+318,113,vayk,,"Tumo Station","Vayots Dzor, Vayk",climate_net,21,climatenet-v1,39.689995,45.466546,,"2024-07-25 15:45:00","2026-11-08 17:15:00",false
+319,180,jermuk,,"Tumo Labs","Vayots Dzor, Jermuk",climate_net,23,climatenet-v1,39.813374,45.671145,,"2024-07-25 18:15:00","2026-11-08 17:15:00",false
+320,112,alaverdi,,"Tumo Station","Lori, Alaverdi",climate_net,25,climatenet-v1,41.092513,44.657109,,"2024-10-24 13:30:00","2026-11-08 17:15:00",false
+321,116,odzun,,"Tumo Station","Lori, Odzun",climate_net,27,climatenet-v1,41.049429,44.618191,,"2024-10-24 15:45:00","2026-11-08 17:15:00",true
+322,114,dsegh,,"Tumo Station","Lori, Dsegh",climate_net,28,climatenet-v1,40.965779,44.654578,,"2024-10-24 18:15:00","2026-11-08 17:15:00",false
+323,118,shnogh,,"Tumo Station","Lori, Shnogh",climate_net,29,climatenet-v1,41.150359,44.841540,,"2024-10-25 13:00:00","2026-11-08 17:15:00",true
+324,115,koghb,,"Tumo Station","Tavush, Koghb",climate_net,30,climatenet-v1,41.186532,44.981241,,"2024-10-30 13:15:00","2026-11-08 17:15:00",false
+325,111,gyumri,,"Tumo in Gorky Park","Shirak, Gyumri",climate_net,31,climatenet-v1,40.785778,43.836609,,"2024-12-20 16:00:00","2026-11-08 17:15:00",false
+326,345,dilijan,,"61 Myasnikyan St","Tavush, Dilijan",climate_net,33,climatenet-v1,40.743527,44.872349,,"2024-12-25 14:00:00","2026-11-08 17:15:00",false
+327,105,yerevan,kentron,"Mashtots 2A","ք. Երևան, Մաշտոցի 2Ա",yerevan_gis,DMBWL0424,CLARITY_NODE,40.175078,44.502197,,"2025-01-17 11:00:00","2025-01-31 05:00:00",false
+328,105,yerevan,kentron,"Mashtots 2A","Մաշտոցի 2Ա",yerevan_gis,DQURV2387,CLARITY_NODE,40.175789,44.502492,,"2025-01-17 11:00:00","2026-01-31 11:00:00",false
+329,245,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 11/1","Ծիծեռնակաբերդի խճղ., 11/1",yerevan_gis,DXYBQ3763,CLARITY_NODE,40.185428,44.477703,,"2025-01-17 12:00:00","2026-11-08 17:00:00",false
+330,107,yerevan,erebuni,"Sofia street","Sofia st. (ArmAqi.org)",sensor_community,91307,SDS011,40.136000,44.524000,975.70,"2025-01-17 19:03:32","2026-11-01 14:05:25",false
+331,107,yerevan,erebuni,"Sofia street","Sofia st. (ArmAqi.org)",sensor_community,91308,BME280,40.136000,44.524000,975.70,"2025-01-17 19:05:59","2026-11-01 14:05:25",false
+332,108,dilijan,,"Sayat-Nova street","Dilijan, Sayat Nova (ArmAqi.org)",sensor_community,91327,SDS011,40.754000,44.896000,1248.90,"2025-01-18 16:38:13","2025-02-17 00:43:59",false
+333,108,dilijan,,"Sayat-Nova street","Dilijan, Sayat Nova (ArmAqi.org)",sensor_community,91328,BME280,40.754000,44.896000,1248.90,"2025-01-18 16:38:13","2025-02-17 00:43:59",false
+334,109,yerevan,arabkir,"Nairi Zaryan street","Nairi Zaryan street (ArmAqi.org)",sensor_community,91358,SDS011,40.203324,44.517009,1167.30,"2025-01-19 18:41:40","2026-11-08 17:14:06",false
+335,109,yerevan,arabkir,"Nairi Zaryan street","Nairi Zaryan street (ArmAqi.org)",sensor_community,91359,BME280,40.203324,44.517009,1167.30,"2025-01-19 18:41:41","2026-11-08 17:14:06",false
+338,127,yerevan,kentron,"Tigran Mets avenue","проспект Тигран Мец",sensor_community,91423,SDS011,40.175247,44.513577,980.90,"2025-01-23 16:08:26","2025-03-24 12:57:44",false
+339,127,yerevan,kentron,"Tigran Mets avenue","проспект Тигран Мец",sensor_community,91424,BME280,40.175247,44.513577,980.90,"2025-01-23 16:08:27","2025-03-24 12:57:44",false
+340,128,yerevan,avan,"David Malyan street","David Malyan st (Armaqi.org)",sensor_community,91434,SDS011,40.208872,44.564870,1247.30,"2025-01-23 21:35:46","2025-11-23 21:41:43",false
+341,129,yerevan,erebuni,"27th street of Nor Aresh","Նոր Արեշի 26-րդ փ 45 շենք",yerevan_gis,DGZII4319,CLARITY_NODE,40.139712,44.526841,,"2025-01-24 12:00:00","2026-11-08 17:00:00",false
+342,130,yerevan,kentron,"Arshakunyats avenue","Արշակունյաց 1 նրբ. 36 ",yerevan_gis,DMAVX0837,CLARITY_NODE,40.166494,44.503233,,"2025-01-24 13:00:00","2026-11-08 17:00:00",false
+343,128,yerevan,avan,"David Malyan street","David Malyan st (Armaqi.org)",sensor_community,91435,BME280,40.208872,44.564870,1247.30,"2025-01-24 20:30:25","2025-11-23 21:41:43",false
+344,131,yerevan,erebuni,"Erebuni street","Erebuni st (ArmAqi.org)",sensor_community,91480,SDS011,40.141538,44.519747,973.30,"2025-01-25 12:31:31","2025-03-13 19:13:48",false
+345,131,yerevan,erebuni,"Erebuni street","Erebuni st (ArmAqi.org)",sensor_community,91481,BME280,40.141538,44.519747,973.30,"2025-01-25 12:31:31","2025-03-13 19:13:48",false
+346,132,yerevan,kentron,"Nalbandyan street","Nalbandyan st (Armaqi.org)",sensor_community,91482,SDS011,40.182048,44.521456,1006.10,"2025-01-25 15:04:41","2025-04-06 13:14:13",false
+347,132,yerevan,kentron,"Nalbandyan street","Nalbandyan st (Armaqi.org)",sensor_community,91483,BME280,40.182048,44.521456,1006.10,"2025-01-25 15:04:42","2025-04-06 13:14:14",false
+348,136,yerevan,kentron,Cascade,"Cascade (Armaqi.org)",sensor_community,91487,SDS011,40.190310,44.516224,1018.00,"2025-01-25 17:32:53","2025-05-14 09:05:25",false
+349,136,yerevan,kentron,Cascade,"Cascade (Armaqi.org)",sensor_community,91488,BME280,40.190310,44.516224,1018.00,"2025-01-25 17:32:53","2025-05-14 09:05:25",false
+351,130,yerevan,kentron,"Arshakunyats avenue","Արշակունյաց 1 նրբ. 36 ",yerevan_gis,DCPLP3310,CLARITY_NODE,40.166159,44.502660,,"2025-01-30 12:00:00","2026-11-08 17:00:00",false
+352,129,yerevan,erebuni,"27th street of Nor Aresh","Նոր Արեշի 26-րդ փ 45 շենք",yerevan_gis,DMCWK5446,CLARITY_NODE,40.139599,44.526801,,"2025-01-30 12:00:00","2026-11-08 17:00:00",false
+353,138,gyumri,,"Sevak street","Sevak street",sensor_community,91623,SDS011,40.828656,43.830758,1595.10,"2025-01-31 23:15:14","2026-11-08 17:12:29",false
+354,138,gyumri,,"Sevak street","Sevak street",sensor_community,91624,BME280,40.828656,43.830758,1595.10,"2025-01-31 23:15:14","2026-11-08 17:12:29",false
+355,137,yerevan,nor-nork,"Moldovakan street","Moldovakan street",sensor_community,91628,BME280,40.198880,44.574142,1338.30,"2025-02-01 11:05:50","2026-11-08 17:11:57",false
+356,137,yerevan,nor-nork,"Moldovakan street","Moldovakan street",sensor_community,91627,SDS011,40.198880,44.574142,1338.30,"2025-02-01 11:05:49","2026-11-08 17:11:57",false
+357,140,yerevan,arabkir,"Halabyan Street","Halabyan Street",iqair,baa960fbcea715c4c42e,purple_air,40.199600,44.491900,,"2025-01-03 04:00:00","2025-08-16 14:00:00",false
+358,144,arinj,,"Paruyr Sevak District",Arinj,iqair,6784bb19913e634a782632ea,iqair,40.227800,44.581600,,"2025-01-13 04:00:00","2026-11-08 17:00:00",false
+359,24,yerevan,ajapnyak,Vahagni,"Yerevan - Vahakni",iqair,5c6e3e46162fc058b1988bb0,purple_air,40.225000,44.451000,,"2025-01-03 04:00:00","2026-08-20 01:00:00",true
+360,150,dzoraxpyur,,Dzoraxpyur,Dzoraxpyur,iqair,6466d466a0f89a82ee0c71b4,iqair,40.204600,44.633500,,"2025-01-03 04:00:00","2026-09-25 12:00:00",false
+361,26,yerevan,arabkir,"Komitas street","51 Komitas Ave",iqair,664ae6ef173a2cc5e1babf8a,purple_air,40.206779,44.518062,,"2025-01-03 04:00:00","2026-04-08 22:00:00",true
+362,143,yerevan,arabkir,,"Rio Mall GB",iqair,6749343e92ed1963a2c7cd1c,iqair,40.201100,44.505700,,"2025-01-03 04:00:00","2025-07-08 01:00:00",false
+363,145,jrvezh,,"Woods Center Jrvezh Park","Woods Center Jrvezh Park",iqair,65fbd3c7820b87fae998d68d,iqair,40.183700,44.629300,,"2025-01-03 04:00:00","2026-11-08 17:00:00",false
+364,142,yerevan,kentron,"Saryan Street","Saryan Street",iqair,4bb4e13006f754890a21,iqair,40.180700,44.504800,,"2025-01-03 04:00:00","2026-11-08 17:00:00",false
+365,141,yerevan,nork-marash,,Nork,iqair,678dbbbf964d83ced1bfbfbf,iqair,40.179700,44.542400,,"2025-01-20 04:00:00","2026-11-08 17:00:00",false
+366,25,yerevan,kentron,"Lovers' Park","Lover's Park Apartment",iqair,1296f72bd02e8977fa80,purple_air,40.191300,44.505800,,"2025-01-03 04:00:00","2026-08-20 01:00:00",true
+367,151,yerevan,arabkir,"Adonts street, 4/3",,sensor_community,84658,SDS011,40.212830,44.525058,1213.90,"2025-02-04 16:16:57","2025-02-04 22:07:41",true
+368,151,yerevan,arabkir,"Adonts street, 4/3",,sensor_community,84659,BME280,40.212830,44.525058,1213.90,"2025-02-04 16:16:58","2025-02-04 22:07:45",true
+369,146,yerevan,nor-nork,"Novem Residence","Novem Residence (Bagrevand)",iqair,6773c3b0550dc6be50de1421,iqair,40.207000,44.580400,,"2025-01-07 04:00:00","2026-11-08 17:00:00",false
+370,105,yerevan,kentron,"Mashtots 2A","Մաշտոցի 2Ա",yerevan_gis,DQINV8720,CLARITY_NODE,40.175078,44.502197,,"2025-02-05 15:00:00","2026-01-31 10:00:00",false
+371,147,yerevan,arabkir,"Arghutyan 22","Arabkir, Arghutyan 22",iqair,67a4860c41d449dcc57e726b,iqair,40.211100,44.510200,,"2025-02-06 04:00:00","2026-11-01 13:00:00",false
+372,148,yerevan,kentron,"11/15 Argishti Street","Արգիշտի 11/15",yerevan_gis,DMRTM0038,CLARITY_NODE,40.171081,44.503384,,"2025-02-06 18:00:00","2026-11-08 17:00:00",false
+373,148,yerevan,kentron,"11/15 Argishti Street","Արգիշտի 11/15",yerevan_gis,DWUBF6193,CLARITY_NODE,40.171361,44.503418,,"2025-02-06 18:00:00","2026-11-08 17:00:00",false
+374,149,tsaghkadzor,,"Pallada Tsaghkadzor","Pallada Tsaghkadzor",iqair,678f097b4aea858cc2036861,iqair,40.531100,44.719400,,"2025-01-21 04:00:00","2026-01-13 12:00:00",false
+375,152,yerevan,ajapnyak,"Sisakyan street","Sisakyan street, Ajapnyak, Armenia",sensor_community,82924,SDS011,40.195459,44.469631,1047.10,"2023-09-08 17:59:40","2025-04-15 15:11:33",false
+376,153,tsaghkadzor,,"Khachik Muradyan street","Khachik Muradyan street, Tsakhkadzor, Armenia",sensor_community,62679,SDS011,40.528000,44.706000,1969.80,"2021-05-28 00:34:18","2026-10-21 22:51:51",false
+378,154,yerevan,erebuni,"Sofia street","Sofia street, Erebuni, Armenia",sensor_community,82965,SDS011,40.135879,44.524369,,"2023-09-12 13:24:51","2024-10-15 12:03:57",false
+379,157,agarak,,"Agarak-Oshakan Highway","Agarak-Oshakan Highway, Armenia",sensor_community,85381,SDS011,40.308000,44.272000,1136.90,"2024-01-16 12:47:12","2026-08-30 14:54:07",false
+380,156,yerevan,arabkir,"Yerznkyan street","Yerznkian street, Arabkir, Armenia",sensor_community,85005,SDS011,40.193969,44.493296,,"2023-12-30 14:05:32","2024-08-28 12:32:48",false
+382,155,yerevan,kentron,"In Yerevantsu street","Kentron, Yerevan, Armenia",sensor_community,34988,SDS011,40.182000,44.516000,,"2019-11-23 22:31:23","2024-06-26 08:18:51",false
+384,104,yerevan,nor-nork,"Djuhai street","Jughayi street, Nor Norq, Armenia",sensor_community,78920,SDS011,40.195959,44.560054,,"2023-03-01 18:30:13","2023-09-19 01:07:50",false
+385,152,yerevan,ajapnyak,"Sisakyan street","Sisakyan street, Ajapnyak, Armenia",sensor_community,82925,BME280,40.195459,44.469631,1047.10,"2023-09-08 17:59:40","2025-04-15 15:11:35",false
+386,153,tsaghkadzor,,"Khachik Muradyan street","Khachik Muradyan street, Tsakhkadzor, Armenia",sensor_community,62680,BME280,40.528000,44.706000,1969.80,"2023-02-26 17:51:54","2026-10-21 22:51:51",false
+388,154,yerevan,erebuni,"Sofia street","Sofia street, Erebuni, Armenia",sensor_community,82966,BME280,40.135879,44.524369,,"2023-09-12 13:25:09","2024-10-15 12:03:58",false
+390,156,yerevan,arabkir,"Yerznkyan street","Yerznkian street, Arabkir, Armenia",sensor_community,85006,BME280,40.193969,44.493296,,"2023-12-30 14:05:32","2024-08-28 12:32:48",false
+392,155,yerevan,kentron,"In Yerevantsu street","Kentron, Yerevan, Armenia",sensor_community,34989,DHT22,40.182000,44.516000,,"2019-11-23 22:31:24","2024-06-26 08:18:52",false
+394,104,yerevan,nor-nork,"Djuhai street","Jughayi street, Nor Norq, Armenia",sensor_community,78921,BME280,40.195959,44.560054,,"2023-03-01 18:30:16","2023-07-03 23:16:23",false
+411,39,yerevan,nork-marash,"Nork Street, 19","19 Nork street, Yerevan, Armenia, Norq Marash",clarity,DETFG0062,CLARITY_NODE,40.192033,44.543061,,"2024-07-18 00:00:00","2024-11-04 23:59:00",false
+412,160,yerevan,kentron,"Arshakunyats Avenue (Byuregh)","Byuregh, Kentron, Armenia",clarity,DZUKQ8316,CLARITY_NODE,40.165955,44.505023,,"2023-07-13 00:00:00","2023-10-07 23:59:00",false
+413,161,yerevan,malatia-sebastia,"15/14 Isakov Avenue","Isakov, Malatia-Sebastia, Armenia",clarity,DJXMC9627,CLARITY_NODE,40.168029,44.485432,,"2023-07-13 00:00:00","2024-01-05 23:59:00",false
+414,162,yerevan,shengavit,"Arshakunyats avenue, 278/4","Arshakunyats, Shengavit, Armenia",clarity,DLYNJ8102,CLARITY_NODE,40.136924,44.489913,,"2023-07-13 00:00:00","2023-11-10 23:59:00",false
+415,159,yerevan,erebuni,"Tigran Mets street","Tigran Mets, Erebuni, Armenia",clarity,DBDKX4382,CLARITY_NODE,40.161352,44.512605,,"2023-07-13 00:00:00","2024-01-05 23:59:00",false
+416,45,yerevan,kanaker-zeytun,"Rubinyants street, 27/16","27/16 Rubinyants street, Yerevan, Armenia, Qanaqer-Zeytun",clarity,DQILA5032,CLARITY_NODE,40.205870,44.552834,,"2024-07-18 00:00:00","2024-10-04 23:59:00",true
+417,158,yerevan,kentron,Circus,"Circus, Kentron, Armenia",clarity,DSFKF4456,CLARITY_NODE,40.171799,44.508417,,"2023-07-13 00:00:00","2024-01-05 23:59:00",false
+418,163,geghard,,Geghard,Goght,iqair,67a6cd4aca3c2d06d1a98564,iqair,40.153000,44.792500,,"2025-02-08 08:00:00","2026-11-08 17:00:00",false
+419,166,yerevan,malatia-sebastia,"Isakov Avenue, 27/6","ք. Երևան, Իսակով 19/1",yerevan_gis,DVWXZ8104,CLARITY_NODE,40.158154,44.464906,,"2025-02-14 14:00:00","2025-03-28 15:00:00",false
+420,166,yerevan,malatia-sebastia,"Isakov Avenue, 27/6","Իսակով 19/1",yerevan_gis,DUKZI2698,CLARITY_NODE,40.158068,44.464461,,"2025-02-14 15:00:00","2026-02-15 11:00:00",false
+421,164,abovyan,,Abovyan,,sensor_community,92507,SDS011,40.282000,44.640000,1452.80,"2025-02-14 23:19:16","2025-02-15 02:01:04",false
+422,164,abovyan,,Abovyan,,sensor_community,92508,BME280,40.282000,44.640000,1452.80,"2025-02-14 23:42:09","2025-02-15 02:01:04",false
+423,165,dilijan,,"Central Bank Village 1",,sensor_community,92539,SDS011,40.744552,44.834280,1378.40,"2025-02-16 12:58:33","2026-10-09 15:53:53",false
+424,165,dilijan,,"Central Bank Village 1",,sensor_community,92540,BME280,40.744552,44.834280,1378.40,"2025-02-16 12:58:34","2026-10-09 15:53:53",false
+426,108,dilijan,,"Sayat-Nova street","Dilijan, near Tigran Metz Market",armaqi,192,armaqi,40.753000,44.895000,,"2025-01-24 15:00:00","2026-10-21 17:39:44",true
+427,15,vanadzor,,"Nersisyan Lane","10, Nersisyan lane, Dimats, Vanadzor, Vanadzor community, Lori Province, 2017, Armenia",armaqi,194,armaqi,40.797000,44.512000,,"2025-01-24 15:00:00","2026-10-21 17:40:28",false
+428,16,vanadzor,,"Myasnikyan Street","24, улица Банаки, Ванадзор, Ванадзорская община, Лорийская область, 2021, Армения",armaqi,195,armaqi,40.803091,44.489593,,"2025-01-24 16:00:00","2026-03-22 17:40:21",false
+429,101,hrazdan,,"7-th st.","Գ-1 թաղ, Hrazdan, Hrazdan community, Kotayk Province, 2302, Armenia",armaqi,196,armaqi,40.551000,44.758000,,"2025-01-24 16:00:00","2026-06-13 12:51:20",false
+430,6,gyumri,,"Shirakatsi Street","54, улица Ширакаци, Гюмри, Ширакская область, 3108, Армения",armaqi,197,armaqi,40.795000,43.835000,,"2025-01-24 16:00:00","2026-08-12 13:00:00",false
+431,168,yerevan,arabkir,"Nikoghayos Tigranyan street","34, улица Толбухина, Арабкир, Ереван, 0014, Армения",armaqi,245,armaqi,40.210808,44.522174,,"2025-02-06 16:00:00","2026-06-30 05:00:00",false
+432,167,tsaghkadzor,,"Kechi House armaqi","Kechi house",armaqi,248,armaqi,40.528123,44.711757,,"2025-02-06 16:00:00","2025-06-10 00:35:20",false
+433,164,abovyan,,Abovyan,"64, 4th microdistrict, Abovyan, Abovyan community, Kotayk Province, 2206, Armenia",armaqi,252,armaqi,40.282802,44.639276,,"2025-02-06 16:00:00","2026-08-06 10:00:00",false
+434,169,yerevan,kanaker-zeytun,"Azatutyan ave, 26/1","ք. Երևան, Ազատություն 26/1",yerevan_gis,DLTCR3905,CLARITY_NODE,40.210914,44.531371,,"2025-02-26 16:00:00","2025-04-03 16:00:00",false
+437,170,yerevan,kentron,"Pushkin street","42, улица Пушкина, Кентрон, Ереван, 0002, Армения",armaqi,262,armaqi,40.183072,44.512341,,"2025-02-27 20:00:00","2026-01-26 10:39:36",false
+438,172,yerevan,nor-nork,"Galshoyan street","улица Галшояна",armaqi,263,armaqi,40.179420,44.566576,,"2025-03-01 13:00:00","2026-10-21 17:42:27",false
+439,175,dilijan,,"Shaumyan street","улица Шаумяна",armaqi,264,armaqi,40.753000,44.891000,,"2025-03-01 17:00:00","2025-09-27 15:10:49",false
+440,174,yerevan,kentron,"Tumanyan street","Naha ArmAQI",armaqi,265,armaqi,40.183199,44.516718,,"2025-03-02 15:00:00","2025-11-09 13:39:01",false
+441,171,yerevan,avan,"Noravan Hamatirutyun","Noravan Hamatirutyun",iqair,5365245c3aa1d7ad6022,iqair,40.218500,44.550200,,"2025-03-02 04:00:00","2026-11-08 17:00:00",false
+442,173,yerevan,kanaker-zeytun,"Minas Avetisyan street","16, 4-я улица Минаса Аветисяна, Канакер-Зейтун, Ереван, 0069, Армения",armaqi,246,armaqi,40.205377,44.546740,,"2025-02-14 01:00:00","2025-11-14 20:44:53",false
+443,325,yerevan,nor-nork,"5/5 David Bek Street","Դավթաշեն Ա.Միկոյան 31",yerevan_gis,DAUKJ6352,CLARITY_NODE,40.183159,44.562909,,"2025-03-04 17:00:00","2026-11-08 17:00:00",false
+444,325,yerevan,nor-nork,"5/5 David Bek Street","Դավթաշեն Ա.Միկոյան 31",yerevan_gis,DLWBC8980,CLARITY_NODE,40.183174,44.562875,,"2025-03-04 17:00:00","2026-11-08 17:00:00",false
+445,176,sevan,,"Yasaman Sevan’s Restaurant","Yasaman Sevan’s Restaurant",iqair,67cf94d2382ca4c72272ff00,iqair,40.579500,44.991700,,"2025-03-11 04:00:00","2026-11-08 17:00:00",false
+446,327,yerevan,kentron,"9, 11 Gohar Gasparyan Street","Գոհար Գասպարյան 9, 11",yerevan_gis,DQQCF9640,CLARITY_NODE,40.194121,44.513815,,"2025-03-12 09:00:00","2026-10-16 04:00:00",false
+448,177,yerevan,kentron,"Sayat-Nova Ave x Charents St","AQI at Sayat-Nova Ave x Charents St by FRANKYANTS.ORG",purple_air,252917,PURPLE_AIR,40.176630,44.527847,,"2025-03-15 08:54:47","2026-11-08 17:14:25",false
+449,137,yerevan,nor-nork,"Moldovakan street","улица Молдовакан",armaqi,272,armaqi,40.198908,44.574240,,"2025-03-15 18:00:00","2025-03-16 22:53:15",false
+450,21,yerevan,kentron,Kond,Конд,armaqi,273,armaqi,40.184056,44.504075,,"2025-03-15 20:00:00","2025-08-19 14:14:11",false
+451,19,yerevan,arabkir,"Adonts street","4/3, улица Никогаоса Адонца, Арабкир, Ереван, 0014, Армения",armaqi,274,armaqi,40.213272,44.524317,,"2025-03-15 21:00:00","2025-09-26 22:25:28",false
+452,7,yerevan,arabkir,"st. Hayrik Muradyan","Yerevan Hayrik Muradyan 42/2",armaqi,275,armaqi,40.203249,44.515497,,"2025-03-15 21:00:00","2025-11-25 13:01:04",false
+453,14,yerevan,kanaker-zeytun,"Babayan street","Green Green, 6A, улица Бабаяна, Канакер-Зейтун, Ереван, 0037, Армения",armaqi,277,armaqi,40.198116,44.521262,,"2025-03-16 19:00:00","2026-08-20 15:49:24",false
+454,179,tsaghkadzor,,"Yasaman Restaurant","Yasaman Tsaghkadzor’s Restaurant",iqair,67c668a3b418fd7b174acc76,iqair,40.532400,44.720200,,"2025-03-04 04:00:00","2026-11-08 17:00:00",false
+455,138,gyumri,,"Sevak street","Армения, Гюмри, Ани квартал, улица Паруйра Севака",armaqi,278,armaqi,40.829000,43.831000,,"2025-03-16 19:00:00","2026-10-21 17:41:35",false
+456,152,yerevan,ajapnyak,"Sisakyan street","Сисакян 22, Ачапняк, Ереван",armaqi,279,armaqi,40.195567,44.470013,,"2025-03-16 22:00:00","2025-04-15 15:11:38",false
+457,9,yerevan,kanaker-zeytun,"Hrachya Nersisyan street","Magic Lunch",armaqi,280,armaqi,40.204000,44.531000,,"2025-03-16 23:00:00","2025-10-11 19:34:03",false
+458,177,yerevan,kentron,"Sayat-Nova Ave x Charents St","Sayat-Nova Ave x Charents St",iqair,67d7e976fdd108c617238449,purple_air,40.176630,44.527847,,"2025-03-17 04:00:00","2026-08-20 01:00:00",true
+459,12,yerevan,arabkir,"Keru street","55, Qeri street, Arabkir, Yerevan, 0028, Armenia",armaqi,281,armaqi,40.201000,44.487000,,"2025-03-18 01:00:00","2026-10-21 17:42:42",false
+460,186,yerevan,arabkir,"Nairi Zaryan street, 13","Նաիրի Զարյան փ. 11-13",yerevan_gis,DYJXA0415,CLARITY_NODE,40.204893,44.510939,,"2025-03-18 18:00:00","2026-11-08 17:00:00",false
+461,186,yerevan,arabkir,"Nairi Zaryan street, 13","Նաիրի Զարյան փ. 11-13",yerevan_gis,DMIDV1718,CLARITY_NODE,40.204802,44.510595,,"2025-03-18 18:00:00","2026-04-13 07:00:00",false
+462,5,yerevan,shengavit,"Chekhov Street","улица Чехова, 3-րդ մաս, Шенгавит, Ереван",armaqi,193,armaqi,40.152000,44.479000,,"2025-01-24 15:00:00","2025-06-04 15:47:11",false
+463,107,yerevan,erebuni,"Sofia street","85, улица София, Нор Ареш, Эребуни, Ереван, 0020, Армения",armaqi,199,armaqi,40.135866,44.524388,,"2025-01-25 00:00:00","2026-10-21 17:39:31",false
+464,185,yerevan,arabkir,"Nikol Duman street","43, Nikol Duman street, Arabkir, Yerevan, 0028, Armenia",armaqi,287,armaqi,40.201000,44.488000,,"2025-03-20 22:00:00","2026-10-21 17:40:49",false
+465,184,gyumri,,"Gogoli st",Трудрезерв,armaqi,259,armaqi,40.795000,43.843000,,"2025-02-23 23:00:00","2025-11-09 00:04:35",false
+466,127,yerevan,kentron,"Tigran Mets avenue","Kino Yerevan - Կինօ Երեւան",armaqi,289,armaqi,40.175409,44.513788,,"2025-03-24 13:00:00","2026-10-21 17:40:38",false
+467,211,yerevan,arabkir,"Aram Khachaturyan Street","1, улица Арама Хачатуряна, Арабкир, Ереван, 0033, Армения",armaqi,291,armaqi,40.202579,44.491031,,"2025-03-24 18:00:00","2026-10-21 17:41:23",false
+468,4,yerevan,arabkir,"Aygektsi street","15, улица Арама Хачатуряна, Арабкир, Ереван, 0012, Армения",armaqi,292,armaqi,40.205249,44.498138,,"2025-03-24 21:00:00","2026-10-21 17:41:36",true
+469,166,yerevan,malatia-sebastia,"Isakov Avenue, 27/6","Իսակով 19/1",yerevan_gis,DMJIN5083,CLARITY_NODE,40.158154,44.464906,,"2025-03-28 16:00:00","2026-02-15 11:00:00",false
+470,20,gyumri,,"Aghasi Khanjyan Street","6/2, улица Чайковского, Гюмри, Ширакская область, 3103, Армения",armaqi,294,armaqi,40.804971,43.853293,,"2025-03-30 11:00:00","2026-08-12 20:25:05",false
+472,192,yerevan,arabkir,"Grachya Kochara street 13","Nkarichneri shenq",iqair,506ef0d2f4a24186e3e3,air_gradient,40.200467,44.497940,,"2025-03-30 05:00:00","2026-08-20 00:00:00",true
+473,132,yerevan,kentron,"Nalbandyan street","27, проспект Саят-Нова, Кентрон, Ереван, 0001, Армения",armaqi,295,armaqi,40.182006,44.521536,,"2025-04-06 13:00:00","2026-10-21 17:41:09",false
+474,169,yerevan,kanaker-zeytun,"Azatutyan ave, 26/1","Ազատություն 26/1",yerevan_gis,DRXEI4324,CLARITY_NODE,40.210914,44.531371,,"2025-04-07 17:00:00","2026-11-08 17:00:00",false
+475,17,yerevan,malatia-sebastia,"Sebastia street","3/3, улица Себастия, Աջափնյակ, Малатия-Себастия, Ереван, 0031, Армения",armaqi,297,armaqi,40.189000,44.463000,,"2025-04-09 16:00:00","2026-09-28 17:14:23",false
+476,28,yerevan,avan,Kuchak,"Ալմա-Աթայի փ. հ.1/4",yerevan_gis,DTABP5812,CLARITY_NODE,40.219126,44.575482,,"2025-04-16 17:00:00","2026-03-17 16:00:00",true
+477,237,ashtarak,,"Ashtarak Meteorological Station",Аштарак,meteo_am_weather,4,meteo_am,40.294444,44.342778,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+478,238,areni,,"Areni Meteorological Station",Арени,meteo_am_weather,9,meteo_am,39.727222,45.188333,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+479,240,armavir,,"Armavir Meteorological Station",Армавир,meteo_am_weather,11,meteo_am,40.137222,44.047500,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+480,241,artashat,,"Artashat Meteorological Station",Арташат,meteo_am_weather,12,meteo_am,39.958611,44.537500,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+481,219,gavar,,"Gavar Meteorological Station",Гавар,meteo_am_weather,14,meteo_am,40.348611,45.130000,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+482,216,gyumri,,"Gyumri Meteorological Station",Гюмри,meteo_am_weather,15,meteo_am,40.762778,43.855833,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+483,215,yerevan,,"Yerevan “Aerological” Station","Ереван ""Аэрологический""",meteo_am_weather,19,meteo_am,40.217222,44.499722,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+484,218,ijevan,,"Ijevan Meteorological Station",Иджеван,meteo_am_weather,23,meteo_am,40.871667,45.147222,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+485,239,kapan,,"Kapan Meteorological Station",Капан,meteo_am_weather,25,meteo_am,39.204167,46.462222,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+486,217,hrazdan,,"Hrazdan Meteorological Station",Раздан,meteo_am_weather,28,meteo_am,40.492778,44.761111,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+487,220,vanadzor,,"Vanadzor Meteorological Station",Ванадзор,meteo_am_weather,42,meteo_am,40.838889,44.434444,,"2025-04-13 00:00:00","2026-11-07 00:00:00",false
+488,232,alaverdi,,Alaverdi-AS1,Алаверди-AS1,meteo_am_air,220,meteo_am,41.091454,44.653779,,"2025-04-08 00:00:00","2026-10-26 00:00:00",false
+489,231,alaverdi,,Alaverdi-AS2,Алаверди-AS2,meteo_am_air,221,meteo_am,41.098812,44.642455,,"2025-04-08 00:00:00","2026-10-01 00:00:00",false
+490,233,alaverdi,,Alaverdi-AS3,Алаверди-AS3,meteo_am_air,222,meteo_am,41.099437,44.675382,,"2025-04-08 00:00:00","2026-10-26 00:00:00",false
+491,230,tsaghkadzor,,Tsaghkadzor-AS1,Цахкадзор-AS1,meteo_am_air,223,meteo_am,40.537080,44.721091,,"2025-04-08 00:00:00","2026-11-01 00:00:00",false
+492,236,ararat,,Ararat-AS1,Арарат-AS1,meteo_am_air,224,meteo_am,39.845276,44.701586,,"2025-04-08 00:00:00","2026-11-02 00:00:00",false
+493,226,hrazdan,,Hrazdan-AS1,Раздан-AS1,meteo_am_air,225,meteo_am,40.548673,44.771348,,"2025-04-08 00:00:00","2026-11-01 00:00:00",false
+494,225,yerevan,arabkir,Yerevan-AS1,Ереван-AS1,meteo_am_air,226,meteo_am,40.206019,44.505432,,"2025-04-08 00:00:00","2026-11-02 00:00:00",false
+495,222,yerevan,nor-nork,Yerevan-AS8,Ереван-AS8,meteo_am_air,227,meteo_am,40.191032,44.567472,,"2025-04-08 00:00:00","2026-11-02 00:00:00",false
+496,221,yerevan,shengavit,Yerevan-AS2,Ереван-AS2,meteo_am_air,228,meteo_am,40.128391,44.478416,,"2025-04-08 00:00:00","2026-11-02 00:00:00",false
+497,224,yerevan,kentron,Yerevan-AS18,Ереван-AS18,meteo_am_air,229,meteo_am,40.171797,44.508411,,"2025-04-08 00:00:00","2026-11-02 00:00:00",false
+498,223,yerevan,kentron,Yerevan-AS7,Ереван-AS7,meteo_am_air,230,meteo_am,40.183743,44.523510,,"2025-04-08 00:00:00","2026-11-02 00:00:00",false
+499,234,gyumri,,Gyumri-AS1,Гюмри-AS1,meteo_am_air,231,meteo_am,40.806202,43.848348,,"2025-04-08 00:00:00","2026-10-24 00:00:00",false
+500,227,vanadzor,,Vanadzor-AS1,Ванадзор-AS1,meteo_am_air,232,meteo_am,40.804679,44.493222,,"2025-04-08 00:00:00","2026-11-02 00:00:00",false
+501,228,vanadzor,,Vanadzor-AS2,Ванадзор-AS2,meteo_am_air,233,meteo_am,40.814444,44.471457,,"2025-04-08 00:00:00","2026-11-02 00:00:00",false
+502,229,vanadzor,,Vanadzor-AS3,Ванадзор-AS3,meteo_am_air,234,meteo_am,40.803200,44.516063,,"2025-04-08 00:00:00","2026-10-01 00:00:00",false
+503,192,yerevan,arabkir,"Grachya Kochara street 13","Nkarichneri shenq",air_gradient,123531,air_gradient,40.200467,44.497940,,"2025-02-11 03:00:00","2026-11-08 17:15:31",false
+504,75,yerevan,nork-marash,"Norki Ayginer street, 180","Նորքի Այգիներ 180",yerevan_gis,DLVDC6297,CLARITY_NODE,40.183089,44.536401,,"2025-04-21 17:00:00","2025-12-15 12:00:00",false
+505,56,yerevan,kentron,"Paronyan street, 15/5","ք․ Երևան,  Պարոնյան 15/5",yerevan_gis,DEGYD0373,CLARITY_NODE,40.179120,44.499216,,"2025-05-08 14:00:00","2025-05-29 08:00:00",false
+506,194,yerevan,kentron,"Tairov street","35/5, улица Таирова, Норагюх, Кентрон, Ереван, 0082, Армения",armaqi,302,armaqi,40.173929,44.496626,,"2025-05-19 14:00:00","2025-11-04 21:05:41",false
+507,36,yerevan,davtashen,"10th street Davtashen, 15/5","ք. Երևան, Դավթաշեն 10-րդ փ. հ.15/5",yerevan_gis,DHQDX2252,CLARITY_NODE,40.221149,44.484628,,"2025-05-19 21:00:00","2025-05-20 08:00:00",false
+508,62,yerevan,shengavit,"Hayk Hovsepyan street, 31","ք․ Երևան, Հ.Հովսեփյան 31",yerevan_gis,DPLZG9103,CLARITY_NODE,40.147822,44.480929,,"2025-05-19 21:00:00","2025-05-20 08:00:00",false
+509,195,yerevan,shengavit,"Chekhov Street, 39","39, улица Чехова, 3-րդ մաս, Шенгавит, Ереван, 0039, Армения",armaqi,258,armaqi,40.149830,44.475266,,"2025-02-21 19:00:00","2026-10-21 17:41:56",false
+510,197,yerevan,shengavit,"Sevan St. 21/4","Սևանի փ.21/4",yerevan_gis,DGGYT8080,CLARITY_NODE,40.153190,44.504287,,"2025-05-21 14:00:00","2026-11-08 17:00:00",false
+511,197,yerevan,shengavit,"Sevan St. 21/4","ք. Երևան, Սևանի փ.21/4",yerevan_gis,DYPFH8492,CLARITY_NODE,40.151620,44.503721,,"2025-05-21 14:00:00","2025-08-04 07:00:00",false
+512,198,yerevan,malatia-sebastia,"Monte Melkonyan street, 2","Մ. Մելքոնյան փողոց 2",yerevan_gis,DKBXF8314,CLARITY_NODE,40.180621,44.479755,,"2025-05-21 18:00:00","2026-11-08 17:00:00",false
+513,198,yerevan,malatia-sebastia,"Monte Melkonyan street, 2","Մ. Մելքոնյան փողոց 2",yerevan_gis,DYTGG3915,CLARITY_NODE,40.181350,44.479177,,"2025-05-21 18:00:00","2026-11-08 17:00:00",false
+514,50,yerevan,kentron,"Edvard Mirzoyan street, 5","Էդվարդ Միրզոյան 5 ",yerevan_gis,DJLTH8744,CLARITY_NODE,40.196332,44.507883,,"2025-05-26 11:00:00","2026-01-16 04:00:00",false
+515,62,yerevan,shengavit,"Hayk Hovsepyan street, 31","Հ.Հովսեփյան 31 ",yerevan_gis,DXHVN1583,CLARITY_NODE,40.147822,44.480929,,"2025-05-26 18:00:00","2026-11-08 17:00:00",false
+516,56,yerevan,kentron,"Paronyan street, 15/5","Պարոնյան 15/5",yerevan_gis,DBVVV1447,CLARITY_NODE,40.179120,44.499216,,"2025-06-04 11:00:00","2026-11-08 17:00:00",false
+517,18,yerevan,kentron,"Adana street","Castle Yerevan",armaqi,312,armaqi,40.173942,44.491488,,"2025-06-04 18:00:00","2025-07-31 23:40:44",false
+518,196,yerevan,malatia-sebastia,"Noah district","48, Ной микрорайон, Ереван, 0065, Армения",armaqi,247,armaqi,40.185175,44.465895,,"2025-02-14 02:00:00","2026-10-09 09:03:16",false
+519,1,yerevan,nor-nork,Bagrevand,"Engineering City",armaqi,315,armaqi,40.200545,44.581225,,"2025-06-09 17:00:00","2025-11-11 18:20:18",false
+520,200,yerevan,shengavit,"Manandyan street",Booop,armaqi,316,armaqi,40.149000,44.480000,,"2025-06-09 23:00:00","2026-03-25 20:35:55",true
+521,199,yerevan,kentron,"Zakyan street","1, 1-й переулок улицы Закияна, Кентрон, Ереван, 0015, Армения",armaqi,317,armaqi,40.176941,44.505035,,"2025-06-10 00:00:00","2025-10-26 23:22:34",false
+522,205,yerevan,kentron,"Surb Grigor Lusavorich Street","Сурб Григора Лусаворича 12/10",armaqi,318,armaqi,40.177000,44.504000,,"2025-06-15 13:00:00","2026-06-04 13:39:28",false
+523,202,darpas,,Darpas,,sensor_community,94745,SDS011,40.836167,44.427104,1369.10,"2025-06-17 18:04:37","2026-11-08 17:12:52",false
+525,133,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 9/1","Ծիծեռնակաբերդի խճ. 9/1",yerevan_gis,DAQTH5324,CLARITY_NODE,40.179722,44.484982,,"2025-06-19 13:00:00","2026-11-08 17:00:00",false
+526,204,yerevan,ajapnyak,"Arzumanyan Street 8/2","Արզումանյան փողոց 8/2",yerevan_gis,DNHXP3141,CLARITY_NODE,40.194505,44.476334,,"2025-06-19 13:00:00","2026-11-08 17:00:00",false
+527,204,yerevan,ajapnyak,"Arzumanyan Street 8/2","Արզումանյան փողոց 8/2",yerevan_gis,DEQLZ7591,CLARITY_NODE,40.194195,44.476471,,"2025-06-19 13:00:00","2026-11-08 17:00:00",false
+528,203,yerevan,avan,"Acharyan Street, 39/23","Աճառյան փողոց 39/23",yerevan_gis,DFJLG0805,CLARITY_NODE,40.223488,44.552196,,"2025-06-19 15:00:00","2026-08-10 07:00:00",true
+529,203,yerevan,avan,"Acharyan Street, 39/23","ք. Երևան, Աճառյան փողոց 39/23",yerevan_gis,DWAKV8617,CLARITY_NODE,40.223751,44.551438,,"2025-06-19 15:00:00","2025-09-22 07:00:00",false
+530,323,yerevan,nork-marash,"46/7 G. Hovsepyan Street","Նորք-Մարաշ, Գ. Հովսեփյան հ. 46/7 ",yerevan_gis,DHVMD0907,CLARITY_NODE,40.179642,44.537310,,"2025-07-01 16:00:00","2026-11-08 17:00:00",false
+531,323,yerevan,nork-marash,"46/7 G. Hovsepyan Street","Նորք-Մարաշ, Գ. Հովսեփյան հ. 46/7 ",yerevan_gis,DNXJV2139,CLARITY_NODE,40.180042,44.536053,,"2025-07-01 16:00:00","2026-11-08 17:00:00",false
+532,324,yerevan,arabkir,"20 Avet Avetisyan Street","Ավետ Ավետիսյան 20",yerevan_gis,DERVL8658,CLARITY_NODE,40.196382,44.497054,,"2025-07-11 18:00:00","2026-11-08 17:00:00",false
+533,324,yerevan,arabkir,"20 Avet Avetisyan Street","Ավետ Ավետիսյան 20",yerevan_gis,DKUFM1076,CLARITY_NODE,40.196719,44.497019,,"2025-07-11 18:00:00","2026-11-08 17:00:00",false
+534,37,yerevan,arabkir,"Griboyedov street, 17","Գրիբոյեդովի 17",yerevan_gis,DMRHC3683,CLARITY_NODE,40.211450,44.512839,,"2025-07-23 11:00:00","2026-07-01 04:00:00",false
+535,207,mkhchyan,,"Tumo Labs","Ararat, Mkhchyan",climate_net,48,climatenet-v1,40.022674,44.486736,,"2025-07-24 13:00:00","2026-11-08 17:15:00",false
+539,260,yerevan,nor-nork,"Antona Kochinyana Street 7/9","Քոչինյան 7/9 ",yerevan_gis,DZBSK1952,CLARITY_NODE,40.189318,44.595999,,"2025-08-04 09:00:00","2026-11-08 17:00:00",false
+540,260,yerevan,nor-nork,"Antona Kochinyana Street 7/9","Քոչինյան 7/9 ",yerevan_gis,DARTX7159,CLARITY_NODE,40.189596,44.596197,,"2025-08-04 09:00:00","2026-11-08 17:00:00",false
+541,197,yerevan,shengavit,"Sevan St. 21/4","Սևանի փ.21/4",yerevan_gis,DTLAF6600,CLARITY_NODE,40.151620,44.503721,,"2025-08-06 11:00:00","2026-11-08 17:00:00",false
+542,208,yerevan,kentron,"Bagramyan Residence","Բաղրամյան 37",yerevan_gis,DZMQH7059,CLARITY_NODE,40.191740,44.502114,,"2025-08-12 15:00:00","2026-11-08 17:00:00",false
+543,208,yerevan,kentron,"Bagramyan Residence","Բաղրամյան 37",yerevan_gis,DWUKZ0513,CLARITY_NODE,40.192131,44.502135,,"2025-08-12 15:00:00","2026-11-08 17:00:00",false
+544,210,yerevan,kanaker-zeytun,"Paruyr Sevak Street 5/1","Պարույր Սևակի փողոց 5/1",yerevan_gis,DJXCX8806,CLARITY_NODE,40.209000,44.535310,,"2025-08-20 16:00:00","2026-07-06 08:00:00",false
+545,210,yerevan,kanaker-zeytun,"Paruyr Sevak Street 5/1","Պարույր Սևակի փողոց 5/1",yerevan_gis,DWHJE2009,CLARITY_NODE,40.209026,44.535585,,"2025-08-20 16:00:00","2026-11-08 17:00:00",false
+546,100,yerevan,nor-nork,"Ashot Hovhannisyan street, 21",,yerevan_gis,DITPB6077,CLARITY_NODE,40.192423,44.575337,,"2025-08-25 18:00:00","2026-02-11 10:00:00",true
+547,209,jrvezh,,"Smart City II Bagrevand","Smart City 2",iqair,68b7aac1ca40bbb528667c6a,iqair,40.204300,44.593300,,"2025-09-03 06:00:00","2026-05-23 14:00:00",false
+548,68,yerevan,shengavit,"Frunze street, 10/4","ք․ Երևան, Մ․ Ֆրունզեի 10/4",yerevan_gis,DNRQE2095,CLARITY_NODE,40.148754,44.493423,,"2025-09-04 11:00:00","2025-09-30 17:00:00",false
+549,71,yerevan,nor-nork,"David-Bek street, 105","Դավիթ Բեկի 105",yerevan_gis,DSCCX4271,CLARITY_NODE,40.170068,44.548905,,"2025-09-19 09:00:00","2026-06-11 11:00:00",false
+550,262,yerevan,davtashen,"1st quarter Davtashen, 11/3","Դավթաշեն 1-ին թաղամաս, 11/3",yerevan_gis,DCBVN0477,CLARITY_NODE,40.218523,44.486640,,"2025-09-19 09:00:00","2026-11-08 17:00:00",false
+551,262,yerevan,davtashen,"1st quarter Davtashen, 11/3","Դավթաշեն 1-ին թաղամաս, 11/3",yerevan_gis,DLEDL0741,CLARITY_NODE,40.218694,44.486904,,"2025-09-19 09:00:00","2026-11-08 17:00:00",false
+552,203,yerevan,avan,"Acharyan Street, 39/23","Աճառյան փողոց 39/23",yerevan_gis,DLMBW7736,CLARITY_NODE,40.223751,44.551438,,"2025-09-25 16:00:00","2026-11-08 17:00:00",false
+553,256,yerevan,kentron,"Sevan St. 12","Սեվանի փ․ 12",yerevan_gis,DQUIA3338,CLARITY_NODE,40.165776,44.508040,,"2025-09-26 18:00:00","2026-11-08 17:00:00",false
+554,256,yerevan,kentron,"Sevan St. 12","Սեվանի փ․ 12",yerevan_gis,DJIWJ5656,CLARITY_NODE,40.166025,44.507121,,"2025-09-26 18:00:00","2026-11-08 17:00:00",false
+555,212,yerevan,arabkir,"Adonts st","8/1, улица Никогаоса Адонца, Арабкир, Ереван, 0014, Армения",armaqi,345,armaqi,40.214111,44.521227,,"2025-09-26 22:00:00","2026-10-21 17:43:25",false
+556,214,yerevan,avan,," GMC 500+",gmcmap,69474362468,gmc,40.224494,44.546245,,"2023-07-06 16:51:09","2026-06-25 13:17:30",false
+557,213,yerevan,avan,,"GQ ELECTRONICS LLC GMC 600+",gmcmap,b5a4156ee2eed5ae26d73f8e3bb04063,gmc,40.219651,44.550491,,"2025-09-30 16:29:30","2026-11-08 16:18:12",false
+558,242,yerevan,kanaker-zeytun,"Hrachya Nersisyan street",Тупик,armaqi,346,armaqi,40.206000,44.531000,,"2025-10-11 19:00:00","2026-10-21 17:41:39",false
+559,286,yerevan,arabkir,"Hovsep Emin St, 1st Lane, 23","Մալխասյան 6 նրբ․",yerevan_gis,DMAAM5780,CLARITY_NODE,40.211744,44.505802,,"2025-10-14 17:00:00","2026-08-10 07:00:00",true
+560,286,yerevan,arabkir,"Hovsep Emin St, 1st Lane, 23","Մալխասյան 6 նրբ․",yerevan_gis,DTZTV3945,CLARITY_NODE,40.212785,44.506695,,"2025-10-14 17:00:00","2026-11-08 17:00:00",false
+561,251,yerevan,kentron,"Antarayin Street, 154-156","Անտառային 154-156 ",yerevan_gis,DFBRT7596,CLARITY_NODE,40.193620,44.510298,,"2025-10-16 13:00:00","2026-11-08 17:00:00",false
+562,375,yerevan,kanaker-zeytun,"Rubinyants street, 27/78","Ռուբինյանց փ․ 27/78",yerevan_gis,DHAIY5734,CLARITY_NODE,40.213499,44.551915,,"2025-10-16 17:00:00","2026-11-08 17:00:00",false
+563,259,yerevan,davtashen,"Tigran Petrosyan 31/12","Տիգրան Պետրոսյան 31/12",yerevan_gis,DBEXB2689,CLARITY_NODE,40.222031,44.493627,,"2025-10-16 17:00:00","2026-07-05 03:00:00",false
+564,263,yerevan,shengavit,"Hrant Vardanyan st, 33",,yerevan_gis,DNRAG1476,CLARITY_NODE,40.144983,44.505133,,"2025-10-22 14:00:00","2026-09-28 07:00:00",false
+565,88,yerevan,arabkir,"Khapantsyan Street, 4/9","ք․ Երևան, Ղափանցյան 4/9",yerevan_gis,DJDIV8147,CLARITY_NODE,40.216414,44.522480,,"2025-10-22 14:00:00","2025-10-24 15:00:00",false
+566,254,yerevan,erebuni,"Khorenatsi street, 47/2","Խորենացի 47/2 ",yerevan_gis,DGBIV6703,CLARITY_NODE,40.163031,44.517341,,"2025-10-22 14:00:00","2026-10-23 04:00:00",false
+567,258,yerevan,malatia-sebastia,"Leningradyan St. 29/12","Լենինգրադյան 29/12  ",yerevan_gis,DLFLI6258,CLARITY_NODE,40.188241,44.468487,,"2025-10-22 17:00:00","2026-10-23 04:00:00",false
+568,258,yerevan,malatia-sebastia,"Leningradyan St. 29/12","Լենինգրադյան 29/12  ",yerevan_gis,DDBEP4216,CLARITY_NODE,40.188412,44.467341,,"2025-10-22 17:00:00","2026-10-23 04:00:00",false
+569,257,yerevan,malatia-sebastia,"Leningradyan St. 19/12","Լենինգրադյան փ. 19/12",yerevan_gis,DICYW7959,CLARITY_NODE,40.190132,44.472185,,"2025-10-22 17:00:00","2026-10-23 04:00:00",false
+570,257,yerevan,malatia-sebastia,"Leningradyan St. 19/12","Լենինգրադյան փ. 19/12",yerevan_gis,DTXES1592,CLARITY_NODE,40.189939,44.472768,,"2025-10-22 17:00:00","2026-10-23 04:00:00",false
+571,90,yerevan,davtashen,"Anastas Mikoyan Street, 107/4","Ա. Միկոյան փողոց հ․107/4",yerevan_gis,DVHSY5414,CLARITY_NODE,40.224942,44.506345,,"2025-10-22 18:00:00","2026-11-08 17:00:00",false
+572,90,yerevan,davtashen,"Anastas Mikoyan Street, 107/4","Ա. Միկոյան փողոց հ․107/4",yerevan_gis,DSCCE4433,CLARITY_NODE,40.225273,44.505939,,"2025-10-22 18:00:00","2026-11-08 17:00:00",false
+573,55,yerevan,nor-nork,"Lvovyan street, 30","Նոր Նորք Լվովյան փ. 30 հողամաս",yerevan_gis,DENEI8227,CLARITY_NODE,40.202378,44.559729,,"2025-10-22 18:00:00","2026-04-27 04:00:00",false
+574,55,yerevan,nor-nork,"Lvovyan street, 30","Նոր Նորք Լվովյան փ. 30 հողամաս",yerevan_gis,DGBEU1181,CLARITY_NODE,40.202219,44.560074,,"2025-10-22 18:00:00","2026-04-27 04:00:00",false
+575,261,yerevan,kentron,"Byron St, 3","Բայրոնի 3",yerevan_gis,DURJQ1404,CLARITY_NODE,40.186945,44.518190,,"2025-10-23 13:00:00","2026-10-23 04:00:00",false
+576,253,yerevan,shengavit,"Hrant Vardanyan st, 4",,yerevan_gis,DHNEL5462,CLARITY_NODE,40.146020,44.500262,,"2025-10-24 14:00:00","2026-10-23 04:00:00",false
+577,79,yerevan,kentron,"Verin Antarayin Street, 144, 123/4, 125/4","Վ․ Անտառային փողոց հ․ 144 հողամաս",yerevan_gis,DBWFV1690,CLARITY_NODE,40.195025,44.513187,,"2025-10-24 17:00:00","2026-11-08 17:00:00",false
+578,79,yerevan,kentron,"Verin Antarayin Street, 144, 123/4, 125/4","Վ․ Անտառային փողոց հ․ 144 հողամաս",yerevan_gis,DIUAX0552,CLARITY_NODE,40.195212,44.513069,,"2025-10-24 17:00:00","2026-11-08 17:00:00",false
+579,89,yerevan,avan,"Acharyan Street, 37/41","Աճառյան փողոց հ․37/41",yerevan_gis,DFBYF6275,CLARITY_NODE,40.220479,44.550696,,"2025-10-24 17:00:00","2026-04-27 04:00:00",false
+580,89,yerevan,avan,"Acharyan Street, 37/41","Աճառյան փողոց հ․37/41",yerevan_gis,DANUE9028,CLARITY_NODE,40.220150,44.550599,,"2025-10-24 17:00:00","2026-04-27 04:00:00",false
+581,254,yerevan,erebuni,"Khorenatsi street, 47/2","Խորենացի 47/2 ",yerevan_gis,DMSHY9812,CLARITY_NODE,40.162966,44.516727,,"2025-10-27 15:00:00","2026-10-23 04:00:00",false
+582,51,yerevan,davtashen,"1st quarter Davtashen, 61","Դավթաշեն 1-ին թաղամաս 61",yerevan_gis,DEWNZ2973,CLARITY_NODE,40.219126,44.485678,,"2025-10-31 14:00:00","2026-10-16 04:00:00",false
+583,255,yerevan,davtashen,"Davtashen 1st block, 64","Դավթաշեն 1-ին թղմ. 64",yerevan_gis,DCPWR3994,CLARITY_NODE,40.222093,44.491541,,"2025-10-31 14:00:00","2026-10-31 04:00:00",false
+584,255,yerevan,davtashen,"Davtashen 1st block, 64","Դավթաշեն 1-ին թղմ. 64",yerevan_gis,DQCBT5206,CLARITY_NODE,40.222112,44.491769,,"2025-10-31 14:00:00","2026-10-31 04:00:00",false
+586,266,yerevan,kentron,"Apple WeatherKit Data","Ереван - Кентрон",weather_kit,yerevan_center,WEATHER_KIT,40.177722,44.512375,999.00,"2023-01-01 00:00:00","2026-11-08 17:15:40",false
+587,265,yerevan,ajapnyak,"Apple WeatherKit Data","Ереван - Ачапняк",weather_kit,yerevan_ajapnyak,WEATHER_KIT,40.199402,44.473208,1083.00,"2023-01-01 00:00:00","2026-11-08 17:15:39",false
+588,268,yerevan,avan,"Apple WeatherKit Data","Ереван - Аван",weather_kit,yerevan_avan,WEATHER_KIT,40.219518,44.569350,1298.00,"2023-01-01 00:00:00","2026-11-08 17:15:40",false
+589,267,yerevan,nor-nork,"Apple WeatherKit Data","Ереван - Нор Норк",weather_kit,yerevan_nornork,WEATHER_KIT,40.185217,44.571209,1357.00,"2023-01-01 00:00:00","2026-11-08 17:15:42",false
+590,269,abovyan,,"Apple WeatherKit Data",Абовян,weather_kit,abovyan,WEATHER_KIT,40.276449,44.629193,1410.00,"2023-01-01 00:00:00","2026-11-08 17:15:37",false
+591,271,dilijan,,"Apple WeatherKit Data",Дилижан,weather_kit,dilijan,WEATHER_KIT,40.741784,44.872034,1242.00,"2023-01-01 00:00:00","2026-11-08 17:15:38",false
+592,270,gyumri,,"Apple WeatherKit Data",Гюмри,weather_kit,gyumri,WEATHER_KIT,40.785273,43.841774,1537.00,"2023-01-01 00:00:00","2026-11-08 17:15:38",false
+593,273,tsaghkadzor,,"Apple WeatherKit Data",Цахкадзор,weather_kit,tsaghkadzor,WEATHER_KIT,40.531104,44.719860,1855.00,"2023-01-01 00:00:00","2026-11-08 17:15:39",false
+594,272,vanadzor,,"Apple WeatherKit Data",Ванадзор,weather_kit,vanadzor,WEATHER_KIT,40.811432,44.485283,1330.00,"2023-01-01 00:00:00","2026-11-08 17:15:39",false
+595,22,gyumri,,"Shahumyan Street","20, улица Шаумяна, Гюмри, Ширакская область, 3101, Армения",armaqi,375,armaqi,40.795000,43.843000,,"2025-11-06 17:00:00","2025-11-09 00:07:40",false
+596,274,gyumri,,"Abovyan Street",Трудрезерв,armaqi,376,armaqi,40.795638,43.841824,,"2025-11-09 00:00:00","2026-10-21 17:41:53",false
+597,22,gyumri,,"Shahumyan Street","улица Шаумяна, Гюмри",armaqi,378,armaqi,40.795000,43.843000,,"2025-11-09 00:00:00","2026-04-24 12:47:51",false
+598,280,yerevan,kentron,"Rostoma Street, 29","29, улица Ростома, Кентрон, Ереван, 0070, Армения",armaqi,379,armaqi,40.168000,44.519000,,"2025-11-09 13:00:00","2026-04-22 22:05:53",false
+599,87,yerevan,arabkir,"Adonts Street, 19/4","Ղափանցյան 4/9",yerevan_gis,DQJCP7776,CLARITY_NODE,40.213612,44.518605,,"2025-11-10 09:00:00","2026-11-08 17:00:00",false
+600,28,yerevan,avan,Kuchak,"Ալմա-Աթայի փ. հ.1/4",yerevan_gis,DCSGN4038,CLARITY_NODE,40.218868,44.575843,,"2025-11-10 12:00:00","2026-03-17 16:00:00",false
+601,278,yerevan,arabkir,"Vagharshyan st, 2/1","Ղափանցյան 1/10",yerevan_gis,DXKKU1451,CLARITY_NODE,40.195939,44.503750,,"2025-11-13 17:00:00","2026-11-08 17:00:00",false
+602,278,yerevan,arabkir,"Vagharshyan st, 2/1","Ղափանցյան 1/10",yerevan_gis,DKMCP3683,CLARITY_NODE,40.196100,44.504042,,"2025-11-13 17:00:00","2026-11-08 17:00:00",false
+603,277,yerevan,arabkir,"Khapantsyan street, 1/10","Ղափանցյան 1/10",yerevan_gis,DKJIV3848,CLARITY_NODE,40.216490,44.520472,,"2025-11-14 11:00:00","2026-11-08 17:00:00",false
+604,277,yerevan,arabkir,"Khapantsyan street, 1/10","Ղափանցյան 1/10 ",yerevan_gis,DNSHP2734,CLARITY_NODE,40.216232,44.520748,,"2025-11-14 11:00:00","2026-11-08 17:00:00",false
+605,13,gyumri,,"Shaginyan Street","Гюмри, Ширакская область, ущелье Черкези",armaqi,377/0,armaqi,40.795998,43.829624,,"2025-11-09 00:00:00","2026-07-30 03:00:00",true
+606,279,yerevan,kanaker-zeytun,"3rd dead end of Karapet Ulnetsi, 4","4, 3-й тупик Карапета Улнеци, Канакер-Зейтун, Ереван, 0014, Армения",armaqi,386,armaqi,40.209000,44.540000,,"2025-11-14 20:00:00","2026-01-13 19:04:18",false
+607,42,yerevan,malatia-sebastia,"Leningradyan street , 23/18","Լենինգրադյան 23/19",yerevan_gis,DLVXL0813,CLARITY_NODE,40.189209,44.472381,,"2025-11-20 16:00:00","2026-11-08 17:00:00",false
+608,42,yerevan,malatia-sebastia,"Leningradyan street , 23/18","Լենինգրադյան 23/19",yerevan_gis,DCSCN2845,CLARITY_NODE,40.189142,44.472369,,"2025-11-20 16:00:00","2026-11-08 17:00:00",false
+609,281,yerevan,ajapnyak,"10 Shinarnari Street",Kuuuzya,armaqi,389,armaqi,40.195028,44.474764,,"2025-11-25 13:00:00","2026-07-04 15:00:59",false
+610,282,yerevan,kentron,"Zavaryan Street, 1","Zavaryan Street",air_gradient,177424,air_gradient,40.166727,44.511603,,"2025-11-25 23:15:34","2026-11-08 17:14:46",false
+611,283,yerevan,davtashen,"68 Anastas Mikoyan Street","Դավթաշեն, Ա. Միկոյան 68",yerevan_gis,DFDYW5981,CLARITY_NODE,40.218985,44.502479,,"2025-11-27 10:00:00","2026-11-08 17:00:00",false
+612,283,yerevan,davtashen,"68 Anastas Mikoyan Street","Դավթաշեն, Ա. Միկոյան 68",yerevan_gis,DJYQN9923,CLARITY_NODE,40.218931,44.502157,,"2025-11-27 10:00:00","2026-11-08 17:00:00",false
+613,71,yerevan,nor-nork,"David-Bek street, 105","Դավիթ Բեկի 105",yerevan_gis,DVIQL0519,CLARITY_NODE,40.170744,44.548314,,"2025-12-02 12:00:00","2026-11-08 17:00:00",false
+614,93,yerevan,kanaker-zeytun,"Zakaria Kanakertsi Street, 141/3","Քանաքեռցու 141/3",yerevan_gis,DDNYH9648,CLARITY_NODE,40.229906,44.551260,,"2025-12-04 10:00:00","2026-11-08 17:00:00",false
+615,93,yerevan,kanaker-zeytun,"Zakaria Kanakertsi Street, 141/3","Քանաքեռցու 141/3",yerevan_gis,DEZVL6824,CLARITY_NODE,40.229868,44.551174,,"2025-12-04 10:00:00","2026-11-08 17:00:00",false
+616,287,yerevan,ajapnyak,"Vahagni 2",Vahakni,iqair,69378d4af3162acd10a80be8,iqair,40.218000,44.446700,,"2025-12-09 06:00:00","2026-11-08 17:00:00",false
+617,285,yerevan,kentron,"Grigor Lusavorich St, 4","Գ. Լուսավորիչ 4 ",yerevan_gis,DWBXL9987,CLARITY_NODE,40.172805,44.508441,,"2025-12-11 14:00:00","2026-11-08 17:00:00",false
+618,285,yerevan,kentron,"Grigor Lusavorich St, 4","Գ. Լուսավորիչ 4 ",yerevan_gis,DVNGR8099,CLARITY_NODE,40.172558,44.507556,,"2025-12-11 14:00:00","2026-11-08 17:00:00",false
+619,284,yerevan,avan,"Acharyan Street, 57/12","Աճառյան 57/12 ",yerevan_gis,DQKSI9798,CLARITY_NODE,40.225535,44.550449,,"2025-12-11 16:00:00","2026-11-08 17:00:00",false
+620,284,yerevan,avan,"Acharyan Street, 57/12","Աճառյան 57/12",yerevan_gis,DNAEM9656,CLARITY_NODE,40.225238,44.549782,,"2025-12-11 16:00:00","2026-11-08 17:00:00",false
+621,75,yerevan,nork-marash,"Norki Ayginer street, 180","Նորքի Այգիներ 180",yerevan_gis,DHPVG0775,CLARITY_NODE,40.183089,44.536401,,"2025-12-16 15:00:00","2026-11-08 17:00:00",false
+622,245,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 11/1","Ծիծեռնակաբերդի խճղ., 11/1",yerevan_gis,DHJNT1871,CLARITY_NODE,40.181138,44.482055,,"2025-12-17 17:00:00","2026-11-08 17:00:00",false
+623,288,yerevan,avan,"12 Almaty Street","Ավան, Ալմա-Աթայի 12",yerevan_gis,DUGTA5074,CLARITY_NODE,40.218276,44.572747,,"2025-12-19 16:00:00","2026-11-08 17:00:00",false
+624,289,yerevan,nor-nork,"Թևոսյան փողոց, 1/5","Հովհանես Թևոսյան 1/5",yerevan_gis,DMPDS5006,CLARITY_NODE,40.184634,44.571314,,"2025-12-19 16:00:00","2026-11-08 17:00:00",false
+625,288,yerevan,avan,"12 Almaty Street","Ավան, Ալմա-Աթայի 12",yerevan_gis,DEWYB5804,CLARITY_NODE,40.217928,44.572613,,"2025-12-19 16:00:00","2026-11-08 17:00:00",false
+626,289,yerevan,nor-nork,"Թևոսյան փողոց, 1/5","Հովհանես Թևոսյան 1/5",yerevan_gis,DCEYW8932,CLARITY_NODE,40.185190,44.570926,,"2025-12-19 16:00:00","2026-11-08 17:00:00",false
+627,282,yerevan,kentron,"Zavaryan Street, 1","Zavaryan Street",iqair,0700521d5c3c276489c3,air_gradient,40.166727,44.511603,,"2025-12-25 14:00:00","2026-06-12 21:00:00",true
+628,290,yerevan,avan,"67/3 Acharyan Street","Զ. Սարկավագի փողոց 128",yerevan_gis,DSZQA2490,CLARITY_NODE,40.230468,44.555493,,"2025-12-26 12:00:00","2026-07-29 07:00:00",false
+629,88,yerevan,arabkir,"Khapantsyan Street, 4/9","Ղափանցյան 4/9",yerevan_gis,DMBIT5320,CLARITY_NODE,40.216004,44.522625,,"2025-12-26 13:00:00","2026-11-08 17:00:00",true
+630,88,yerevan,arabkir,"Khapantsyan Street, 4/9","Ղափանցյան 4/9",yerevan_gis,DIRGA8808,CLARITY_NODE,40.216223,44.522821,,"2025-12-26 13:00:00","2026-11-08 17:00:00",false
+631,290,yerevan,avan,"67/3 Acharyan Street","Զ. Սարկավագի փողոց 128",yerevan_gis,DMIBI1112,CLARITY_NODE,40.231140,44.556219,,"2025-12-26 13:00:00","2026-08-12 07:00:00",false
+632,291,yerevan,arabkir,"Apple WeatherKit Data","Ереван - Арабкир",weather_kit,yerevan_arabkir,WEATHER_KIT,40.203000,44.498900,1121.00,"2023-01-01 00:00:00","2026-11-08 17:15:40",false
+633,292,yerevan,davtashen,"Apple WeatherKit Data","Ереван - Давташен",weather_kit,yerevan_davtashen,WEATHER_KIT,40.218700,44.490200,1114.00,"2023-01-01 00:00:00","2026-11-08 17:15:41",false
+634,293,yerevan,erebuni,"Apple WeatherKit Data","Ереван - Эребуни",weather_kit,yerevan_erebuni,WEATHER_KIT,40.142500,44.510900,962.00,"2023-01-01 00:00:00","2026-11-08 17:15:41",false
+635,294,yerevan,kanaker-zeytun,"Apple WeatherKit Data","Ереван - Канакер-Зейтун",weather_kit,yerevan_kanaker,WEATHER_KIT,40.201900,44.532800,1211.00,"2023-01-01 00:00:00","2026-11-08 17:15:41",false
+636,295,yerevan,malatia-sebastia,"Apple WeatherKit Data","Ереван - Малатия-Себастия",weather_kit,yerevan_malatia,WEATHER_KIT,40.174400,44.457300,959.00,"2023-01-01 00:00:00","2026-11-08 17:15:41",false
+637,296,yerevan,nork-marash,"Apple WeatherKit Data","Ереван - Норк-Мараш",weather_kit,yerevan_norkmarash,WEATHER_KIT,40.180300,44.540100,1177.00,"2023-01-01 00:00:00","2026-11-08 17:15:42",false
+638,297,yerevan,shengavit,"Apple WeatherKit Data","Ереван - Шенгавит",weather_kit,yerevan_shengavit,WEATHER_KIT,40.151100,44.483300,923.00,"2023-01-01 00:00:00","2026-11-08 17:15:42",false
+639,299,agarak,,Agarak,Agarak,iqair,695e0f9eb4400674272e0e0c,iqair,40.302000,44.279400,,"2026-01-07 11:00:00","2026-11-08 17:00:00",false
+640,298,yerevan,avan,"72/2 Marshal Babajanyan Street","Ավան, Մարշալ Բաբաջանյան փողոց 72/2",yerevan_gis,DMBET3100,CLARITY_NODE,40.219978,44.578754,,"2026-01-09 13:00:00","2026-08-31 07:00:00",false
+641,298,yerevan,avan,"72/2 Marshal Babajanyan Street","Ավան, Մարշալ Բաբաջանյան փողոց 72/2 ",yerevan_gis,DPPVN7712,CLARITY_NODE,40.220213,44.578512,,"2026-01-09 13:00:00","2026-08-10 07:00:00",true
+642,134,yerevan,malatia-sebastia,"Leningradyan street , 19/11","Լենինգրադյան փողոց 23/15",yerevan_gis,DTKWK3148,CLARITY_NODE,40.189879,44.472660,,"2026-01-09 15:00:00","2026-11-08 17:00:00",false
+643,134,yerevan,malatia-sebastia,"Leningradyan street , 19/11","Լենինգրադյան փողոց 23/15",yerevan_gis,DACIL0710,CLARITY_NODE,40.190681,44.473754,,"2026-01-09 15:00:00","2026-11-08 17:00:00",false
+646,301,yerevan,arabkir,"19 Keru Street","Քեռու փողոց 19",yerevan_gis,DTCVH4522,CLARITY_NODE,40.198589,44.486257,,"2026-01-15 17:00:00","2026-11-08 17:00:00",false
+647,301,yerevan,arabkir,"19 Keru Street","Քեռու փողոց 19",yerevan_gis,DKRVA7220,CLARITY_NODE,40.198439,44.486531,,"2026-01-15 17:00:00","2026-11-08 17:00:00",false
+648,300,yerevan,arabkir,"Kievyan St.","Kievyan st",air_gradient,182474,air_gradient,40.195173,44.488999,,"2026-01-21 12:35:31","2026-11-08 17:15:30",false
+649,35,yerevan,shengavit,"Garegin Nzhdeh Street, 15/1","Գ․ Նժդեհ 15/1",yerevan_gis,DCAWL5032,CLARITY_NODE,40.151925,44.486616,,"2026-01-21 15:00:00","2026-11-08 17:00:00",true
+653,300,yerevan,arabkir,"Kievyan St.","Kievyan st",iqair,333cb94956099375e45a,air_gradient,40.195173,44.488999,,"2026-01-29 08:00:00","2026-08-20 00:00:00",true
+654,109,yerevan,arabkir,"Nairi Zaryan street","Целующиеся дома, Ереван, Армения",armaqi,418,armaqi,40.203465,44.516931,,"2026-02-03 17:00:00","2026-08-06 11:00:00",false
+655,302,yerevan,kanaker-zeytun,"Զաքարիա Քանաքեռցու փողոց","129/3, улица Закарии Саркаваги, Канакер-Зейтун, Ереван, 0091, Армения",armaqi,419,armaqi,40.226000,44.546000,,"2026-02-04 13:00:00","2026-08-24 10:15:10",true
+656,305,dilijan,,"Dilijan Space","Dilijan Space, 15/2, улица Максима Горького, Тала, Дилижан, Дилиджанская община, Тавушская область, 3901, Армения",armaqi,420,armaqi,40.739307,44.862516,,"2026-02-08 19:00:00","2026-08-06 11:00:00",false
+657,303,yerevan,kentron,"14 Charents Street","Չարենցի 14",yerevan_gis,DGQZP1278,CLARITY_NODE,40.180772,44.527307,,"2026-02-18 09:00:00","2026-11-08 17:00:00",false
+658,303,yerevan,kentron,"14 Charents Street","Չարենցի 14",yerevan_gis,DYPUI5336,CLARITY_NODE,40.180914,44.527144,,"2026-02-18 09:00:00","2026-11-08 17:00:00",false
+659,100,yerevan,nor-nork,"Ashot Hovhannisyan street, 21","Աշոտ Հովհաննիսյան 21 ",yerevan_gis,DJSAF2990,CLARITY_NODE,40.192423,44.575337,,"2026-02-20 15:00:00","2026-11-08 17:00:00",false
+660,364,ginevet,,"Ginevet Station","Ginevet Station",iqair,66b1d9204ed053fafed68dbb,iqair,39.932100,44.624700,,"2026-02-23 09:00:00","2026-11-08 17:00:00",false
+661,308,yerevan,nor-nork,"Open Meteo Data","Ереван - Нор Норк",open_meteo,yerevan_nornork,OPEN_METEO,40.185217,44.571209,1357.00,"2023-01-01 00:00:00","2026-11-08 17:15:45",false
+662,314,tsaghkadzor,,"Open Meteo Data",Цахкадзор,open_meteo,tsaghkadzor,OPEN_METEO,40.531104,44.719860,1855.00,"2023-01-01 00:00:00","2026-11-08 17:15:43",false
+663,320,yerevan,nork-marash,"Open Meteo Data","Ереван - Норк-Мараш",open_meteo,yerevan_norkmarash,OPEN_METEO,40.180300,44.540100,1177.00,"2023-01-01 00:00:00","2026-11-08 17:15:45",false
+664,311,gyumri,,"Open Meteo Data",Гюмри,open_meteo,gyumri,OPEN_METEO,40.785273,43.841774,1537.00,"2023-01-01 00:00:00","2026-11-08 17:15:43",false
+665,307,yerevan,kentron,"Open Meteo Data","Ереван - Кентрон",open_meteo,yerevan_center,OPEN_METEO,40.177722,44.512375,999.00,"2023-01-01 00:00:00","2026-11-08 17:15:44",false
+666,316,yerevan,davtashen,"Open Meteo Data","Ереван - Давташен",open_meteo,yerevan_davtashen,OPEN_METEO,40.218700,44.490200,1114.00,"2023-01-01 00:00:00","2026-11-08 17:15:44",false
+667,317,yerevan,erebuni,"Open Meteo Data","Ереван - Эребуни",open_meteo,yerevan_erebuni,OPEN_METEO,40.142500,44.510900,962.00,"2023-01-01 00:00:00","2026-11-08 17:15:44",false
+668,318,yerevan,kanaker-zeytun,"Open Meteo Data","Ереван - Канакер-Зейтун",open_meteo,yerevan_kanaker,OPEN_METEO,40.201900,44.532800,1211.00,"2023-01-01 00:00:00","2026-11-08 17:15:44",false
+669,309,yerevan,avan,"Open Meteo Data","Ереван - Аван",open_meteo,yerevan_avan,OPEN_METEO,40.219518,44.569350,1298.00,"2023-01-01 00:00:00","2026-11-08 17:15:44",false
+670,313,vanadzor,,"Open Meteo Data",Ванадзор,open_meteo,vanadzor,OPEN_METEO,40.811432,44.485283,1330.00,"2023-01-01 00:00:00","2026-11-08 17:15:43",false
+671,315,yerevan,arabkir,"Open Meteo Data","Ереван - Арабкир",open_meteo,yerevan_arabkir,OPEN_METEO,40.203000,44.498900,1121.00,"2023-01-01 00:00:00","2026-11-08 17:15:44",false
+672,319,yerevan,malatia-sebastia,"Open Meteo Data","Ереван - Малатия-Себастия",open_meteo,yerevan_malatia,OPEN_METEO,40.174400,44.457300,959.00,"2023-01-01 00:00:00","2026-11-08 17:15:45",false
+673,306,yerevan,ajapnyak,"Open Meteo Data","Ереван - Ачапняк",open_meteo,yerevan_ajapnyak,OPEN_METEO,40.199402,44.473208,1083.00,"2023-01-01 00:00:00","2026-11-08 17:15:43",false
+674,310,abovyan,,"Open Meteo Data",Абовян,open_meteo,abovyan,OPEN_METEO,40.276449,44.629193,1410.00,"2023-01-01 00:00:00","2026-11-08 17:15:42",false
+675,312,dilijan,,"Open Meteo Data",Дилижан,open_meteo,dilijan,OPEN_METEO,40.741784,44.872034,1242.00,"2023-01-01 00:00:00","2026-11-08 17:15:43",false
+676,321,yerevan,shengavit,"Open Meteo Data","Ереван - Шенгавит",open_meteo,yerevan_shengavit,OPEN_METEO,40.151100,44.483300,923.00,"2023-01-01 00:00:00","2026-11-08 17:15:45",false
+677,322,yerevan,ajapnyak,"29/2 Fuchik Street","Վերֆելի 40/2",yerevan_gis,DPBXV0736,CLARITY_NODE,40.208771,44.476339,,"2026-03-02 16:00:00","2026-11-02 13:00:00",false
+678,322,yerevan,ajapnyak,"29/2 Fuchik Street","Ֆուչիկի 29/2",yerevan_gis,DFHBQ9370,CLARITY_NODE,40.209066,44.476097,,"2026-03-02 16:00:00","2026-11-08 17:00:00",false
+679,161,yerevan,malatia-sebastia,"15/14 Isakov Avenue","Ծովակալ Իսակովի 15/14",yerevan_gis,DZVMJ4809,CLARITY_NODE,40.167132,44.485542,,"2026-03-02 16:00:00","2026-11-08 17:00:00",false
+680,161,yerevan,malatia-sebastia,"15/14 Isakov Avenue","Ծովակալ Իսակովի 15/14",yerevan_gis,DSGPF1001,CLARITY_NODE,40.167253,44.484653,,"2026-03-02 16:00:00","2026-11-08 17:00:00",false
+681,326,yerevan,arabkir,"12/2 Hrachya Kochar Street 1st Lane","Հրաչյա Քոչարի փողոց 1-ին նրբ. 12/2 ",yerevan_gis,DMEHA2053,CLARITY_NODE,40.201544,44.505513,,"2026-03-06 17:00:00","2026-11-08 17:00:00",false
+682,326,yerevan,arabkir,"12/2 Hrachya Kochar Street 1st Lane","Հրաչյա Քոչարի փողոց 1-ին նրբ. 12/2 ",yerevan_gis,DJHJE4215,CLARITY_NODE,40.201812,44.505813,,"2026-03-06 17:00:00","2026-11-08 17:00:00",false
+683,82,yerevan,kanaker-zeytun,"Gogol Street, 24/23","Գոգոլի 24",yerevan_gis,DGBBJ0861,CLARITY_NODE,40.198307,44.540559,,"2026-03-12 12:00:00","2026-11-08 17:00:00",false
+684,82,yerevan,kanaker-zeytun,"Gogol Street, 24/23",,yerevan_gis,DBYBD6740,CLARITY_NODE,40.198476,44.539996,,"2026-03-12 12:00:00","2026-03-12 13:00:00",false
+685,82,yerevan,kanaker-zeytun,"Gogol Street, 24/23","Գոգոլի 24 ",yerevan_gis,DUAPC4839,CLARITY_NODE,40.198476,44.539996,,"2026-03-12 16:00:00","2026-11-08 17:00:00",false
+686,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","Ծիծեռնակաբերդի խճուղի հ.12/5, 13, 13/1, 39, 39/1, 39/2, 39/3, 39/4, 39/5 ",yerevan_gis,DPRGT3673,CLARITY_NODE,40.182417,44.481375,,"2026-03-13 16:00:00","2026-11-08 17:00:00",false
+687,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","Հալաբյան 20/16",yerevan_gis,DKITY7976,CLARITY_NODE,40.180810,44.481148,,"2026-03-13 16:00:00","2026-11-08 17:00:00",false
+688,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","Ծիծեռնակաբերդի խճուղի հ.12/5, 13, 13/1, 39, 39/1, 39/2, 39/3, 39/4, 39/5",yerevan_gis,DDSPA0757,CLARITY_NODE,40.182297,44.481080,,"2026-03-17 16:00:00","2026-11-08 17:00:00",false
+689,328,dilijan,,Center,"Moldovakan str",iqair,69c62e8293c0696b294f5cad,iqair,40.741100,44.868200,,"2026-03-27 11:00:00","2026-11-08 17:00:00",false
+690,30,yerevan,malatia-sebastia,"Tsitsernakaberd highway, 1..4","Ծիծեռնակաբերդի խճուղի հ.12/5, 13, 13/1, 39, 39/1, 39/2, 39/3, 39/4, 39/5",yerevan_gis,DMWDI1654,CLARITY_NODE,40.181398,44.480768,,"2026-04-01 15:00:00","2026-11-08 17:00:00",false
+691,329,yerevan,arabkir,"38 Hovsep Emini st","Հովսեփ Էմինի 38 ",yerevan_gis,DZQUW8113,CLARITY_NODE,40.205734,44.494579,,"2026-04-01 16:00:00","2026-11-08 17:00:00",false
+692,329,yerevan,arabkir,"38 Hovsep Emini st","Հովսեփ Էմինի 38",yerevan_gis,DGFYK5190,CLARITY_NODE,40.205493,44.494824,,"2026-04-01 16:00:00","2026-11-08 17:00:00",false
+693,201,tsaghkadzor,,"Kechi House","Kechi House - Tsaghkadzor",iqair,7a4329ff7b2606a4943a,air_gradient,40.527700,44.711200,,"2026-04-01 08:00:00","2026-08-20 01:00:00",true
+694,201,tsaghkadzor,,"Kechi House","Kechi House - Tsaghkadzor",air_gradient,185222,air_gradient,40.527700,44.711200,,"2026-04-05 17:45:18","2026-11-08 17:15:23",false
+695,330,yerevan,kentron,"130/11, 124/10 Antarayin Street","Անտառային փ. 130/11",yerevan_gis,DQKPZ0255,CLARITY_NODE,40.193497,44.512304,,"2026-04-09 14:00:00","2026-11-08 17:00:00",false
+696,330,yerevan,kentron,"130/11, 124/10 Antarayin Street","Անտառային փ. 130/11",yerevan_gis,DBAVT4053,CLARITY_NODE,40.193070,44.512306,,"2026-04-09 14:00:00","2026-11-08 17:00:00",false
+697,330,yerevan,kentron,"130/11, 124/10 Antarayin Street","Վերին Անտառային հ․124/10 ",yerevan_gis,DJBIU9012,CLARITY_NODE,40.193616,44.512405,,"2026-04-09 18:00:00","2026-11-08 17:00:00",false
+698,330,yerevan,kentron,"130/11, 124/10 Antarayin Street","Վերին Անտառային հ․124/10 ",yerevan_gis,DLXWT0114,CLARITY_NODE,40.193969,44.512689,,"2026-04-09 18:00:00","2026-09-08 07:00:00",false
+699,331,yerevan,shengavit,"31/13 Nerkin Charbakh 3rd Street","Ներքին Չարբախ 3-րդ փողոց 31/13 ",yerevan_gis,DXUBR6484,CLARITY_NODE,40.128215,44.445925,,"2026-04-09 18:00:00","2026-11-08 17:00:00",true
+700,331,yerevan,shengavit,"31/13 Nerkin Charbakh 3rd Street","Ներքին Չարբախ 3-րդ փողոց 31/13 ",yerevan_gis,DTLQM7487,CLARITY_NODE,40.127540,44.446510,,"2026-04-09 18:00:00","2026-11-08 17:00:00",false
+701,333,yerevan,kentron,,"ELDORADO Hyusisayin 1",iqair,69d8736c4ad45b1e8bcafcd1,iqair,40.184000,44.515000,,"2026-04-10 07:00:00","2026-11-08 17:00:00",false
+702,332,yerevan,avan,,"ELDORADO AVAN",iqair,69d89089943adcfe4c65ec8b,iqair,40.222500,44.560500,,"2026-04-10 09:00:00","2026-11-08 17:00:00",false
+703,186,yerevan,arabkir,"Nairi Zaryan street, 13","Նաիրի Զարյան փ. 11-13",yerevan_gis,DZWKN3259,CLARITY_NODE,40.204802,44.510595,,"2026-04-14 17:00:00","2026-11-08 17:00:00",false
+704,334,yerevan,nork-marash,"58/15 G. Hovsepyan Street","Գ. Հովսեփյան 58/15",yerevan_gis,DFZCY5583,CLARITY_NODE,40.176565,44.534303,,"2026-04-17 09:00:00","2026-11-08 17:00:00",false
+705,334,yerevan,nork-marash,"58/15 G. Hovsepyan Street","Գ. Հովսեփյան 58/15",yerevan_gis,DPVEC2466,CLARITY_NODE,40.176673,44.534804,,"2026-04-17 09:00:00","2026-11-08 17:00:00",false
+706,335,arzakan,,,"Apricot hotel Aghveran",iqair,69ef33a2a3e610dfb8805ad6,iqair,40.509600,44.590600,,"2026-04-27 13:00:00","2026-11-08 17:00:00",false
+707,246,yerevan,arabkir,"17 Hrachya Tamrazyan Street","Արաբկիր 23 փողոց, 17 ",yerevan_gis,DWTBF2817,CLARITY_NODE,40.201007,44.509004,,"2026-05-06 12:00:00","2026-11-08 17:00:00",false
+708,246,yerevan,arabkir,"17 Hrachya Tamrazyan Street","Արաբկիր 23 փողոց, 17 ",yerevan_gis,DHBHZ7073,CLARITY_NODE,40.200871,44.509083,,"2026-05-06 12:00:00","2026-11-08 17:00:00",false
+710,336,yerevan,kentron,"4 Derenik Demirchyan Street","Դեմիրճյան 2-4 ",yerevan_gis,DKSAT6907,CLARITY_NODE,40.190227,44.507521,,"2026-05-19 17:00:00","2026-11-08 17:00:00",false
+711,336,yerevan,kentron,"4 Derenik Demirchyan Street","Դեմիրճյան 2-4 ",yerevan_gis,DDCMB4058,CLARITY_NODE,40.189962,44.506828,,"2026-05-20 10:00:00","2026-11-08 17:00:00",false
+712,201,tsaghkadzor,,"Kechi House","Kechi House - Tsaghkadzor",air_gradient,193486,air_gradient,40.527969,44.711890,,"2026-05-22 10:41:01","2026-07-08 18:09:09",true
+714,91,yerevan,davtashen,"Tigran Petrosyan Street, 81/4","Տ. Պետրոսյան փ. 81/2 ",yerevan_gis,DXETJ1116,CLARITY_NODE,40.227134,44.498699,,"2026-06-01 18:00:00","2026-11-08 17:00:00",false
+715,338,yerevan,kentron,"16 Yekmalyan Street","Մ. Եկմալյան փողոց նրբանցք 16",yerevan_gis,DRMPA0832,CLARITY_NODE,40.184026,44.509014,,"2026-06-08 12:00:00","2026-11-08 17:00:00",false
+716,338,yerevan,kentron,"16 Yekmalyan Street","Մ. Եկմալյան փողոց նրբանցք 16",yerevan_gis,DEPKG5545,CLARITY_NODE,40.183808,44.508766,,"2026-06-08 12:00:00","2026-09-15 12:00:00",false
+717,337,yerevan,kentron,"10/1 Gohar Gasparyan Stree","Գոհար Գասպարյան 10/1",yerevan_gis,DPRVB5452,CLARITY_NODE,40.193356,44.514454,,"2026-06-10 08:00:00","2026-09-14 12:00:00",false
+718,337,yerevan,kentron,"10/1 Gohar Gasparyan Stree","Գոհար Գասպարյան 10/1",yerevan_gis,DQKPK4707,CLARITY_NODE,40.193263,44.514113,,"2026-06-10 08:00:00","2026-11-08 17:00:00",false
+719,341,yerevan,kentron,"31 Derenik Demirchyan Street",,sensor_community,99632,PMS5003,40.186000,44.506000,1025.30,"2026-06-11 19:57:47","2026-11-08 17:14:02",true
+720,341,yerevan,kentron,"31 Derenik Demirchyan Street",,sensor_community,99633,BME280,40.186000,44.506000,1025.30,"2026-06-11 19:57:47","2026-08-10 07:24:03",true
+721,340,yerevan,kentron,"4/6 Saryan Street", GMC-800,gmcmap,82194169113,gmc,40.187258,44.508460,,"2026-06-15 01:18:19","2026-06-17 17:17:10",false
+722,339,yerevan,kentron,"Derenik Demirchyan 2/3","Derenik Demirchyan 2/3",iqair,6a30c4c56a26f2c13df261db,iqair,40.190800,44.507100,,"2026-06-16 07:00:00","2026-11-08 17:00:00",false
+723,66,yerevan,davtashen,"Pirumyanneri street, 7/6, 13","Փիրումյաներ 13",yerevan_gis,DNGYA3825,CLARITY_NODE,40.219682,44.496958,,"2026-06-16 14:00:00","2026-11-08 17:00:00",false
+724,71,yerevan,nor-nork,"David-Bek street, 105","Դավիթ Բեկի 105",yerevan_gis,DTTKC7406,CLARITY_NODE,40.169534,44.547636,,"2026-06-16 14:00:00","2026-11-08 17:00:00",false
+725,342,yerevan,arabkir,"12 Nikoghayos Tigranyan Street","Yerevan, Tolbukhini-34",air_gradient,197101,air_gradient,40.210784,44.522193,,"2026-06-30 15:38:29","2026-11-08 17:15:35",false
+726,343,yerevan,ajapnyak,"84 Silikyan District 12th St.","Սիլիկյան թաղամաս, 12-րդ փողոց, 84 հողամաս",yerevan_gis,DXEWX0890,CLARITY_NODE,40.219867,44.414422,,"2026-07-01 16:00:00","2026-11-08 17:00:00",false
+727,343,yerevan,ajapnyak,"84 Silikyan District 12th St.","Սիլիկյան թաղամաս, 12-րդ փողոց, 84 հողամաս",yerevan_gis,DJVUA7768,CLARITY_NODE,40.220461,44.411117,,"2026-07-01 16:00:00","2026-07-29 07:00:00",false
+728,281,yerevan,ajapnyak,"10 Shinarnari Street","Kuuuzya ArmAQI",airquality_am,728,"SDS011,BME280",40.195163,44.475518,,"2026-07-04 15:04:41","2026-11-08 17:17:19",true
+729,214,yerevan,avan,," GMC 500+",gmcmap,536d06fd60bff44d1a4c169460670d31,gmc,40.224494,44.546245,,"2026-07-06 04:34:00","2026-11-08 16:19:10",false
+730,259,yerevan,davtashen,"Tigran Petrosyan 31/12","Տիգրան Պետրոսյան 31/12",yerevan_gis,DESBH9415,CLARITY_NODE,40.222031,44.493627,,"2026-07-06 17:00:00","2026-07-22 08:00:00",false
+731,210,yerevan,kanaker-zeytun,"Paruyr Sevak Street 5/1","Պարույր Սևակի փողոց 5/1",yerevan_gis,DNPZI9115,CLARITY_NODE,40.209000,44.535310,,"2026-07-06 17:00:00","2026-11-08 17:00:00",false
+732,344,yerevan,davtashen,"46/6 Davtashen 4th District","Դավթաշեն 4-րդ թաղ. 46/6 ",yerevan_gis,DPLQV7624,CLARITY_NODE,40.225691,44.502401,,"2026-07-16 09:00:00","2026-09-24 09:00:00",false
+733,344,yerevan,davtashen,"46/6 Davtashen 4th District","Դավթաշեն 4-րդ թաղ. 46/6 ",yerevan_gis,DBNBA6682,CLARITY_NODE,40.225493,44.502574,,"2026-07-16 09:00:00","2026-11-08 17:00:00",false
+734,47,yerevan,kentron,"Aram street, 32","32 Aram street, Yerevan, Armenia",iqair,4992ff6df3368b7027bc,clarity,40.181230,44.513890,,"2026-07-23 09:00:00","2026-08-19 23:00:00",true
+735,46,yerevan,shengavit,"Arshakunyats Avenue, 27/3","27/3 Arshakunyats street, Yerevan, Armenia",iqair,0e6808cbc81028863672,clarity,40.157960,44.504910,,"2026-07-23 10:00:00","2026-08-20 00:00:00",true
+736,51,yerevan,davtashen,"1st quarter Davtashen, 61","61 Davtashen 1-st street, Yerevan, Armenia",iqair,31df7749208e8beded45,clarity,40.219130,44.485680,,"2026-07-23 09:00:00","2026-08-10 00:00:00",true
+737,66,yerevan,davtashen,"Pirumyanneri street, 7/6, 13",Pirumyanshin,iqair,a4cc8136ce577c6a0ac0,clarity,40.220030,44.496170,,"2026-07-23 09:00:00","2026-08-20 00:00:00",true
+738,94,yerevan,avan,"Acharyan Street, 37/1","Hrach ev Ruben",iqair,a9cb904363b41864e3b2,clarity,40.230070,44.556420,,"2026-07-23 10:00:00","2026-08-20 01:00:00",true
+739,342,yerevan,arabkir,"12 Nikoghayos Tigranyan Street","Yerevan, Tolbukhini-34",iqair,a5efc14d675c6dd56f65,air_gradient,40.210784,44.522193,,"2026-07-22 08:00:00","2026-08-19 23:00:00",true
+740,31,yerevan,kanaker-zeytun,"Dro street, 22","22 Dro street, Yerevan, Armenia",iqair,ca6f72e39536609550c5,clarity,40.205290,44.544330,,"2026-07-23 10:00:00","2026-08-20 01:00:00",true
+741,29,yerevan,kanaker-zeytun,"Dro street, 13/1","13/1 Dro street, Yerevan, Armenia",iqair,f613cd2c1aeff791aab6,clarity,40.203170,44.541500,,"2026-07-23 10:00:00","2026-08-20 00:00:00",true
+742,40,yerevan,arabkir,"Svetlana Grigoryan street, 21","21 S.Grigoryan street, Yerevan, Armenia",iqair,788d817ff6354401778d,clarity,40.201070,44.515870,,"2026-07-23 09:00:00","2026-08-20 01:00:00",true
+743,41,yerevan,malatia-sebastia,"Isakov Avenue, 22/1","22/1 Isakov street, Yerevan, Armenia",iqair,7a046507963b170cc3bd,clarity,40.157580,44.459890,,"2026-07-23 09:00:00","2026-08-20 01:00:00",true
+744,42,yerevan,malatia-sebastia,"Leningradyan street , 23/18","23/18 Leningradyan street, Yerevan, Armenia",iqair,6cb02d1749e851dd1007,clarity,40.189060,44.472000,,"2026-07-23 09:00:00","2026-08-20 00:00:00",true
+745,52,yerevan,nork-marash,"Garegin Hovsepyan Street, 64/7","64/7 G.Hovsepyan street, Yerevan, Armenia",iqair,b91f93987ab738707aa7,clarity,40.174520,44.535180,,"2026-07-23 10:00:00","2026-08-20 00:00:00",true
+746,79,yerevan,kentron,"Verin Antarayin Street, 144, 123/4, 125/4","Park residence",iqair,86f44af5bd36c17167a4,clarity,40.195330,44.512450,,"2026-07-23 10:00:00","2026-08-20 00:00:00",true
+747,37,yerevan,arabkir,"Griboyedov street, 17","17 Griboyedov street, Yerevan, Armenia",iqair,9b6c0aca541065d2a2b1,clarity,40.211420,44.512740,,"2026-07-23 10:00:00","2026-08-20 00:00:00",true
+748,358,yerevan,kentron,"7/1 Antarayin Street","Անտառային փ. 7/1 ",yerevan_gis,DBTER8729,CLARITY_NODE,40.197135,44.510658,,"2026-07-24 09:00:00","2026-11-08 17:00:00",false
+749,358,yerevan,kentron,"7/1 Antarayin Street","Անտառային փ. 7/1 ",yerevan_gis,DKCZL6427,CLARITY_NODE,40.197009,44.510285,,"2026-07-24 09:00:00","2026-11-08 17:00:00",false
+750,346,dzoraxpyur,,,Vibecode.Space,air_gradient,200727,air_gradient,40.183074,44.645332,,"2026-07-24 17:16:07","2026-11-08 17:15:19",false
+751,53,yerevan,nork-marash,"Aytsemnik Urartu Street, 82/5","82/5 Aytsemnik Urartu street, Yerevan, Armenia",iqair,ee88264121aa1d23f516,clarity,40.177920,44.543390,,"2026-07-23 10:00:00","2026-08-20 00:00:00",true
+752,250,yerevan,kentron,"Antarayin Street, 164/2","Harutyun Margaryan",iqair,de51b14eacb58bc68f4f,clarity,40.194100,44.508730,,"2026-07-23 09:00:00","2026-08-20 01:00:00",true
+765,347,yerevan,arabkir,"8 Vagarsh Vagarshyan St.","Վաղարշ Վաղարշյան 8",yerevan_gis,DHGJV7237,CLARITY_NODE,40.197666,44.502643,,"2026-07-22 04:00:00","2026-11-08 17:00:00",false
+766,347,yerevan,arabkir,"8 Vagarsh Vagarshyan St.","Վաղարշ Վաղարշյան 8",yerevan_gis,DCSHB4649,CLARITY_NODE,40.197797,44.502342,,"2026-07-22 04:00:00","2026-09-24 09:00:00",false
+767,348,yerevan,davtashen,"2/18 Anastas Mikoyan Street","Ա․ Միկոյան 2/18",yerevan_gis,DQENF9208,CLARITY_NODE,40.211147,44.488533,,"2026-07-22 04:00:00","2026-11-08 17:00:00",false
+768,348,yerevan,davtashen,"2/18 Anastas Mikoyan Street","Ա․ Միկոյան 2/18",yerevan_gis,DRZBJ8392,CLARITY_NODE,40.210624,44.487954,,"2026-07-22 04:00:00","2026-09-15 14:00:00",false
+769,349,yerevan,arabkir,"12 Davit Hovhannes Street","Դավիթ Հովհաննես 12 ",yerevan_gis,DUZXV3964,CLARITY_NODE,40.201251,44.508164,,"2026-07-22 14:00:00","2026-11-08 17:00:00",false
+770,349,yerevan,arabkir,"12 Davit Hovhannes Street","Դավիթ Հովհաննես 12 ",yerevan_gis,DCVXD8571,CLARITY_NODE,40.201554,44.508050,,"2026-07-22 14:00:00","2026-09-14 14:00:00",false
+771,259,yerevan,davtashen,"Tigran Petrosyan 31/12",,yerevan_gis,DMRDG9570,CLARITY_NODE,40.222031,44.493627,,"2026-07-22 14:00:00","2026-07-27 15:00:00",false
+772,92,yerevan,davtashen,"4th quarter Davtashen, 46/12","Դավթաշեն 4-րդ թաղ․, 46/12 հողատարածք",yerevan_gis,DAAXS0948,CLARITY_NODE,40.227528,44.503210,,"2026-07-22 14:00:00","2026-10-16 04:00:00",false
+773,350,yerevan,kentron,"India Street","ք․ Երևան, Հնդկաստանի փողոց 2",yerevan_gis,DQHBQ3330,CLARITY_NODE,40.181269,44.498871,,"2026-07-24 08:00:00","2026-11-08 17:00:00",false
+774,350,yerevan,kentron,"India Street","ք․ Երևան, Հնդկաստանի փողոց 2",yerevan_gis,DKAXS9758,CLARITY_NODE,40.180847,44.498331,,"2026-07-27 14:00:00","2026-11-08 17:00:00",false
+776,353,ptghni,,,,sensor_community,83835,SDS011,40.262000,44.590000,1372.70,"2026-07-29 13:05:42","2026-11-08 17:14:05",false
+777,353,ptghni,,,,sensor_community,83836,BME280,40.262000,44.590000,1372.70,"2026-07-29 13:05:42","2026-11-08 17:14:05",false
+778,352,yerevan,davtashen,"13/2 Davtashen 1st District","Դավթաշեն 1-ին թաղ. 13/2",yerevan_gis,DEQJX1281,CLARITY_NODE,40.218862,44.485778,,"2026-07-30 08:00:00","2026-11-08 17:00:00",false
+780,352,yerevan,davtashen,"13/2 Davtashen 1st District","Դավթաշեն 1-ին թաղ. 13/2",yerevan_gis,DGNXB4081,CLARITY_NODE,40.218659,44.485422,,"2026-07-30 08:00:00","2026-11-08 17:00:00",false
+781,351,yerevan,arabkir,"1/3 Gevorg Vardanyan Street","Գևորգ Վարդանյան 1/3",yerevan_gis,DWKRN2260,CLARITY_NODE,40.202957,44.512071,,"2026-07-30 09:00:00","2026-08-17 07:00:00",false
+782,351,yerevan,arabkir,"1/3 Gevorg Vardanyan Street","Գևորգ Վարդանյան 1/3",yerevan_gis,DCRSH8881,CLARITY_NODE,40.202777,44.511497,,"2026-07-30 09:00:00","2026-11-08 17:00:00",false
+783,357,yerevan,nor-nork,"8 Gyulikekhvyan Street","Գյուլիքեխվյան փ. 8 ",yerevan_gis,DWDSG3892,CLARITY_NODE,40.188628,44.568221,,"2026-07-30 09:00:00","2026-11-08 17:00:00",false
+784,354,yerevan,ajapnyak,"7 Bashinjaghyan St.","Բաշինջաղյան փ. 7",yerevan_gis,DFMTL0811,CLARITY_NODE,40.204966,44.468424,,"2026-07-30 16:00:00","2026-11-08 17:00:00",false
+785,354,yerevan,ajapnyak,"7 Bashinjaghyan St.","Բաշինջաղյան փ. 7",yerevan_gis,DCYSS7763,CLARITY_NODE,40.204921,44.468000,,"2026-07-30 17:00:00","2026-11-08 17:00:00",false
+786,134,yerevan,malatia-sebastia,"Leningradyan street , 19/11","Լենինգրադյան փ. 19/10",yerevan_gis,DDWMZ2689,CLARITY_NODE,40.188845,44.473319,,"2026-07-30 17:00:00","2026-11-08 17:00:00",false
+787,134,yerevan,malatia-sebastia,"Leningradyan street , 19/11","Բաշինջաղյան փ. 7",yerevan_gis,DCWLZ1498,CLARITY_NODE,40.189153,44.473372,,"2026-07-30 17:00:00","2026-11-08 17:00:00",false
+789,355,yerevan,arabkir,"8 Malkhasyants Street","Մալխասյանց փ. 8",yerevan_gis,DGVDX7478,CLARITY_NODE,40.211663,44.508605,,"2026-07-31 16:00:00","2026-11-08 17:00:00",false
+790,355,yerevan,arabkir,"8 Malkhasyants Street","Մալխասյանց փ. 8",yerevan_gis,DXERD3486,CLARITY_NODE,40.211677,44.507816,,"2026-07-31 16:00:00","2026-11-08 17:00:00",false
+791,356,yerevan,ajapnyak,"138/13 Vakhtang Ananyan Street","Ս. Լուկաշինի փ. 37/54",yerevan_gis,DWXYK5844,CLARITY_NODE,40.191477,44.445406,,"2026-07-31 16:00:00","2026-11-08 17:00:00",false
+792,356,yerevan,ajapnyak,"138/13 Vakhtang Ananyan Street","Ս. Լուկաշինի փ. 37/54",yerevan_gis,DSUJF7910,CLARITY_NODE,40.191451,44.445943,,"2026-07-31 16:00:00","2026-11-08 17:00:00",false
+793,362,yerevan,arabkir,"4B Vahagn Davtyan Street","Գ. Վարդանյան փ. 21-2",yerevan_gis,DUGNM6004,CLARITY_NODE,40.197107,44.513414,,"2026-08-05 15:00:00","2026-11-08 17:00:00",false
+794,362,yerevan,arabkir,"4B Vahagn Davtyan Street","Գ. Վարդանյան փ. 21-2",yerevan_gis,DJVCN9952,CLARITY_NODE,40.197305,44.513176,,"2026-08-05 15:00:00","2026-11-08 17:00:00",false
+795,361,yerevan,kentron,"3/2 Abovyan Street","Աբովյան փ. 3 ",yerevan_gis,DXKXY1338,CLARITY_NODE,40.181254,44.515923,,"2026-08-05 15:00:00","2026-11-08 17:00:00",false
+796,361,yerevan,kentron,"3/2 Abovyan Street","Աբովյան փ. 3 ",yerevan_gis,DIYGQ3128,CLARITY_NODE,40.181134,44.515801,,"2026-08-05 15:00:00","2026-11-08 17:00:00",false
+797,164,abovyan,,Abovyan,"Abovyan ArmAQI",airquality_am,797,"SDS011,BME280",40.274108,44.629860,,"2026-08-06 10:54:04","2026-11-08 17:19:14",false
+798,359,gyumri,,"21 Manushyan Street",,sensor_community,100415,SDS011,40.811867,43.848406,1576.20,"2026-08-06 11:16:31","2026-09-24 23:06:51",false
+799,359,gyumri,,"21 Manushyan Street",,sensor_community,100416,BME280,40.811867,43.848406,1576.20,"2026-08-06 11:45:40","2026-09-24 23:06:51",false
+800,353,ptghni,,,"Ptgni ArmAQI",airquality_am,800,"SDS011,BME280",40.262000,44.590000,,"2026-08-06 17:07:30","2026-11-08 17:19:00",false
+801,109,yerevan,arabkir,"Nairi Zaryan street","Целующиеся дома ArmAQI",airquality_am,801,"SDS011,BME280",40.203465,44.516931,,"2026-08-06 19:21:05","2026-11-08 17:19:48",false
+802,14,yerevan,kanaker-zeytun,"Babayan street","Green Green ArmAQI",airquality_am,802,"SDS011,BME280",40.198116,44.521262,,"2026-08-20 15:52:44","2026-11-08 17:19:24",false
+803,16,vanadzor,,"Myasnikyan Street","Myasnikyan street (ArmAqi.org)",airquality_am,803,"SDS011,BME280",40.802651,44.487345,,"2026-08-06 20:30:08","2026-11-08 17:18:59",false
+826,363,karinj,,"Karinj Castle","Karinj Castle",iqair,6a0a7f43b9610d51fb060211,iqair,40.977900,44.680400,,"2026-08-05 21:00:00","2026-11-08 17:00:00",false
+855,6,gyumri,,"Shirakatsi Street","54, улица Ширакаци, Гюмри, Ширакская область, 3108, Армения",airquality_am,855,"SDS011,BME280",40.795000,43.835000,,"2026-08-12 13:49:56","2026-11-08 17:20:00",false
+856,20,gyumri,,"Aghasi Khanjyan Street","6/2, улица Чайковского, Гюмри, Ширакская область, 3103, Армения",airquality_am,856,"SDS011,BME280",40.804971,43.853293,,"2026-08-12 13:44:59","2026-11-08 17:19:12",false
+857,290,yerevan,avan,"67/3 Acharyan Street","Զ. Սարկավագի փողոց 128",yerevan_gis,DUFAL9859,CLARITY_NODE,40.231140,44.556219,,"2026-08-12 17:00:00","2026-11-08 17:00:00",false
+858,290,yerevan,avan,"67/3 Acharyan Street","Զ. Սարկավագի փողոց 128",yerevan_gis,DMJNS8553,CLARITY_NODE,40.230468,44.555493,,"2026-08-12 17:00:00","2026-08-17 07:00:00",false
+859,77,yerevan,nor-nork,"Gyurjyan street, 14/1","Գյուրջյան փողոց 14/6",yerevan_gis,DLPZI9183,CLARITY_NODE,40.186202,44.554374,,"2026-08-13 15:00:00","2026-11-08 17:00:00",false
+860,77,yerevan,nor-nork,"Gyurjyan street, 14/1","Գյուրջյան փողոց 14/6",yerevan_gis,DPHDD2532,CLARITY_NODE,40.186452,44.554714,,"2026-08-13 16:00:00","2026-11-08 17:00:00",false
+861,65,yerevan,kanaker-zeytun,"David Anhaght street, 6","Կ. ՈՒլնեցու փողոց 43/5 ",yerevan_gis,DZVBR2810,CLARITY_NODE,40.201623,44.531144,,"2026-08-13 17:00:00","2026-11-08 17:00:00",false
+862,65,yerevan,kanaker-zeytun,"David Anhaght street, 6","Կ. ՈՒլնեցու փողոց 43/5 ",yerevan_gis,DSZXV7397,CLARITY_NODE,40.201137,44.531416,,"2026-08-13 17:00:00","2026-11-08 17:00:00",false
+863,369,yerevan,nor-nork,"Mayak district, 27/3","Մայակ թ., 27/3",yerevan_gis,DWECR5265,CLARITY_NODE,40.186310,44.594957,,"2026-08-17 09:00:00","2026-11-08 17:00:00",false
+864,369,yerevan,nor-nork,"Mayak district, 27/3","Մայակ թ., 27/3",yerevan_gis,DRRYV7506,CLARITY_NODE,40.186585,44.595084,,"2026-08-17 09:00:00","2026-11-08 17:00:00",false
+865,368,yerevan,malatia-sebastia,"Luyser Residential Complex","Luyser Residential Complex",iqair,6a853f5ebd8eec80d2a250c1,iqair,40.187800,44.470400,,"2026-08-19 10:00:00","2026-11-08 17:00:00",false
+866,365,sevan,,"Apple WeatherKit Data",Севан,weather_kit,sevan,WEATHER_KIT,40.561000,44.975000,1900.00,"2023-01-01 00:00:00","2026-11-08 17:15:39",false
+867,366,hrazdan,,"Apple WeatherKit Data",Раздан,weather_kit,hrazdan,WEATHER_KIT,40.522000,44.765000,1675.00,"2023-01-01 00:00:00","2026-11-08 17:15:38",false
+868,367,ijevan,,"Apple WeatherKit Data",Иджеван,weather_kit,ijevan,WEATHER_KIT,40.875442,45.152295,733.00,"2023-01-01 00:00:00","2026-11-08 17:15:38",false
+869,370,yerevan,kentron,"28 Pap Tagavor Street","Պապ թագավոր, Սարյան, Փ. Բուզանդի փողոցներով սահմանափակված տարածք",yerevan_gis,DIPTJ1508,CLARITY_NODE,40.182744,44.505232,,"2026-08-20 15:00:00","2026-11-08 17:00:00",false
+870,370,yerevan,kentron,"28 Pap Tagavor Street","Պապ թագավոր, Սարյան, Փ. Բուզանդի փողոցներով սահմանափակված տարածք",yerevan_gis,DYAQC8957,CLARITY_NODE,40.182813,44.505102,,"2026-08-20 15:00:00","2026-11-08 17:00:00",false
+871,371,yerevan,nor-nork,"2/1 Lvovyan Street","Լվովյան փ. 2/1",yerevan_gis,DQUBP4474,CLARITY_NODE,40.203188,44.563933,,"2026-08-24 16:00:00","2026-11-08 17:00:00",false
+872,371,yerevan,nor-nork,"2/1 Lvovyan Street","Լվովյան փ. 2/1",yerevan_gis,DEQFU8021,CLARITY_NODE,40.203527,44.564089,,"2026-08-24 16:00:00","2026-11-08 17:00:00",false
+873,373,tsaghkunk,,"Tsaghkunk Restaurant & Glkhatun","Gegharkunik, Tsaghkunk Glkhatun",climate_net,56,climatenet-v1,40.578409,44.877296,,"2026-08-24 16:00:00","2026-11-08 17:15:00",false
+874,374,yerevan,nor-nork,"Pavel Safyan Passage","Պ. Սաֆյան անցուղի 4",yerevan_gis,DPRFP8757,CLARITY_NODE,40.199680,44.568391,,"2026-08-25 16:00:00","2026-11-08 17:00:00",false
+875,374,yerevan,nor-nork,"Pavel Safyan Passage","Պ. Սաֆյան անցուղի 4",yerevan_gis,DNZVX1411,CLARITY_NODE,40.199807,44.568021,,"2026-08-25 16:00:00","2026-11-08 17:00:00",false
+876,334,yerevan,nork-marash,"58/15 G. Hovsepyan Street","Իսակովի 22/1",yerevan_gis,DAAVQ5482,CLARITY_NODE,40.176828,44.533479,,"2026-08-28 18:00:00","2026-11-08 17:00:00",false
+877,334,yerevan,nork-marash,"58/15 G. Hovsepyan Street","Իսակովի 22/1",yerevan_gis,DTLFP3008,CLARITY_NODE,40.176351,44.533573,,"2026-08-28 18:00:00","2026-11-08 17:00:00",false
+878,375,yerevan,kanaker-zeytun,"Rubinyants street, 27/78","Ռուբինյանց փ․ 27/78",yerevan_gis,DMCHW1016,CLARITY_NODE,40.214159,44.552350,,"2026-08-31 12:00:00","2026-10-01 04:00:00",false
+879,298,yerevan,avan,"72/2 Marshal Babajanyan Street","Մարշալ Բաբաջանյան փողոց 72/2",yerevan_gis,DLNWE0646,CLARITY_NODE,40.219978,44.578754,,"2026-08-31 15:00:00","2026-10-10 15:00:00",false
+880,298,yerevan,avan,"72/2 Marshal Babajanyan Street","Մարշալ Բաբաջանյան փողոց 72/2",yerevan_gis,DCBGH8851,CLARITY_NODE,40.220213,44.578512,,"2026-08-31 16:00:00","2026-11-08 17:00:00",false
+881,346,dzoraxpyur,,,Vibecode.Space,iqair,1957b8bb9cfef69db9af,air_gradient,40.183074,44.645332,,"2026-08-30 08:00:00","2026-11-08 11:00:00",true
+882,376,yerevan,arabkir,"31/5 Hrachya Kochar Street","Հրաչյա Քոչար 139",yerevan_gis,DWPXM6368,CLARITY_NODE,40.203187,44.505945,,"2026-09-08 16:00:00","2026-11-08 17:00:00",false
+883,376,yerevan,arabkir,"31/5 Hrachya Kochar Street","Հրաչյա Քոչար 139",yerevan_gis,DDNZS0501,CLARITY_NODE,40.204290,44.506650,,"2026-09-08 16:00:00","2026-11-08 17:00:00",false
+884,377,yerevan,davtashen,"Dzor-1 District, plots 20, 21, 22","Դավթաշեն, Ձոր 1 թաղամաս 96, 98, 99, 100, 100/1 հողամաս",yerevan_gis,DMPYI9852,CLARITY_NODE,40.217041,44.498755,,"2026-09-08 16:00:00","2026-11-08 17:00:00",false
+885,377,yerevan,davtashen,"Dzor-1 District, plots 20, 21, 22","Դավթաշեն, Ձոր 1 թաղամաս 96, 98, 99, 100, 100/1 հողամաս",yerevan_gis,DUGKZ2016,CLARITY_NODE,40.216640,44.498182,,"2026-09-08 17:00:00","2026-11-08 17:00:00",false
+886,379,yerevan,ajapnyak,"Shahumyan, plot 2","Սիլիկյան թղմ., Շահումյան 2",yerevan_gis,DZWIJ6744,CLARITY_NODE,40.201623,44.427259,,"2026-09-09 16:00:00","2026-11-08 17:00:00",false
+887,379,yerevan,ajapnyak,"Shahumyan, plot 2","Սիլիկյան թղմ., Շահումյան 2",yerevan_gis,DWAAY3368,CLARITY_NODE,40.200010,44.430814,,"2026-09-09 16:00:00","2026-11-08 17:00:00",false
+888,380,yerevan,kanaker-zeytun,"Raynis Residence","Raynis Residence",iqair,6aa27957c908c5f649d33243,iqair,40.201900,44.549300,,"2026-09-10 14:00:00","2026-11-08 17:00:00",false
+889,381,margahovit,,"Passerby's Spring","Passerby's Spring",iqair,6aab5c139025f137dfe35bd0,iqair,40.714900,44.676700,,"2026-09-17 07:00:00","2026-11-08 17:00:00",false
+890,382,yerevan,kanaker-zeytun,"76/2 Grigor Hasratyan Street","Անտառային 164/2",yerevan_gis,DKUGL6522,CLARITY_NODE,40.200427,44.549546,,"2026-09-18 18:00:00","2026-11-08 17:00:00",false
+891,382,yerevan,kanaker-zeytun,"76/2 Grigor Hasratyan Street","Անտառային 164/2",yerevan_gis,DBKHX7600,CLARITY_NODE,40.200748,44.549645,,"2026-09-18 18:00:00","2026-11-08 17:00:00",false
+892,383,sevkar,,Sevkar,Sevkar,airquality_am,892,"SDS011,BME280",41.016399,45.137457,,"2026-09-21 16:47:08","2026-11-08 17:19:17",false
+893,383,sevkar,,Sevkar,,sensor_community,100788,SDS011,41.018000,45.138000,872.00,"2026-09-21 16:54:26","2026-11-08 17:11:56",false
+894,384,yerevan,ajapnyak,"G-1 district, 42/7","Գ-1 թաղամաս 42/7 հասցեում",yerevan_gis,DYYNG9193,CLARITY_NODE,40.207514,44.447827,,"2026-09-25 15:00:00","2026-11-08 17:00:00",false
+895,384,yerevan,ajapnyak,"G-1 district, 42/7","Գ-1 թաղամաս 42/7 հասցեում",yerevan_gis,DHBMA2149,CLARITY_NODE,40.207623,44.448285,,"2026-09-25 15:00:00","2026-11-08 17:00:00",false
+896,385,yerevan,davtashen,"G-1 district, 5/2","Ս. Գևորգյան փողոց 106/19 հողամաս",yerevan_gis,DPIMZ5848,CLARITY_NODE,40.219066,44.469469,,"2026-10-02 10:00:00","2026-11-08 17:00:00",false
+897,385,yerevan,davtashen,"G-1 district, 5/2","Ս. Գևորգյան փողոց 106/19 հողամաս",yerevan_gis,DMBGC3084,CLARITY_NODE,40.219485,44.469725,,"2026-10-02 10:00:00","2026-11-02 07:00:00",false
+898,386,yerevan,shengavit,"33/5 Bagratunyats Avenue","Բագրատունյաց 33/5",yerevan_gis,DQPVV1553,CLARITY_NODE,40.147659,44.489087,,"2026-10-06 16:00:00","2026-11-08 17:00:00",false
+899,386,yerevan,shengavit,"33/5 Bagratunyats Avenue","Բագրատունյաց 33/5",yerevan_gis,DRHCQ0378,CLARITY_NODE,40.147773,44.488790,,"2026-10-06 16:00:00","2026-11-08 17:00:00",false
+900,387,yerevan,nor-nork,"19 Lvovyan Street","Լվովյան 19/9",yerevan_gis,DHXXH8199,CLARITY_NODE,40.199070,44.554898,,"2026-10-07 15:00:00","2026-11-08 17:00:00",false
+901,387,yerevan,nor-nork,"19 Lvovyan Street","Լվովյան 19/9",yerevan_gis,DQKJM0632,CLARITY_NODE,40.199243,44.555369,,"2026-10-07 15:00:00","2026-11-08 17:00:00",false
+902,388,yerevan,kentron,"13 Argishti Street","Argishti 13",air_gradient,208746,air_gradient,40.170267,44.503930,,"2026-10-09 15:45:07","2026-11-05 16:14:34",false
+903,389,yerevan,nor-nork,"107 David-Bek Street","Դավիթ Բեկի 107",yerevan_gis,DJRNE4976,CLARITY_NODE,40.170904,44.549045,,"2026-10-14 10:00:00","2026-11-08 17:00:00",false
+904,389,yerevan,nor-nork,"107 David-Bek Street","Դավիթ Բեկի 107",yerevan_gis,DSYKW4080,CLARITY_NODE,40.171255,44.549703,,"2026-10-14 10:00:00","2026-11-08 17:00:00",false
+905,390,yerevan,ajapnyak,"Nazarbekyan District, 44/13","Նազարբեկյան 44/3",yerevan_gis,DTMTY1416,CLARITY_NODE,40.214497,44.460989,,"2026-10-20 17:00:00","2026-11-08 17:00:00",false
+906,390,yerevan,ajapnyak,"Nazarbekyan District, 44/13","Նազարբեկյան 44/3",yerevan_gis,DATAW8055,CLARITY_NODE,40.214211,44.461390,,"2026-10-20 17:00:00","2026-11-08 17:00:00",false
+907,391,yerevan,kentron,"22 Saryan Street","Սարյան 22",yerevan_gis,DHIWQ1234,CLARITY_NODE,40.185176,44.505574,,"2026-10-21 17:00:00","2026-11-08 17:00:00",false
+908,391,yerevan,kentron,"22 Saryan Street","Սարյան 22",yerevan_gis,DMFSN1388,CLARITY_NODE,40.184652,44.505138,,"2026-10-21 17:00:00","2026-11-08 17:00:00",false
+909,392,yerevan,nork-marash,"56/6 Garegin Hovsepyan Street","Գարեգին Հովսեփյան 52/5",yerevan_gis,DTQSH3995,CLARITY_NODE,40.177104,44.536223,,"2026-10-22 15:00:00","2026-11-08 17:00:00",false
+910,392,yerevan,nork-marash,"56/6 Garegin Hovsepyan Street","Գարեգին Հովսեփյան 52/5",yerevan_gis,DZZMR7001,CLARITY_NODE,40.176865,44.536848,,"2026-10-22 15:00:00","2026-11-08 17:00:00",false
+911,393,yerevan,arabkir,"1/3 Vahagn Davtyan Street","Ազատության պողոտա 1/25",yerevan_gis,DNGYK4080,CLARITY_NODE,40.196615,44.514716,,"2026-10-23 18:00:00","2026-11-08 17:00:00",false
+912,393,yerevan,arabkir,"1/3 Vahagn Davtyan Street","Ազատության պողոտա 1/25",yerevan_gis,DLZXD2745,CLARITY_NODE,40.196395,44.514183,,"2026-10-23 18:00:00","2026-11-08 17:00:00",false
+913,394,yerevan,avan,"218/4 Marshal Khudyakov Street","Մ․ Բաբաջանյան 119/2",yerevan_gis,DCIVS2218,CLARITY_NODE,40.218430,44.585360,,"2026-10-26 16:00:00","2026-11-08 17:00:00",false
+914,394,yerevan,avan,"218/4 Marshal Khudyakov Street","Մ․ Բաբաջանյան 119/2",yerevan_gis,DPJPZ3661,CLARITY_NODE,40.218702,44.584014,,"2026-10-26 16:00:00","2026-11-08 17:00:00",false
+916,395,yerevan,avan,"Duryan District, 57/2","Ավան Դուրյան թաղամաս 57/2",yerevan_gis,DJMRG6217,CLARITY_NODE,40.210686,44.576541,,"2026-10-29 10:00:00","2026-11-08 17:00:00",false
+917,395,yerevan,avan,"Duryan District, 57/2","Ավան Դուրյան թաղամաս 57/2",yerevan_gis,DAWJP1622,CLARITY_NODE,40.210670,44.576655,,"2026-10-29 10:00:00","2026-11-08 17:00:00",false
+963,108,dilijan,,"Sayat-Nova street","Dilijan, near Tigran Metz Market",armaqi,262/v2,armaqi,40.753230,44.895510,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+964,211,yerevan,arabkir,"Aram Khachaturyan Street","1, улица Арама Хачатуряна, Арабкир, Ереван, 0033, Армения",armaqi,263/v2,armaqi,40.202579,44.491031,,"2026-10-30 14:00:00","2026-11-08 17:15:02",true
+965,212,yerevan,arabkir,"Adonts st","8/1, улица Никогаоса Адонца, Арабкир, Ереван, 0014, Армения",armaqi,264/v2,armaqi,40.214111,44.521227,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+966,15,vanadzor,,"Nersisyan Lane","10, Nersisyan lane, Dimats, Vanadzor, Vanadzor community, Lori Province, 2017, Armenia",armaqi,265/v2,armaqi,40.797250,44.512320,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+967,107,yerevan,erebuni,"Sofia street","85, улица София, Нор Ареш, Эребуни, Ереван, 0020, Армения",armaqi,266/v2,armaqi,40.135866,44.524388,,"2026-10-30 14:00:00","2026-11-01 15:00:00",false
+968,138,gyumri,,"Sevak street","Армения, Гюмри, Ани квартал, улица Паруйра Севака",armaqi,267/v2,armaqi,40.828690,43.830600,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+969,172,yerevan,nor-nork,"Galshoyan street","36, Mushegh Galshoyan street, Nor Nork Block 5, Nor Norq, Yerevan, 0079, Armenia",armaqi,268/v2,armaqi,40.179420,44.566576,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+970,4,yerevan,arabkir,"Aygektsi street","15, улица Арама Хачатуряна, Арабкир, Ереван, 0012, Армения",armaqi,270/v2,armaqi,40.205249,44.498138,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+971,12,yerevan,arabkir,"Keru street","55, Qeri street, Arabkir, Yerevan, 0028, Armenia",armaqi,271/v2,armaqi,40.200770,44.487610,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+972,195,yerevan,shengavit,"Chekhov Street, 39","39, улица Чехова, 3-րդ մաս, Шенгавит, Ереван, 0039, Армения",armaqi,272/v2,armaqi,40.149830,44.475266,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+973,132,yerevan,kentron,"Nalbandyan street","27, проспект Саят-Нова, Кентрон, Ереван, 0001, Армения",armaqi,273/v2,armaqi,40.182006,44.521536,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+974,242,yerevan,kanaker-zeytun,"Hrachya Nersisyan street",Тупик,armaqi,274/v2,armaqi,40.206160,44.531130,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+975,185,yerevan,arabkir,"Nikol Duman street","43, Nikol Duman street, Arabkir, Yerevan, 0028, Armenia",armaqi,275/v2,armaqi,40.200770,44.487610,,"2026-10-30 14:00:00","2026-11-08 17:15:02",false
+976,274,gyumri,,"Abovyan Street",Трудрезерв,armaqi,276/v2,armaqi,40.795638,43.841824,,"2026-10-30 12:00:00","2026-11-08 17:00:00",false
+1016,166,yerevan,malatia-sebastia,"Isakov Avenue, 27/6",,yerevan_gis,DRTLA8985,CLARITY_NODE,40.155524,44.465050,,"2026-11-03 16:00:00","2026-11-08 17:00:00",false
+1018,166,yerevan,malatia-sebastia,"Isakov Avenue, 27/6",,yerevan_gis,DQBHL7111,CLARITY_NODE,40.157587,44.463180,,"2026-11-06 15:00:00","2026-11-08 17:00:00",false
