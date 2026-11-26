@@ -1,0 +1,65 @@
+[
+  {
+    "file": "station_avg_daily.csv",
+    "url": "https://airquality.am/data/station_avg_daily.csv",
+    "sha256": "80dd9c5a490989ac06efe4867caf80ba782a42cf453e5d1d295451394cbab82c",
+    "bytes": 8026022,
+    "retrieved_at": "2026-11-26T20:03:41.730488+00:00"
+  },
+  {
+    "file": "station_avg_hourly_2019.csv",
+    "url": "https://airquality.am/data/station_avg_hourly/station_avg_hourly_2019.csv",
+    "sha256": "9dd0b4e3442c13e9f20357f60350763a930c29f97ec05109a103f27a931226bf",
+    "bytes": 952155,
+    "retrieved_at": "2026-11-26T20:03:45.727834+00:00"
+  },
+  {
+    "file": "station_avg_hourly_2020.csv",
+    "url": "https://airquality.am/data/station_avg_hourly/station_avg_hourly_2020.csv",
+    "sha256": "097e463452d6f19f0d1df5103510a82325ab68c6f5d905f0cfa6c22dad107c31",
+    "bytes": 1035706,
+    "retrieved_at": "2026-11-26T20:03:50.368890+00:00"
+  },
+  {
+    "file": "station_avg_hourly_2021.csv",
+    "url": "https://airquality.am/data/station_avg_hourly/station_avg_hourly_2021.csv",
+    "sha256": "24bdb6daec36e2f16133b0db4a1b4b3c4d880512efa68e9a33538a97dbc9c7cc",
+    "bytes": 1474717,
+    "retrieved_at": "2026-11-26T20:03:53.922934+00:00"
+  },
+  {
+    "file": "station_avg_hourly_2022.csv",
+    "url": "https://airquality.am/data/station_avg_hourly/station_avg_hourly_2022.csv",
+    "sha256": "bcd194eb6a8ab4a48ee3cd7e8bdd199f2ad2e36e4aeb19dcfc26a81cc400101b",
+    "bytes": 2057969,
+    "retrieved_at": "2026-11-26T20:03:58.320408+00:00"
+  },
+  {
+    "file": "station_avg_hourly_2023.csv",
+    "url": "https://airquality.am/data/station_avg_hourly/station_avg_hourly_2023.csv",
+    "sha256": "b102b2cc0a47eaf60f25f33db090a7fa66f84ba1a903236418a609cc99e44ed5",
+    "bytes": 18227527,
+    "retrieved_at": "2026-11-26T20:04:03.365073+00:00"
+  },
+  {
+    "file": "station_avg_hourly_2024.csv",
+    "url": "https://airquality.am/data/station_avg_hourly/station_avg_hourly_2024.csv",
+    "sha256": "6fad6a5f368a4ae6a54d23f490c4b32f20c134f7ad7fec63845f00ffdce6b2d6",
+    "bytes": 36809204,
+    "retrieved_at": "2026-11-26T20:04:08.532729+00:00"
+  },
+  {
+    "file": "station_avg_hourly_2025.csv",
+    "url": "https://airquality.am/data/station_avg_hourly/station_avg_hourly_2025.csv",
+    "sha256": "b6d030083d94eb9d1a1f41e5c90f4414664e39f76da8e584517ff2b3331c9d8c",
+    "bytes": 78897425,
+    "retrieved_at": "2026-11-26T20:04:15.732661+00:00"
+  },
+  {
+    "file": "station_avg_hourly_2026.csv",
+    "url": "https://airquality.am/data/station_avg_hourly/station_avg_hourly_2026.csv",
+    "sha256": "911544341c1155c528feea607dd154c47e1a4ca40ae6db943617cc72b28fc45f",
+    "bytes": 79774291,
+    "retrieved_at": "2026-11-26T20:04:22.424216+00:00"
+  }
+]

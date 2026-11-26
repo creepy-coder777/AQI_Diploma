@@ -1,0 +1,185 @@
+archive,city_slug,rows,stations,pm25_values,pm25_stations,first_pm25,last_pm25,pm10_values
+station_avg_daily.csv,abovyan,3492,3,642,1,2025-02-06 00:00:00,2026-11-25 00:00:00,642
+station_avg_daily.csv,agarak,546,2,546,2,2024-01-16 00:00:00,2026-11-25 00:00:00,289
+station_avg_daily.csv,akhuryan,888,1,679,1,2024-06-21 00:00:00,2026-11-25 00:00:00,679
+station_avg_daily.csv,alaverdi,1641,4,745,1,2024-10-24 00:00:00,2026-11-25 00:00:00,745
+station_avg_daily.csv,amasia,887,1,843,1,2024-06-20 00:00:00,2026-10-28 00:00:00,843
+station_avg_daily.csv,ararat,424,1,0,0,,,0
+station_avg_daily.csv,areni,1443,2,473,1,2024-07-25 00:00:00,2026-11-25 00:00:00,473
+station_avg_daily.csv,arinj,670,1,670,1,2025-01-13 00:00:00,2026-11-25 00:00:00,0
+station_avg_daily.csv,armavir,591,1,0,0,,,0
+station_avg_daily.csv,artashat,591,1,0,0,,,0
+station_avg_daily.csv,artik,995,1,739,1,2024-03-06 00:00:00,2026-11-25 00:00:00,739
+station_avg_daily.csv,artsvaberd,855,1,92,1,2024-07-11 00:00:00,2026-11-25 00:00:00,92
+station_avg_daily.csv,arzakan,212,1,212,1,2026-04-27 00:00:00,2026-11-25 00:00:00,0
+station_avg_daily.csv,ashotsk,872,1,33,1,2024-06-20 00:00:00,2024-07-22 00:00:00,33
+station_avg_daily.csv,ashtarak,591,1,0,0,,,0
+station_avg_daily.csv,azatamut,813,1,382,1,2024-07-12 00:00:00,2026-11-25 00:00:00,382
+station_avg_daily.csv,azatan,963,1,670,1,2024-03-07 00:00:00,2026-10-10 00:00:00,670
+station_avg_daily.csv,berd,829,1,829,1,2024-07-11 00:00:00,2026-11-25 00:00:00,829
+station_avg_daily.csv,darpas,525,1,525,1,2025-06-17 00:00:00,2026-11-25 00:00:00,525
+station_avg_daily.csv,dilijan,4139,8,1277,6,2024-12-25 00:00:00,2026-11-25 00:00:00,1037
+station_avg_daily.csv,dsegh,763,1,435,1,2024-10-24 00:00:00,2026-11-25 00:00:00,435
+station_avg_daily.csv,dzoraxpyur,417,2,417,2,2025-01-03 00:00:00,2026-11-25 00:00:00,124
+station_avg_daily.csv,gavar,1407,2,760,1,2024-06-18 00:00:00,2026-11-25 00:00:00,760
+station_avg_daily.csv,geghard,656,1,656,1,2025-02-08 00:00:00,2026-11-25 00:00:00,0
+station_avg_daily.csv,ginevet,119,1,119,1,2026-02-23 00:00:00,2026-11-25 00:00:00,0
+station_avg_daily.csv,gyumri,8367,13,4514,9,2023-10-17 00:00:00,2026-11-25 00:00:00,4514
+station_avg_daily.csv,hrazdan,2627,4,105,1,2025-01-06 00:00:00,2026-06-13 00:00:00,105
+station_avg_daily.csv,ijevan,2883,3,599,1,2024-07-12 00:00:00,2026-11-25 00:00:00,599
+station_avg_daily.csv,jermuk,680,1,612,1,2024-07-25 00:00:00,2026-11-25 00:00:00,612
+station_avg_daily.csv,jrvezh,438,2,438,2,2025-01-03 00:00:00,2026-11-25 00:00:00,0
+station_avg_daily.csv,kapan,591,1,0,0,,,0
+station_avg_daily.csv,karinj,113,1,113,1,2026-08-05 00:00:00,2026-11-25 00:00:00,0
+station_avg_daily.csv,kasakh,10,1,10,1,2026-11-16 00:00:00,2026-11-25 00:00:00,0
+station_avg_daily.csv,koghb,390,1,388,1,2024-10-30 00:00:00,2026-11-25 00:00:00,388
+station_avg_daily.csv,maralik,981,1,807,1,2024-03-07 00:00:00,2026-11-25 00:00:00,807
+station_avg_daily.csv,margahovit,70,1,70,1,2026-09-17 00:00:00,2026-11-25 00:00:00,0
+station_avg_daily.csv,mkhchyan,459,1,457,1,2025-07-24 00:00:00,2026-11-25 00:00:00,457
+station_avg_daily.csv,panik,940,1,695,1,2024-03-06 00:00:00,2026-10-30 00:00:00,695
+station_avg_daily.csv,ptghni,119,1,119,1,2026-07-29 00:00:00,2026-11-25 00:00:00,119
+station_avg_daily.csv,sevan,2808,3,1203,2,2024-06-18 00:00:00,2026-11-25 00:00:00,684
+station_avg_daily.csv,sevkar,55,1,55,1,2026-09-21 00:00:00,2026-11-14 00:00:00,55
+station_avg_daily.csv,spitak,855,1,429,1,2024-07-24 00:00:00,2026-11-25 00:00:00,429
+station_avg_daily.csv,stepanavan,855,1,586,1,2024-07-24 00:00:00,2026-11-25 00:00:00,586
+station_avg_daily.csv,tsaghkadzor,5396,8,2042,5,2021-05-28 00:00:00,2026-11-25 00:00:00,1333
+station_avg_daily.csv,tsaghkunk,91,1,91,1,2026-08-24 00:00:00,2026-11-22 00:00:00,91
+station_avg_daily.csv,vanadzor,6993,8,1983,2,2024-02-28 00:00:00,2026-11-25 00:00:00,1983
+station_avg_daily.csv,vayk,854,1,651,1,2024-07-25 00:00:00,2026-11-25 00:00:00,651
+station_avg_daily.csv,yerazgavors,589,1,363,1,2024-06-21 00:00:00,2025-10-28 00:00:00,363
+station_avg_daily.csv,yerevan,144859,273,108330,242,2019-02-01 00:00:00,2026-11-25 00:00:00,93294
+station_avg_hourly_2019.csv,yerevan,18276,4,18275,4,2019-02-01 00:00:00,2019-12-31 23:00:00,18275
+station_avg_hourly_2020.csv,yerevan,20544,5,20529,5,2020-01-01 00:00:00,2020-12-31 23:00:00,20529
+station_avg_hourly_2021.csv,tsaghkadzor,5049,1,5049,1,2021-05-28 00:00:00,2021-12-31 23:00:00,5049
+station_avg_hourly_2021.csv,yerevan,24583,5,24537,5,2021-01-01 00:00:00,2021-12-31 23:00:00,24535
+station_avg_hourly_2022.csv,tsaghkadzor,8572,1,8572,1,2022-01-01 00:00:00,2022-12-30 20:00:00,8572
+station_avg_hourly_2022.csv,yerevan,32851,5,32846,5,2022-01-01 00:00:00,2022-12-31 23:00:00,32846
+station_avg_hourly_2023.csv,abovyan,17520,2,0,0,,,0
+station_avg_hourly_2023.csv,dilijan,17520,2,0,0,,,0
+station_avg_hourly_2023.csv,gyumri,19306,3,1786,1,2023-10-17 18:00:00,2023-12-31 23:00:00,1786
+station_avg_hourly_2023.csv,hrazdan,8760,1,0,0,,,0
+station_avg_hourly_2023.csv,ijevan,8760,1,0,0,,,0
+station_avg_hourly_2023.csv,sevan,8760,1,0,0,,,0
+station_avg_hourly_2023.csv,tsaghkadzor,24000,3,6424,1,2023-01-01 21:00:00,2023-11-27 03:00:00,6424
+station_avg_hourly_2023.csv,vanadzor,17520,2,0,0,,,0
+station_avg_hourly_2023.csv,yerevan,257878,46,60130,23,2023-01-01 00:00:00,2023-12-31 23:00:00,59544
+station_avg_hourly_2024.csv,abovyan,17568,2,0,0,,,0
+station_avg_hourly_2024.csv,agarak,1506,1,1506,1,2024-01-16 12:00:00,2024-03-21 16:00:00,1506
+station_avg_hourly_2024.csv,akhuryan,4630,1,3946,1,2024-06-21 13:00:00,2024-12-31 23:00:00,3946
+station_avg_hourly_2024.csv,alaverdi,1643,1,1486,1,2024-10-24 17:00:00,2024-12-31 23:00:00,1486
+station_avg_hourly_2024.csv,amasia,4656,1,4552,1,2024-06-20 16:00:00,2024-12-31 23:00:00,4552
+station_avg_hourly_2024.csv,areni,3815,1,1510,1,2024-07-25 13:00:00,2024-10-01 07:00:00,1510
+station_avg_hourly_2024.csv,artik,7168,1,7028,1,2024-03-06 13:00:00,2024-12-31 23:00:00,7028
+station_avg_hourly_2024.csv,artsvaberd,3761,1,783,1,2024-07-11 17:00:00,2024-08-21 03:00:00,783
+station_avg_hourly_2024.csv,ashotsk,4656,1,735,1,2024-06-20 14:00:00,2024-07-22 01:00:00,735
+station_avg_hourly_2024.csv,azatamut,2778,1,2771,1,2024-07-12 14:00:00,2024-12-31 22:00:00,2771
+station_avg_hourly_2024.csv,azatan,6403,1,6201,1,2024-03-07 13:00:00,2024-12-31 23:00:00,6201
+station_avg_hourly_2024.csv,berd,4160,1,4153,1,2024-07-11 15:00:00,2024-12-31 23:00:00,4153
+station_avg_hourly_2024.csv,dilijan,17722,3,142,1,2024-12-25 14:00:00,2024-12-31 23:00:00,142
+station_avg_hourly_2024.csv,dsegh,1628,1,1530,1,2024-10-24 18:00:00,2024-12-31 23:00:00,1530
+station_avg_hourly_2024.csv,gavar,4187,1,4056,1,2024-06-18 16:00:00,2024-12-31 23:00:00,4056
+station_avg_hourly_2024.csv,gyumri,34506,6,16935,4,2024-01-01 00:00:00,2024-12-31 23:00:00,16935
+station_avg_hourly_2024.csv,hrazdan,8784,1,0,0,,,0
+station_avg_hourly_2024.csv,ijevan,12921,2,4110,1,2024-07-12 13:00:00,2024-12-31 23:00:00,4110
+station_avg_hourly_2024.csv,jermuk,3482,1,2663,1,2024-07-25 18:00:00,2024-12-26 14:00:00,2663
+station_avg_hourly_2024.csv,koghb,1483,1,1453,1,2024-10-30 13:00:00,2024-12-31 23:00:00,1453
+station_avg_hourly_2024.csv,maralik,6940,1,4185,1,2024-03-07 15:00:00,2024-10-10 04:00:00,4185
+station_avg_hourly_2024.csv,panik,6278,1,3692,1,2024-03-06 15:00:00,2024-10-07 20:00:00,3692
+station_avg_hourly_2024.csv,sevan,13494,2,4668,1,2024-06-18 13:00:00,2024-12-31 23:00:00,4668
+station_avg_hourly_2024.csv,spitak,3826,1,3483,1,2024-07-24 13:00:00,2024-12-31 23:00:00,3483
+station_avg_hourly_2024.csv,stepanavan,3831,1,3409,1,2024-07-24 15:00:00,2024-12-31 23:00:00,3409
+station_avg_hourly_2024.csv,tsaghkadzor,17568,2,0,0,,,0
+station_avg_hourly_2024.csv,vanadzor,31017,4,13448,2,2024-02-28 19:00:00,2024-12-31 23:00:00,13448
+station_avg_hourly_2024.csv,vayk,3818,1,3473,1,2024-07-25 15:00:00,2024-12-31 23:00:00,3473
+station_avg_hourly_2024.csv,yerazgavors,3995,1,1959,1,2024-06-21 15:00:00,2024-10-02 07:00:00,1959
+station_avg_hourly_2024.csv,yerevan,557600,127,354337,104,2024-01-01 00:00:00,2024-12-31 23:00:00,222134
+station_avg_hourly_2025.csv,abovyan,25168,3,7648,1,2025-02-06 16:00:00,2025-12-31 23:00:00,7648
+station_avg_hourly_2025.csv,agarak,4025,1,4007,1,2025-02-17 15:00:00,2025-12-31 18:00:00,4007
+station_avg_hourly_2025.csv,akhuryan,8731,1,4357,1,2025-01-01 00:00:00,2025-12-27 19:00:00,4357
+station_avg_hourly_2025.csv,alaverdi,8843,4,7722,1,2025-01-01 00:00:00,2025-12-31 23:00:00,7722
+station_avg_hourly_2025.csv,amasia,8695,1,7326,1,2025-01-01 00:00:00,2025-12-31 23:00:00,7326
+station_avg_hourly_2025.csv,ararat,198,1,0,0,,,0
+station_avg_hourly_2025.csv,areni,8831,2,834,1,2025-05-01 15:00:00,2025-12-31 23:00:00,834
+station_avg_hourly_2025.csv,arinj,7374,1,7374,1,2025-01-13 04:00:00,2025-12-31 23:00:00,0
+station_avg_hourly_2025.csv,armavir,263,1,0,0,,,0
+station_avg_hourly_2025.csv,artashat,263,1,0,0,,,0
+station_avg_hourly_2025.csv,artik,8732,1,6075,1,2025-01-01 00:00:00,2025-09-29 13:00:00,6075
+station_avg_hourly_2025.csv,artsvaberd,8669,1,0,0,,,0
+station_avg_hourly_2025.csv,ashotsk,8735,1,0,0,,,0
+station_avg_hourly_2025.csv,ashtarak,263,1,0,0,,,0
+station_avg_hourly_2025.csv,azatamut,8661,1,1162,1,2025-01-01 00:00:00,2025-02-20 20:00:00,1162
+station_avg_hourly_2025.csv,azatan,8721,1,6181,1,2025-01-01 00:00:00,2025-09-19 04:00:00,6181
+station_avg_hourly_2025.csv,berd,7949,1,7934,1,2025-01-01 00:00:00,2025-12-31 23:00:00,7934
+station_avg_hourly_2025.csv,darpas,4528,1,4515,1,2025-06-17 18:00:00,2025-12-31 23:00:00,4515
+station_avg_hourly_2025.csv,dilijan,28776,6,11248,4,2025-01-01 00:00:00,2025-12-31 23:00:00,11248
+station_avg_hourly_2025.csv,dsegh,8673,1,3913,1,2025-01-01 00:00:00,2025-06-27 11:00:00,3913
+station_avg_hourly_2025.csv,dzoraxpyur,5203,1,5203,1,2025-01-03 04:00:00,2025-11-22 19:00:00,0
+station_avg_hourly_2025.csv,gavar,7713,2,6183,1,2025-01-01 00:00:00,2025-12-31 23:00:00,6183
+station_avg_hourly_2025.csv,geghard,7624,1,7624,1,2025-02-08 08:00:00,2025-12-31 23:00:00,0
+station_avg_hourly_2025.csv,gyumri,64022,12,45180,8,2025-01-01 00:00:00,2025-12-31 23:00:00,45180
+station_avg_hourly_2025.csv,hrazdan,11720,4,2442,1,2025-01-06 11:00:00,2025-05-02 21:00:00,2442
+station_avg_hourly_2025.csv,ijevan,17779,3,5060,1,2025-01-01 00:00:00,2025-08-02 04:00:00,5060
+station_avg_hourly_2025.csv,jermuk,4766,1,2670,1,2025-06-14 11:00:00,2025-12-31 23:00:00,2670
+station_avg_hourly_2025.csv,jrvezh,2470,2,2470,2,2025-01-03 04:00:00,2025-12-05 15:00:00,0
+station_avg_hourly_2025.csv,kapan,263,1,0,0,,,0
+station_avg_hourly_2025.csv,koghb,2949,1,2858,1,2025-01-01 00:00:00,2025-05-06 01:00:00,2858
+station_avg_hourly_2025.csv,maralik,8382,1,4182,1,2025-01-31 13:00:00,2025-12-31 21:00:00,4182
+station_avg_hourly_2025.csv,mkhchyan,3328,1,3256,1,2025-07-24 13:00:00,2025-12-31 23:00:00,3256
+station_avg_hourly_2025.csv,panik,8673,1,7143,1,2025-01-31 13:00:00,2025-12-31 23:00:00,7143
+station_avg_hourly_2025.csv,sevan,21253,3,7851,2,2025-01-01 00:00:00,2025-12-31 23:00:00,4059
+station_avg_hourly_2025.csv,spitak,8729,1,2195,1,2025-01-01 00:00:00,2025-04-23 01:00:00,2195
+station_avg_hourly_2025.csv,stepanavan,8706,1,5717,1,2025-01-01 00:00:00,2025-10-26 12:00:00,5717
+station_avg_hourly_2025.csv,tsaghkadzor,29171,7,11397,4,2025-01-21 04:00:00,2025-12-31 23:00:00,2551
+station_avg_hourly_2025.csv,vanadzor,35951,8,17454,2,2025-01-01 00:00:00,2025-12-31 23:00:00,17454
+station_avg_hourly_2025.csv,vayk,8743,1,3416,1,2025-01-01 00:00:00,2025-12-31 23:00:00,3416
+station_avg_hourly_2025.csv,yerazgavors,8324,1,6230,1,2025-01-31 16:00:00,2025-10-28 09:00:00,6230
+station_avg_hourly_2025.csv,yerevan,1207054,202,1002124,172,2025-01-01 00:00:00,2025-12-31 23:00:00,917786
+station_avg_hourly_2026.csv,abovyan,23212,3,7374,1,2026-01-01 00:00:00,2026-11-26 22:00:00,7374
+station_avg_hourly_2026.csv,agarak,6459,2,6459,2,2026-01-07 11:00:00,2026-11-26 22:00:00,723
+station_avg_hourly_2026.csv,akhuryan,7905,1,6167,1,2026-01-10 14:00:00,2026-11-26 22:00:00,6167
+station_avg_hourly_2026.csv,alaverdi,8390,4,6979,1,2026-01-01 00:00:00,2026-11-26 22:00:00,6979
+station_avg_hourly_2026.csv,amasia,7851,1,6979,1,2026-01-01 00:00:00,2026-10-28 18:00:00,6979
+station_avg_hourly_2026.csv,ararat,226,1,0,0,,,0
+station_avg_hourly_2026.csv,areni,8213,2,7696,1,2026-01-01 00:00:00,2026-11-26 22:00:00,7696
+station_avg_hourly_2026.csv,arinj,7687,1,7687,1,2026-01-01 00:00:00,2026-11-26 22:00:00,0
+station_avg_hourly_2026.csv,armavir,329,1,0,0,,,0
+station_avg_hourly_2026.csv,artashat,329,1,0,0,,,0
+station_avg_hourly_2026.csv,artik,7902,1,4334,1,2026-05-20 11:00:00,2026-11-26 22:00:00,4334
+station_avg_hourly_2026.csv,artsvaberd,7909,1,1341,1,2026-09-04 12:00:00,2026-11-26 22:00:00,1341
+station_avg_hourly_2026.csv,arzakan,4958,1,4958,1,2026-04-27 13:00:00,2026-11-26 22:00:00,0
+station_avg_hourly_2026.csv,ashotsk,7395,1,0,0,,,0
+station_avg_hourly_2026.csv,ashtarak,329,1,0,0,,,0
+station_avg_hourly_2026.csv,azatamut,7900,1,5043,1,2026-04-27 12:00:00,2026-11-26 22:00:00,5043
+station_avg_hourly_2026.csv,azatan,7907,1,3427,1,2026-05-20 11:00:00,2026-10-10 12:00:00,3427
+station_avg_hourly_2026.csv,berd,7700,1,7683,1,2026-01-01 00:00:00,2026-11-26 22:00:00,7683
+station_avg_hourly_2026.csv,darpas,7736,1,7736,1,2026-01-01 00:00:00,2026-11-26 22:00:00,7736
+station_avg_hourly_2026.csv,dilijan,33840,7,17674,5,2026-01-01 00:00:00,2026-11-26 22:00:00,12076
+station_avg_hourly_2026.csv,dsegh,7800,1,4415,1,2026-05-21 12:00:00,2026-11-26 22:00:00,4415
+station_avg_hourly_2026.csv,dzoraxpyur,3646,2,3646,2,2026-03-17 19:00:00,2026-11-26 22:00:00,2864
+station_avg_hourly_2026.csv,gavar,7805,2,7218,1,2026-01-01 00:00:00,2026-11-26 22:00:00,7218
+station_avg_hourly_2026.csv,geghard,7646,1,7646,1,2026-01-01 00:00:00,2026-11-26 22:00:00,0
+station_avg_hourly_2026.csv,ginevet,2762,1,2762,1,2026-02-23 09:00:00,2026-11-26 22:00:00,0
+station_avg_hourly_2026.csv,gyumri,55423,11,38790,7,2026-01-01 00:00:00,2026-11-26 22:00:00,38789
+station_avg_hourly_2026.csv,hrazdan,8504,4,3,1,2026-06-13 10:00:00,2026-06-13 12:00:00,3
+station_avg_hourly_2026.csv,ijevan,16164,3,5065,1,2026-04-27 12:00:00,2026-11-26 22:00:00,5065
+station_avg_hourly_2026.csv,jermuk,7813,1,7760,1,2026-01-01 00:00:00,2026-11-26 22:00:00,7760
+station_avg_hourly_2026.csv,jrvezh,6997,2,6997,2,2026-01-08 17:00:00,2026-11-26 22:00:00,0
+station_avg_hourly_2026.csv,kapan,329,1,0,0,,,0
+station_avg_hourly_2026.csv,karinj,2586,1,2586,1,2026-08-05 21:00:00,2026-11-26 22:00:00,0
+station_avg_hourly_2026.csv,kasakh,249,1,249,1,2026-11-16 10:00:00,2026-11-26 22:00:00,0
+station_avg_hourly_2026.csv,koghb,4738,1,4690,1,2026-03-26 18:00:00,2026-11-26 22:00:00,4690
+station_avg_hourly_2026.csv,maralik,7904,1,6128,1,2026-01-01 05:00:00,2026-11-26 22:00:00,6128
+station_avg_hourly_2026.csv,margahovit,1651,1,1651,1,2026-09-17 07:00:00,2026-11-26 22:00:00,0
+station_avg_hourly_2026.csv,mkhchyan,7478,1,6738,1,2026-01-01 00:00:00,2026-11-26 22:00:00,6738
+station_avg_hourly_2026.csv,panik,7323,1,4288,1,2026-01-01 00:00:00,2026-10-30 16:00:00,4288
+station_avg_hourly_2026.csv,ptghni,2815,1,2815,1,2026-07-29 13:00:00,2026-11-26 22:00:00,2815
+station_avg_hourly_2026.csv,sevan,22788,3,14831,2,2026-01-01 00:00:00,2026-11-26 22:00:00,7234
+station_avg_hourly_2026.csv,sevkar,1279,1,1279,1,2026-09-21 16:00:00,2026-11-14 07:00:00,1279
+station_avg_hourly_2026.csv,spitak,7888,1,3676,1,2026-06-18 19:00:00,2026-11-26 22:00:00,3676
+station_avg_hourly_2026.csv,stepanavan,7869,1,3414,1,2026-04-20 16:00:00,2026-11-26 22:00:00,3414
+station_avg_hourly_2026.csv,tsaghkadzor,31174,7,15083,4,2026-01-01 00:00:00,2026-11-26 22:00:00,8575
+station_avg_hourly_2026.csv,tsaghkunk,2121,1,2119,1,2026-08-24 18:00:00,2026-11-22 03:00:00,2119
+station_avg_hourly_2026.csv,vanadzor,32791,8,15768,2,2026-01-01 00:00:00,2026-11-26 22:00:00,15768
+station_avg_hourly_2026.csv,vayk,7900,1,7860,1,2026-01-01 00:00:00,2026-11-26 22:00:00,7860
+station_avg_hourly_2026.csv,yerazgavors,1410,1,0,0,,,0
+station_avg_hourly_2026.csv,yerevan,1210038,228,1029626,197,2026-01-01 00:00:00,2026-11-26 22:00:00,904234

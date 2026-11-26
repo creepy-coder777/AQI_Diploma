@@ -11,13 +11,6 @@
       "sha256": "4c92bdec2be33815ae62bbb337e51d1dd83908f06968ee866b6a2fe6253fb759"
     },
     {
-      "bytes": 2374,
-      "file": "LICENSE.txt",
-      "url": "https://airquality.am/data/LICENSE.txt",
-      "status": "existing",
-      "sha256": "3cbfa990f26df856c6a7d3fff3d1f236e3b0165b1e8257ca0d00f15758754f81"
-    },
-    {
       "bytes": 6057,
       "file": "README.txt",
       "url": "https://airquality.am/data/README.txt",
