@@ -1,0 +1,19 @@
+{
+  "sources": {
+    "city_avg_hourly/city_avg_hourly_2019.csv": "efed6f534cac413380aced77b39529eb8c7935773b7854358c4f21fcb6474103",
+    "city_avg_hourly/city_avg_hourly_2020.csv": "eaabbdf68fa8f9ea1b9ba06c9a96f04419d5b9085008ef96894f6427d485c860",
+    "city_avg_hourly/city_avg_hourly_2021.csv": "7d6af0aae5cfa160a1ff3531faef273432402014d811ccdbfcf98794584838c0",
+    "city_avg_hourly/city_avg_hourly_2022.csv": "ab02f29875c43607ea054cafc78ec2c8bc4b56b13c793a3c1c46fb4611836c21",
+    "city_avg_hourly/city_avg_hourly_2023.csv": "a3ee4f6a051688b8959c8a83856e453d7f1a3ed3df651ee7b08dd1ff2034e8ad",
+    "city_avg_hourly/city_avg_hourly_2024.csv": "2e4f4b67b04e4873e4ceff223b7dcca4c4047bf406344ea6bba6f14fca4cdb9e",
+    "city_avg_hourly/city_avg_hourly_2025.csv": "cf7046b626507f1ab4ca2a50e447b1c20ae1a5a3fe13ff76f7ab80b50b1baaca",
+    "city_avg_hourly/city_avg_hourly_2026.csv": "59b22fba2628fa9d7fd66cd98a47bc8410df8ba7376eb4e7ae62e7e6dfdd1a0e"
+  },
+  "timezone_assumption": "Asia/Yerevan",
+  "availability_assumption_hours_after_bucket_end": 1,
+  "weather_in_training": false,
+  "pandas": "3.0.3",
+  "numpy": "2.4.3",
+  "sklearn": "1.8.0",
+  "joblib": "1.5.3"
+}

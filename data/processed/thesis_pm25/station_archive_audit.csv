@@ -1,0 +1,10 @@
+file,rows,missing_station,unmapped_station_rows,invalid_timestamp,off_grid,repeated_key_rows,pm25_missing,pm25_negative,pm25_gt_pm10
+station_avg_daily.csv,207352,0,0,0,0,0,70948,0,46085
+station_avg_hourly_2019.csv,18276,0,0,0,0,0,1,0,1181
+station_avg_hourly_2020.csv,20544,0,0,0,0,0,15,0,5180
+station_avg_hourly_2021.csv,29632,0,0,0,0,0,46,0,8829
+station_avg_hourly_2022.csv,41423,0,0,0,0,0,5,0,10743
+station_avg_hourly_2023.csv,380024,0,0,0,0,0,311684,0,28218
+station_avg_hourly_2024.csv,795824,0,0,0,0,0,337610,0,142940
+station_avg_hourly_2025.csv,1638921,0,0,0,0,0,407970,0,469825
+station_avg_hourly_2026.csv,1649068,0,0,0,0,0,340428,0,478953

@@ -1,0 +1,3 @@
+file,city,received_at_utc,first_valid_time_utc,last_valid_time_utc,forecast_hours_after_receipt,model_release_time_verified,used_in_training
+weather_snapshot_20261127T130628_320846Z.json,yerevan,2026-11-27 13:06:28.320846+00:00,2026-11-27 00:00:00+00:00,2026-11-29 23:00:00+00:00,58,False,False
+weather_snapshot_20261127T130628_320846Z.json,gyumri,2026-11-27 13:06:28.320846+00:00,2026-11-27 00:00:00+00:00,2026-11-29 23:00:00+00:00,58,False,False
