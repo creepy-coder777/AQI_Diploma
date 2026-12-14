@@ -32,6 +32,12 @@ const lead=(title,subtitle='')=>'<div class="intro"><div><h1>'+title+'</h1>'+(su
 const empty=message=>'<p class="empty">'+message+'</p>';
 const link=(route,label)=>'<a class="button" href="#'+route+'">'+label+'</a>';
 const icons={
+  exit:'<path d="M10 4H4v16h6m5-13 5 5-5 5M9 12h11"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/>',
+  arrow:'<path d="M3 12h18m-6-6 6 6-6 6"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>',
+  moon:'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>',
   map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
   target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
   plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18m-13 6 2 2 5-5"/>',
@@ -291,7 +297,52 @@ function bucketDate(at){
   if(state.period==='month')return format(at,{month:'short',year:'numeric'});
   return format(at,{day:'numeric',month:'short'});
 }
-function historyPanel(){
+function trendChart(rows,values){
+  const valid=values.filter(Number.isFinite);
+  if(!valid.length)return '';
+  const unit=state.metric==='aqi'?'US AQI':'PM2.5 (µg/m³)';
+  const step=state.metric==='aqi'?50:10;
+  const max=Math.max(step,Math.ceil(Math.max(...valid)/step)*step);
+  const times=rows.map(r=>Date.parse(r.at));
+  const span=times.at(-1)-times[0];
+  const gap={hour:36e5,day:864e5,week:7*864e5,month:31*864e5}[state.period];
+  const stats=[
+    [say('Միջին','Average'),valid.reduce((a,b)=>a+b,0)/valid.length],
+    [say('Նվազագույն','Minimum'),Math.min(...valid)],
+    [say('Առավելագույն','Maximum'),Math.max(...valid)],
+    [say('Կետեր','Points'),valid.length]
+  ];
+  const x=i=>span?56+920*(times[i]-times[0])/span:516;
+  const y=v=>218-194*v/max;
+  const segments=[],dots=[];
+  let segment;
+  values.forEach((v,i)=>{
+    if(!Number.isFinite(v)){segment=null;return}
+    if(!segment||times[i]-times[i-1]>gap*1.05){
+      segment=[];
+      segments.push(segment);
+    }
+    segment.push([x(i),y(v)]);
+    const label=esc(date(rows[i].at)+' · '+num(v)+' '+unit);
+    dots.push(`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${category(rows[i].aqi)?.[1]??'var(--blue)'}" tabindex="0" data-history-index="${i}" aria-label="${label}"><title>${label}</title></circle>`);
+  });
+  return `<div class="summary-stats">${stats.map(([label,value])=>`<div><small>${label}</small><strong>${num(value)}</strong></div>`).join('')}<b>${unit}</b></div>
+    <svg class="trend" viewBox="0 0 1000 260" aria-label="${t('trend')}">
+      ${[0,max/2,max].map(v=>`<path d="M56 ${y(v)}H976" stroke="var(--line-strong)"/><text x="46" y="${y(v)+5}" text-anchor="end">${num(v)}</text>`).join('')}
+      ${segments.map(s=>`<polygon points="${s[0][0]},218 ${s.join(' ')} ${s.at(-1)[0]},218" fill="var(--blue)" opacity=".09"/><polyline points="${s.join(' ')}" stroke="var(--blue)" fill="none" stroke-width="3"/>`).join('')}
+      ${dots.join('')}
+      ${[...new Set([0,Math.floor(rows.length/2),rows.length-1])].map(i=>`<text x="${x(i)}" y="248" text-anchor="${!span?'middle':i===0?'start':i===rows.length-1?'end':'middle'}">${esc(bucketDate(rows[i].at))}</text>`).join('')}
+    </svg>`;
+}
+
+function analysis(){
+  main.innerHTML=`<div class="analysis-head"><div><p class="eyebrow">Shunch · ${say('Դիտարկումներ','Observations')}</p>
+    <h1>${say('Վերլուծություն','Analysis')}</h1></div>${placeSearch()}
+    <button data-locate>${icon('target')} ${t('location')}</button></div>`
+    +historyPanel(true)+evaluationPanel();
+}
+
+function historyPanel(analysisView=false){
   const {rows,archived}=selectedHistory();
   const isAqi=state.metric==='aqi';
   const values=rows.map(row=>isAqi?row.aqi:row.pm);
@@ -302,12 +353,13 @@ function historyPanel(){
   return '<section class="surface block history" '+tint(recentAqi)+'><div class="section-head"><div><h2>'+icon('clock')+' '+t('archive')+'</h2><p class="muted">'
     +esc(name(reference())||selectedName())+'</p></div>'+(recent?badge(recentAqi):'')+'</div>'
     +'<div class="tabs no-print">'+Object.entries(periodLabels).map(([key,labels])=>'<button class="tab" data-period="'+key+'" aria-pressed="'+(state.period===key)+'">'+say(...labels)+'</button>').join('')
-    +'<button id="metric" class="tab">'+(isAqi?'PM2.5':'US AQI')+'</button></div>'
+    +'<span class="metric-tabs">'+['aqi','pm'].map(key=>'<button class="tab" data-metric="'+key+'" aria-pressed="'+(state.metric===key)+'">'+(key==='aqi'?'US AQI':'PM2.5')+'</button>').join('')+'</span></div>'
+    +(analysisView&&has?trendChart(rows,values)+'<p id="history-value" class="history-value" aria-live="polite">'+date(recent.at)+' · '+num(isAqi?recent.aqi:recent.pm)+'</p><h3>'+say('Հիստոգրամ','Histogram')+'</h3>':'')
     +(has?'<p class="chart-heading">'+(isAqi?'US AQI':'PM2.5 (µg/m³)')+'</p><div class="history-chart" aria-label="'+t('trend')+'">'
       +rows.map((row,i)=>'<button type="button" class="bar" '+tint(row.aqi)+' data-history-index="'+i+'" title="'+esc(date(row.at)+' · '+num(values[i]))+'" aria-label="'+esc(date(row.at)+' · '+num(values[i]))+'"><span style="--height:'+(
         Number.isFinite(values[i])?Math.max(2,values[i]/maximum*100):0)+'%"></span><small>'+bucketDate(row.at)+'</small></button>').join('')+'</div>'
       +'<div class="chart-axis"><span>'+bucketDate(rows[0].at)+'</span><span>'+bucketDate(rows.at(-1).at)+'</span></div>'
-      +'<p id="history-value" class="history-value" aria-live="polite">'+bucketDate(recent.at)+' · '+num(isAqi?recent.aqi:recent.pm)+'</p>'
+      +(analysisView?'':'<p class="history-value">'+bucketDate(recent.at)+' · '+num(isAqi?recent.aqi:recent.pm)+'</p>')
       +(state.period==='day'?'<div class="calendar-grid">'+rows.map((row,i)=>'<button class="calendar-cell" '+tint(row.aqi)+' data-history-index="'+i+'" title="'+esc(bucketDate(row.at))+'"><small>'+bucketDate(row.at)+'</small><strong>'+num(values[i],0)+'</strong></button>').join('')+'</div>':'')
       +'<p class="source">'+source+' · '+(archived?say('Պահված արխիվ · PM2.5 ենթաինդեքս','Local archive · PM2.5 sub-index'):say('Աղբյուրի պատմական տվյալներ','Provider history'))+
         (state.period==='week'||archived&&state.period!=='hour'?' · '+say('Միջինը՝ հասանելի արժեքներով','Mean of available values'):'')+'</p>'
@@ -330,42 +382,107 @@ function forecastPanel(){
 function dashboard(){
   main.innerHTML=lead(say('Օդի որակ Հայաստանում','Air quality in Armenia'))+
     '<div class="overview map-overview">'+mapPanel()+widget()+'</div>'+
-    pollutantPanel(true)+forecastPanel()+historyPanel();
+    pollutantPanel(true)+forecastPanel();
 }
-function planner(){
-  const title=lead(t('planner'),say('Գտեք բացօթյա ակտիվության համար ավելի բարենպաստ միջակայք։','Find a more favorable time window for outdoor activity.'));
-  if(!state.user){
-    main.innerHTML=title+'<section class="surface block wide"><p>'+say('Պլանավորիչն օգտագործելու համար մուտք գործեք կամ գրանցվեք։','Sign in or register to use the activity planner.')+'</p>'
-      +'<div class="actions">'+link('login?planner',t('login'))+link('register?planner',t('register'))+'</div></section>';
-    return;
+const plannerCopy={
+  planner: ['Պլանավորիչ', 'Planner'],
+  register: ['Գրանցում', 'Register'],
+  profile: ['Պրոֆիլ', 'Profile'],
+  useLocation: ['Իմ տեղադրությունը', 'Use my location'],
+  noLocation: ['Ընտրեք վայր քարտեզից կամ որոնումից։', 'Choose a place on the map or by search.'],
+  map: ['Քարտեզ', 'Map'],
+  noForecast: ['Ընտրված վայրի համար կանխատեսում չկա։', 'No forecast is available for this place.'],
+  loading: ['Բեռնվում է…', 'Loading…'],
+  planTitle: ['Գտեք ավելի լավ ժամ', 'Find a better hour'],
+  planIntro: ['Ընտրեք վայրը, ակտիվությունը և տևողությունը։ Մենք կհամեմատենք առաջիկա 48 ժամը։', 'Choose a place, activity and duration. We compare the next 48 hours.'],
+  activity: ['Ակտիվություն', 'Activity'],
+  duration: ['Տևողություն', 'Duration'],
+  sensitivity: ['Զգայունության պրոֆիլ', 'Sensitivity profile'],
+  calculate: ['Հաշվել լավագույն ժամը', 'Find the best window'],
+  calculating: ['Հաշվարկվում է…', 'Calculating…'],
+  recommended: ['Առաջարկվող ժամ', 'Recommended window'],
+  planEmpty: ['Նշեք պարամետրերը և գործարկեք հաշվարկը։', 'Set the options and run the calculation.'],
+  planNone: ['Առաջիկա 48 ժամում հարմար միջակայք չի գտնվել։ Փորձեք ավելի կարճ ակտիվություն կամ այլ ժամ։', 'No suitable window was found in the next 48 hours. Try a shorter activity or another time.'],
+  planFailed: ['Հաշվարկը չհաջողվեց։ Փորձեք կրկին։', 'The calculation failed. Try again.'],
+  planProtected: ['Պլանավորիչը հասանելի է մուտք գործած օգտատերերին։', 'The planner is available to signed-in users.'],
+  planSignIn: ['Մուտք գործել և պլանավորել', 'Sign in to plan'],
+  cautionText: ['Պայմանները զգուշություն են պահանջում։ Դիտարկեք ավելի կարճ կամ ներսում ակտիվություն։', 'Conditions warrant caution. Consider a shorter or indoor activity.'],
+  windowWorst: ['Ամենաբարձր AQI պատուհանում', 'Highest AQI in the window'],
+  time: ['Ժամ', 'Time'],
+  rain: ['Տեղումներ', 'Rain'],
+  wind: ['Քամի', 'Wind'],
+  humidity: ['Խոնավություն', 'Humidity'],
+};
+const planText=key=>plannerCopy[key]?say(...plannerCopy[key]):t(key);
+function plannerMarkup() {
+  if (!state.user) {
+    return `<section class="page-head"><div><p class="eyebrow">${planText('planner')}</p><h1>${planText('planTitle')}</h1><p class="lede">${planText('planIntro')}</p></div></section>
+    <section class="auth-gate card">
+      <span class="gate-icon">${icon('user')}</span>
+      <h2>${planText('planProtected')}</h2>
+      <p class="muted">${say('Մուտքը պահպանում է ձեր զգայունության պրոֆիլը և հաշվարկը։', 'Signing in keeps your sensitivity profile and the calculation.')}</p>
+      <div class="row-actions"><a class="btn btn-ink" href="#login?planner">${planText('planSignIn')}</a><a class="btn btn-soft" href="#register?planner">${planText('register')}</a></div>
+    </section>`;
   }
+  const profileSensitive = Boolean(state.user.sensitiveGroup);
+  const rows = hours().filter(row => [row.aqi, row.temp, row.rain, row.wind, row.humidity].every(Number.isFinite));
+  return `<section class="page-head"><div><p class="eyebrow">${planText('planner')}</p><h1>${planText('planTitle')}</h1><p class="lede">${planText('planIntro')}</p></div></section>
+  <div class="planner-grid">
+    <section class="card plan-form" id="plan-form">
+      <p class="eyebrow">${say('Պարամետրեր', 'Details')}</p>
+      <h2>${esc(selectedName() || planText('noLocation'))}</h2>
+      <div class="form-control">${placeSearch()}
+        <button class="btn btn-soft btn-small" type="button" data-locate>${icon('target')} ${planText('useLocation')}</button>
+        ${link('map',planText('map'))}
+      </div>
+      <fieldset class="activity-set">
+        <legend>${planText('activity')}</legend>
+        <div class="chip-grid">${['walk','run','cycle','play','stroll'].map(key => `<button type="button" class="chip" data-activity="${key}" aria-pressed="${state.activity === key}">${planText(key)}</button>`).join('')}</div>
+      </fieldset>
+      <label class="field"><span>${planText('duration')}</span>
+        <select id="plan-duration">${[1, 2, 3, 4].map(value => `<option value="${value}" ${(state.duration??1) === value ? 'selected' : ''}>${value} ${say('ժամ', 'hours')}</option>`).join('')}</select>
+      </label>
+      <label class="switch-row">
+        <input type="checkbox" id="sensitive" ${state.sensitive || profileSensitive ? 'checked' : ''} ${profileSensitive ? 'disabled' : ''}>
+        <span><strong>${planText('sensitivity')}</strong><small>${profileSensitive ? say('Միացված է ձեր պրոֆիլից։', 'Enabled from your profile.') : say('Ավելի զգույշ AQI սահմաններ։', 'Apply stricter AQI limits.')}</small></span>
+      </label>
+      ${link('profile',planText('profile'))}
+      <button class="btn btn-ink btn-block" type="button" id="calculate-plan" ${state.planning || !rows.length ? 'disabled' : ''}>${state.planning ? planText('calculating') : planText('calculate')}</button>
+      ${!rows.length ? `<p class="small muted">${state.forecastState === 'loading' ? planText('loading') : planText('noForecast')}</p>` : ''}
+    </section>
+    <section class="card plan-result" aria-live="polite" ${tint(state.planResult?.worstAqi)}>
+      ${planResultMarkup()}
+    </section>
+  </div>`;
+}
+
+function planResultMarkup() {
+  if (state.planError) return `<div class="empty-state"><span>${icon('info')}</span><p>${planText('planFailed')}</p></div>`;
+  if (state.planning) return `<div class="empty-state"><span class="spinner"></span><p>${planText('calculating')}</p></div>`;
+  if (state.planResult === undefined) return `<div class="empty-state"><span>${icon('target')}</span><p>${planText('planEmpty')}</p></div>`;
+  if (state.planResult === null) return `<div class="empty-state"><span>${icon('info')}</span><p>${planText('planNone')}</p></div>`;
+  const plan = state.planResult;
+  return `<p class="eyebrow">${planText('recommended')}</p>
+    <h2>${esc(date(plan.start))}</h2>
+    <p class="window-end">${icon('arrow')} ${esc(date(plan.end))}</p>
+    <div class="plan-facts">${badge(plan.worstAqi)}<span>${planText('windowWorst')}</span><strong>${num(plan.worstAqi)}</strong>${plan.sensitive ? `<span class="tag">${say('Զգայուն', 'Sensitive')}</span>` : ''}</div>
+    ${plan.caution ? `<p class="caution-note">${icon('info')} ${planText('cautionText')}</p>` : ''}
+    <div class="table-wrap"><table>
+      <thead><tr><th>${planText('time')}</th><th>AQI</th><th>°C</th><th>${planText('rain')}</th><th>${planText('wind')}</th><th>${planText('humidity')}</th></tr></thead>
+      <tbody>${plan.rows.map(row => `<tr><td>${esc(hour(row.at))}</td><td>${num(row.aqi)}</td><td>${num(row.temp)}</td><td>${num(row.rain)}%</td><td>${num(row.wind)} km/h</td><td>${num(row.humidity)}%</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="source">${say('Հաշվարկը հիմնված է կանխատեսման վրա և ենթադրում է նախազգուշական համեմատություն։', 'The result is based on the forecast and is a precautionary comparison.')} · <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">CAMS</a> · <a href="https://www.airnow.gov/aqi/aqi-basics/using-air-quality-index/" target="_blank" rel="noopener">US EPA</a></p>`;
+}
+
+function planner(){
+  main.innerHTML=plannerMarkup();
+  if(!state.user)return;
   const rows=hours();
   const duration=state.duration??1;
-  const result=state.planResult;
-  const profileActive=Boolean(state.user.sensitiveGroup);
-  main.innerHTML=title+'<div class="planner-layout"><section class="surface block"><h2>'+
-    esc(selectedName()||say('Բնակավայր ընտրված չէ','No location selected'))+'</h2>'+placeSearch()
-    +'<div class="actions"><button type="button" data-locate>'+icon('target')+' '+t('location')+'</button>'+link('map',say('Ընտրել քարտեզից','Choose on map'))+'</div>'
-    +'<div class="activity-grid">'+['walk','run','cycle','play','stroll'].map(key=>'<button class="tab" data-activity="'+key+'" aria-pressed="'+(key===state.activity)+'">'+t(key)+'</button>').join('')+'</div>'
-    +'<label class="check"><input type="checkbox" id="sensitive" '+(state.sensitive||profileActive?'checked':'')+' '+(profileActive?'disabled':'')+'> '+t('sensitivity')+'</label>'
-    +link('profile',t('profile'))
-    +'<label for="plan-duration">'+say('Ակտիվության տևողություն','Activity duration')+'</label><select id="plan-duration">'
-    +[1,2,3,4].map(value=>'<option value="'+value+'" '+(value===duration?'selected':'')+'>'+value+say(' ժամ',' h')+'</option>').join('')+'</select>'
-    +'<button class="primary" id="calculate-plan" '+(!rows.length||state.planning?'disabled':'')+'>'+say('Հաշվել միջակայքը','Find a time window')+'</button></section>'
-    +'<section class="surface block plan-result" aria-live="polite" '+tint(result?.worstAqi)+'>'
-    +(result?'<h2>'+say('Առաջարկվող միջակայք','Recommended time window')+'</h2><p><strong>'+date(result.start)+' → '+date(result.end)+'</strong></p>'
-      +'<p>'+say('Միջակայքի ամենաբարձր US AQI՝ ','Highest US AQI in the window: ')+num(result.worstAqi,0)+'</p>'+badge(result.worstAqi)
-      +(result.caution?'<p>'+say('Պայմանները զգուշություն են պահանջում։ Դիտարկեք ներսում ակտիվությունը։','Conditions warrant caution. Consider an indoor activity.')+'</p>':'')
-      +'<div class="table-wrap"><table><thead><tr><th>'+t('time')+'</th><th>AQI</th><th>°C</th><th>'+say('Տեղումներ','Rain')+'</th><th>'+say('Քամի','Wind')+'</th><th>'+say('Խոնավություն','Humidity')+'</th></tr></thead><tbody>'
-      +result.rows.map(row=>'<tr>'+[hour(row.at),num(row.aqi,0),num(row.temp),num(row.rain)+'%',num(row.wind)+' km/h',num(row.humidity)+'%'].map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')
-      +'</tbody></table></div><p class="source">'+cams+' · '+weatherSource+' · '+epa+'</p>'
-      :empty(state.planning?t('loading'):state.planError?t('failure'):state.planResult===null?say(
-        'Առաջիկա 48 ժամում այս տևողությամբ համապատասխան միջակայք չի գտնվել։ Փորձեք ավելի կարճ ակտիվություն կամ ներսում տարբերակ։',
-        'No suitable interval of this length was found in the next 48 hours. Try a shorter activity or consider an indoor option.')
-        :!rows.length?say('Ընտրեք կանխատեսում ունեցող վայր։','Choose a location with a forecast.'):say('Նշեք տևողությունը և գործարկեք հաշվարկը։','Set the duration and run the calculation.')) )
-    +'</section></div>';
   const calculate=main.querySelector('#calculate-plan');
-  calculate.onclick=async()=>{
+  calculate.onclick=async event=>{
+    event.preventDefault();
+    if(calculate.disabled)return;
     const version=++planVersion;
     state.planning=true;
     state.planResult=undefined;
@@ -402,9 +519,12 @@ const impacts = {
 };
 function about(){
   main.innerHTML=lead(say('Նախագծի մասին','About the project'))+
-    '<section class="about-hero surface">'+icon('air')+'<div><h2>Airmenia</h2><p>'+say(
-      'Airmenia-ն դիպլոմային նախագիծ է, որը մեկ քարտեզում միավորում է Հայաստանի օդի որակի դիտարկումները, պատմական շարքերը և ժամային կանխատեսումները։ Նպատակն է հեշտացնել աղտոտվածության փոփոխությունների ուսումնասիրությունն ու բացօթյա ակտիվության պլանավորումը։',
-      'Airmenia is a diploma project bringing Armenian air-quality observations, historical series, and hourly forecasts into one map. It supports the study of pollution patterns and planning of outdoor activities.')+'</p></div></section>'
+    '<section class="about-hero surface">'+icon('air')+'<div><h2>Shunch</h2><p>'+say(
+      'Shunch-ն դիպլոմային նախագիծ է, որը մեկ քարտեզում միավորում է Հայաստանի օդի որակի դիտարկումները, պատմական շարքերը և ժամային կանխատեսումները։ Նպատակն է հեշտացնել աղտոտվածության փոփոխությունների ուսումնասիրությունն ու բացօթյա ակտիվության պլանավորումը։',
+      'Shunch is a diploma project bringing Armenian air-quality observations, historical series, and hourly forecasts into one map. It supports the study of pollution patterns and planning of outdoor activities.')+'</p></div></section>'
+    +'<section class="surface block prediction"><h2>'+say('PM2.5-ի կանխատեսում','PM2.5 forecasts')+'</h2><p>'+say(
+      'PM2.5-ի կանխատեսումը գնահատում է մանր մասնիկների զանգվածը մեկ խորանարդ մետր օդում (µg/m³) ապագա ժամի համար։ Առկայության դեպքում տեղական մոդելի կանխատեսումներն ու պատմական սխալները ցուցադրվում են Open-Meteo / CAMS-ի ժամային AQI-ից առանձին։',
+      'A PM2.5 forecast estimates the mass of fine particles per cubic metre of air (µg/m³) for a future time. Where available, the forecast page shows local model predictions and historical errors separately from the hourly Open-Meteo / CAMS AQI.')+'</p>'+link('forecast',t('forecast'))+'</section>'
     +'<section class="surface block"><h2>US AQI</h2><p>'+say('AQI-ն օդի աղտոտվածության և առողջական ռիսկի հաղորդման միավորազուրկ ցուցիչ է։ Վեց գույները համապատասխանում են US EPA-ի ռիսկի կատեգորիաներին։ Կոնցենտրացիաներն ունեն առանձին չափման միավորներ և միջինացման ժամանակահատվածներ։',
       'AQI is a unitless index for communicating air pollution and health risk. The six colors match the US EPA risk categories. Concentrations have their own units and averaging periods.')+'</p>'+aqiScale(null)
     +'<div class="legend">'+categories.map(([limit,color,arm,en],index)=>'<span '+tint(limit===Infinity?301:limit)+' class="badge"><i class="dot"></i>'+[0,51,101,151,201,301][index]+'–'+(limit===Infinity?'500+':limit)+' '+say(arm,en)+'</span>').join('')+'</div><p class="source">'+epa+'</p></section>'
@@ -418,25 +538,28 @@ function about(){
     +'<p class="source">'+epa+' · '+who+'</p></section>';
 }
 function privacy(){
-  main.innerHTML=lead(say('Գաղտնիություն','Privacy'))+'<section class="surface block wide">'
+  main.innerHTML=lead(say('Գաղտնիություն','Privacy'))+'<section class="surface block privacy">'
     +'<h2>'+icon('target')+' '+t('location')+'</h2><p>'+say('Կայքը բացվելիս դիտարկիչից խնդրում է միանգամյա տեղադրություն։ Ճշգրիտ GPS կոորդինատները մնում են բաց ներդիրի հիշողության մեջ։ Open-Meteo-ին ուղարկվում է 0.01° ճշտությամբ կլորացված կետը։ Տեղադրությունը կարելի է ընտրել նաև որոնումից կամ քարտեզից։','The browser asks for one location fix on entry. Exact GPS coordinates stay in the current tab’s memory. Open-Meteo receives the point rounded to 0.01°. Search and map selection are also available.')+'</p>'
-    +'<h2>'+say('Աղբյուրներ և տեղային պահպանում','Sources and local storage')+'</h2><p>'+say('AirQuality.am-ը ստանում է միայն կայանի կամ տարածքի նույնացուցիչը։ OpenStreetMap-ը տրամադրում է դիտվող տարածքի քարտեզային սալիկները։ Կայքը տեղային պահոցում հիշում է լեզուն։ Հաշվետվությունը ձևավորվում է ձեր դիտարկիչում։','AirQuality.am receives the station or region identifier. OpenStreetMap supplies map tiles for the area in view. The site remembers your language locally. Reports are prepared in the browser.')+'</p>'
+    +'<h2>'+say('Աղբյուրներ և տեղային պահպանում','Sources and local storage')+'</h2><p>'+say('AirQuality.am-ը ստանում է միայն կայանի կամ տարածքի նույնացուցիչը։ OpenStreetMap-ը տրամադրում է դիտվող տարածքի քարտեզային սալիկները։ Կայքը տեղային պահոցում հիշում է լեզուն, թեման և էլ․ հասցեին կապակցված ցուցադրվող անունը։ Անունը հեռացնելու համար մաքրեք դաշտը և պահպանեք։ Հաշվետվությունը ձևավորվում է ձեր դիտարկիչում։','AirQuality.am receives the station or region identifier. OpenStreetMap supplies map tiles for the area in view. The site remembers your language, theme and optional display name locally. The display name is linked to your email on this browser. To remove it, clear the field and save. Reports are prepared in the browser.')+'</p>'
     +'<h2>'+say('Հաշիվ և առողջական պատասխաններ','Account and health answers')+'</h2><p>'+say(
-      'Տեղային բազան պահում է էլ․ հասցեն, գաղտնաբառի սոլթավորված հեշը և առողջական հարցերի միայն այն պատասխանները, որոնք ընտրել եք տրամադրել։ Մուտքը պահպանվում է դիտարկիչի նիստի քուքիով։',
-      'The local database stores your email, a salted password hash, and only the health answers you choose to provide. A browser session cookie keeps you signed in.')+'</p>'
+      'Տեղային բազան պահում է էլ․ հասցեն, գաղտնաբառի սոլթավորված հեշը և առողջական հարցերի միայն այն պատասխանները, որոնք ընտրել եք տրամադրել։ Մուտքը պահպանվում է HttpOnly, SameSite=Strict քուքիով։ Նիստն ավարտելու համար դուրս եկեք հաշվից։',
+      'The local database stores your email, a salted password hash, and only the health answers you choose to provide. An HttpOnly, SameSite=Strict cookie keeps you signed in. Sign out to end your session.')+'</p>'
     +'<p>'+say('Առողջական պատասխաններն օգտագործվում են պլանավորիչում՝ բացօթյա ակտիվության ժամերն ըստ զգայունության համեմատելու համար։ Օդի որակի և եղանակի աղբյուրներին դրանք չեն փոխանցվում։',
       'Health answers are used by the planner to compare outdoor activity times with sensitivity in mind. Air-quality and weather providers do not receive them.')+'</p>'
-    +'<h2>'+say('Փոխել կամ հեռացնել պատասխանները','Change or clear your answers')+'</h2><p>'+say('Հաշվի էլ․ հասցեն և ձեր նշած ընտրովի առողջական նախընտրությունները պահվում են տեղային տվյալների բազայում։ Պատասխանը հեռացնելու համար պրոֆիլում ընտրեք «Նախընտրում եմ չպատասխանել» և պահպանեք։','The account email and any optional health preferences you provide are stored in the local database. To clear an answer, select Prefer not to answer in your profile and save.')+'</p><p>'+link(state.user?'profile':'login',state.user?t('profile'):t('login'))+'</p></section>';
+    +'<h2>'+say('Փոխել կամ հեռացնել պատասխանները','Change or clear your answers')+'</h2><p>'+say('Հաշվի էլ․ հասցեն և ձեր նշած ընտրովի առողջական նախընտրությունները պահվում են տեղային տվյալների բազայում։ Պատասխանը հեռացնելու համար պրոֆիլում ընտրեք «Մաքրել» և պահպանեք։','The account email and any optional health preferences you provide are stored in the local database. To clear an answer, select Clear in your profile and save.')+'</p><p>'+link(state.user?'profile':'login',state.user?t('profile'):t('login'))+'</p></section>';
 }
-function forecastPage(){
+function evaluationPanel(){
   const id=reference()?.kind==='region'?reference().id:reference()?.cityId;
   const local=state.archive?.evaluation?.filter(row=>row.city===id)??[];
-  main.innerHTML=lead(t('forecast'))+forecastPanel()+
-    (local.length?'<section class="surface block"><h2>'+t('historicalEvaluation')+' · PM2.5</h2>'
+  return (local.length?'<section class="surface block"><h2>'+t('historicalEvaluation')+' · PM2.5</h2>'
       +'<p class="source">'+say('Տեղական մոդելի թեստային սխալները (µg/m³)՝ ըստ հորիզոնի։','Local model test errors (µg/m³) by horizon.')+'</p>'
       +'<div class="table-wrap"><table><thead><tr><th>h</th><th>Model</th><th>MAE</th><th>RMSE</th><th>Bias</th><th>n</th></tr></thead><tbody>'
       +local.map(row=>'<tr>'+[row.horizon,row.model,num(Number(row.mae),2),num(Number(row.rmse),2),num(Number(row.bias),2),row.n].map(value=>'<td>'+esc(value)+'</td>').join('')+'</tr>').join('')
       +'</tbody></table></div></section>':'')
+;}
+function forecastPage(){
+  const id=reference()?.kind==='region'?reference().id:reference()?.cityId;
+  main.innerHTML=lead(t('forecast'))+forecastPanel()+evaluationPanel()
     +(data.modelAvailable()&&['yerevan','gyumri'].includes(id)?'<section class="surface block"><h2>'
       +say('Տեղական մոդելի կանխատեսում','Local model forecast')+' · PM2.5</h2><div id="local-forecast">'+t('loading')+'</div></section>':'');
   const output=main.querySelector('#local-forecast');
@@ -461,6 +584,7 @@ function openReport(){
   document.querySelector('#report')?.remove();
   const report=document.createElement('dialog');
   report.id='report';
+  report.setAttribute('aria-label',say('Օդի որակի հաշվետվություն','Air quality report'));
   const r=reading();
   const {rows,archived}=selectedHistory();
   const forecasts=hours().slice(0,24);
@@ -468,7 +592,7 @@ function openReport(){
     period:state.period,historySource:archived?'local archive':'AirQuality.am',history:rows,forecasts,
     guidance:r?.aqi!=null?guidance(r.aqi,state.sensitive,hy()):null};
   report.innerHTML='<div class="report-controls no-print"><button class="primary" data-file="pdf">PDF</button><button data-file="csv" '+(rows.length?'':'disabled')+'>CSV</button><button data-file="json">JSON</button>'
-    +'<button data-file="close">'+say('Փակել','Close')+'</button></div><div class="report-body"><h2>'+say('Օդի որակի հաշվետվություն','Air quality report')+' · '+esc(selectedName())+'</h2><p>'+date(new Date().toISOString())+'</p>'
+    +'<button data-file="close" aria-label="'+say('Փակել','Close')+'">×</button></div><div class="report-body"><p class="eyebrow">Shunch</p><h2>'+say('Օդի որակի հաշվետվություն','Air quality report')+' · '+esc(selectedName())+'</h2><p>'+date(new Date().toISOString())+'</p>'
     +widget()+'<div id="report-map-slot"></div>'+pollutantPanel()+historyPanel()
     +(forecasts.length?'<section class="surface block"><h2>'+t('forecast')+' · Open-Meteo / CAMS</h2><div class="report-forecast">'
       +forecasts.map(row=>'<div '+tint(row.aqi)+'><b>'+format(row.at,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' · AQI '+num(row.aqi,0)+'</b><br>'+catLabel(row.aqi)+(issueText(row.aqi)?'<br>'+issueText(row.aqi):'')+'</div>').join('')+'</div></section>':'')
@@ -498,39 +622,61 @@ function openReport(){
     const file=event.target.closest('[data-file]')?.dataset.file;
     if(file==='pdf')window.print();
     if(file==='close')report.close();
-    if(file==='json')download('airmenia-report.json',JSON.stringify(payload,null,2),'application/json');
-    if(file==='csv')download('airmenia-history.csv','\uFEFF'+csv(rows.map(row=>({...row,location:selectedName(),source:payload.historySource}))),'text/csv;charset=utf-8');
+    if(file==='json')download('shunch-report.json',JSON.stringify(payload,null,2),'application/json');
+    if(file==='csv')download('shunch-history.csv','\uFEFF'+csv(rows.map(row=>({...row,location:selectedName(),source:payload.historySource}))),'text/csv;charset=utf-8');
   };
   report.addEventListener('close',()=>report.remove(),{once:true});
   report.showModal();
 }
 const healthFields=['asthma','copd','cardiovascular','allergies','pregnancy','children','elderly'];
+const nameKey=()=> 'shunch.display.'+state.user.email;
+const displayName=()=>state.user?localStorage.getItem(nameKey())||'':'';
 function account(route){
   const register=route==='register';
   const destination=location.hash.endsWith('?planner')?'planner':'dashboard';
   const profile=route==='profile';
   const existing=state.user?.healthProfile??{};
   const field=(key,type,extra='')=>'<label>'+t(key)+'<input type="'+type+'" name="'+key+'" '+extra+'></label>';
-  main.innerHTML=lead(t(route),say('Հաշիվ և նախընտրություններ','Account and preferences'))
-    +'<section class="panel wide" id="account-panel">'+(!data.available()?'<p class="notice">'+t('unavailableBackend')+'</p>':'')
-    +(profile&&!state.user?link('login',t('login')):'<form id="account"><fieldset '+(!data.available()?'disabled':'')+'>'
-    +(!profile?field('email','email','required autocomplete="email" maxlength="254"')+field('password','password','required autocomplete="'+(register?'new-password" minlength="8"':'current-password"')):'')
-    +((register||profile)?'<fieldset class="health-questions"><legend>'+t('healthProfile')+'</legend><p class="source">'
-        +say('Պատասխանները կամավոր են։ Պլանավորիչը «Այո» պատասխաններն օգտագործում է օդի աղտոտման նկատմամբ զգայունությունը հաշվի առնելու համար։',
-          'Answers are optional. The planner uses Yes answers to account for sensitivity to air pollution.')+' <a href="#privacy">'+say('Գաղտնիություն','Privacy')+'</a></p>'
-        +healthFields.map(key=>'<label>'+t(key)+'<select name="'+key+'"><option value="">'+say('Նախընտրում եմ չպատասխանել','Prefer not to answer')+'</option>'
-          +'<option value="yes" '+(existing[key]===true?'selected':'')+'>'+say('Այո','Yes')+'</option>'
-          +'<option value="no" '+(existing[key]===false?'selected':'')+'>'+say('Ոչ','No')+'</option></select></label>').join('')
-        +'</fieldset>':'')
-    +'<button class="primary" type="submit">'+t(profile?'save':route)+'</button></fieldset></form>')
-    +status()+'<div class="actions">'+(route==='login'?link(destination==='planner'?'register?planner':'register',t('register')):route==='register'?link(destination==='planner'?'login?planner':'login',t('login')):'')+'</div></section>';
+
+  const questions=healthFields.map(key=>`
+    <fieldset class="question">
+      <legend>${t(key)}</legend>
+      <div>${[true,false].map(value=>`<label><input type="radio" name="${key}" value="${value?'yes':'no'}" ${existing[key]===value?'checked':''}>${value?say('Այո','Yes'):say('Ոչ','No')}</label>`).join('')}
+      <button type="button" data-clear="${key}" aria-label="${say('Մաքրել','Clear')} · ${t(key)}">${say('Մաքրել','Clear')}</button></div>
+    </fieldset>`).join('');
+  const health=`<details open class="health-details"><summary>${t('healthProfile')}</summary>
+    <p class="muted">${say('Պատասխանները կամավոր են։ «Այո» պատասխանները պլանավորիչում միացնում են զգայունության ռեժիմը։','Answers are optional. A Yes answer enables sensitivity mode in the planner.')}
+    <a href="#privacy">${say('Գաղտնիություն','Privacy')}</a></p>${questions}</details>`;
+  const formBody=`<form id="account"><fieldset ${data.available()?'':'disabled'}>
+    ${profile?'':field('email','email','required autocomplete="email" maxlength="254"')+field('password','password','required maxlength="128" autocomplete="'+(register?'new-password" minlength="8"':'current-password"'))}
+    ${register||profile?health:''}
+    <button class="primary" type="submit">${t(profile?'save':route)}</button></fieldset></form>`;
+  main.innerHTML=`<div class="${profile?'profile-grid':'auth-shell'}">
+    <section class="card auth-card" id="account-panel">
+    <a class="auth-brand" href="#dashboard"><img src="./wind.svg" width="34" alt="">Shunch</a>
+    <p class="eyebrow">${say('Հաշիվ','Account')}</p><h1>${t(route)}</h1>
+    ${!data.available()?'<p class="notice">'+t('unavailableBackend')+'</p>':''}
+    ${profile&&!state.user?link('login',t('login')):formBody}
+    ${status()}${profile?'':link((register?'login':'register')+(destination==='planner'?'?planner':''),t(register?'login':'register'))}
+    </section>
+    ${profile&&state.user?`<aside class="card identity">
+      <span class="gate-icon">${icon('user')}</span><h2>${say('Անձնական տվյալներ','Personal information')}</h2>
+      <label class="field"><span>${say('Ցուցադրվող անուն','Display name')}</span>
+      <input form="account" name="displayName" autocomplete="nickname" maxlength="40" value="${esc(displayName())}"></label>
+      <small>${say('Պահվում է միայն այս դիտարկիչում։','Saved only in this browser.')}</small>
+      <small>${t('email')}</small><strong>${esc(state.user.email)}</strong>
+      <small>${say('Թեմա այս սարքում','Theme on this device')}</small><button data-theme-toggle></button>
+      ${link('planner',t('planner'))}</aside>`:''}</div>`;
   const form=main.querySelector('#account');
+  form?.querySelectorAll('[data-clear]').forEach(button=>button.onclick=()=>{
+    form.querySelectorAll('input[name="'+button.dataset.clear+'"]').forEach(input=>input.checked=false);
+  });
   if(form)form.onsubmit=async event=>{
     event.preventDefault();
     const formData=new FormData(form);
     const payload={};
     const out=main.querySelector('#status');
-    const button=form.querySelector('button');
+    const button=form.querySelector('[type=submit]');
     if(!profile)for(const key of ['email','password'])payload[key]=formData.get(key);
     if(register||profile)payload.healthProfile=Object.fromEntries(healthFields.flatMap(key=>{
       const value=formData.get(key);
@@ -541,7 +687,11 @@ function account(route){
       const response=await data.send(profile?'/api/profile':'/api/auth/'+route,profile?'PATCH':'POST',payload);
       state.user=response.user??null;
       if(!out.isConnected)return;
-      if(profile){clearPlan();out.textContent=say('Պահպանված է։','Saved.');return;}
+      if(profile){
+        const nickname=String(formData.get('displayName')??'').trim();
+        if(nickname)localStorage.setItem(nameKey(),nickname);
+        else localStorage.removeItem(nameKey());
+        clearPlan();refresh();out.textContent=say('Պահպանված է։','Saved.');return;}
       if(register&&!state.user)location.hash='login';
       else if(state.user)location.hash=destination;
       else out.textContent=t('failure');
@@ -550,8 +700,24 @@ function account(route){
   };
 }
 
-const pages={dashboard,map:dashboard,forecast:forecastPage,planner,information:about,privacy,
+const pages={analysis,dashboard,map:dashboard,forecast:forecastPage,planner,information:about,privacy,
   login:()=>account('login'),register:()=>account('register'),profile:()=>account('profile')};
+function bindThemes(){
+  const root=document.documentElement;
+  const dark=root.dataset.theme==='dark';
+  document.querySelector('meta[name="theme-color"]').content=dark?'#0e1828':'#f3f7fc';
+  document.querySelectorAll('[data-theme-toggle]').forEach(button=>{
+    button.title=dark?say('Միացնել լուսավոր թեման','Switch to light mode'):say('Միացնել մուգ թեման','Switch to dark mode');
+    button.setAttribute('aria-label',button.title);
+    button.innerHTML=icon(dark?'sun':'moon');
+    if(button.closest('aside'))button.textContent=dark?say('Մուգ','Dark'):say('Լուսավոր','Light');
+    button.onclick=()=>{
+      root.dataset.theme=dark?'light':'dark';
+      localStorage.setItem('shunch.theme',root.dataset.theme);
+      bindThemes();
+    };
+  });
+}
 function refresh(){
   const route=page();
   const focused=document.activeElement;
@@ -559,16 +725,25 @@ function refresh(){
   const query=search?.value;
   const previousStrip=main.querySelector('.forecast-strip')?.scrollLeft??0;
   document.documentElement.lang=state.language;
-  document.title='Airmenia · '+(route==='information'?say('Նախագծի մասին','About the project'):route==='privacy'?say('Գաղտնիություն','Privacy'):t(route));
+  document.title='Shunch · '+(route==='analysis'?say('Վերլուծություն','Analysis'):route==='information'?say('Նախագծի մասին','About the project'):route==='privacy'?say('Գաղտնիություն','Privacy'):t(route));
   document.querySelector('.skip').textContent=t('skip');
   document.querySelector('#nav').setAttribute('aria-label',say('Հիմնական ընտրացանկ','Main navigation'));
-  document.querySelector('#nav').innerHTML=[['dashboard',say('Գլխավոր','Home')],['information',say('Նախագծի մասին','About the project')],
-    ['privacy',say('Գաղտնիություն','Privacy')]].map(([key,label])=>'<a href="#'+key+'" '+((route===key)?'aria-current="page"':'')+'>'+label+'</a>').join('');
-  document.querySelector('#utilities').innerHTML=[['planner','plan',t('planner')]].map(([key,glyph,label])=>
-    '<a class="icon-button" href="#'+key+'" title="'+label+'" aria-label="'+label+'">'+icon(glyph)+'</a>').join('')
-    +'<button class="icon-button" id="export-report" title="'+say('Արտահանել հաշվետվություն','Export report')+'" aria-label="'+say('Արտահանել հաշվետվություն','Export report')+'" '+(state.selection?'':'disabled')+'>'+icon('export')+'</button>'
-    +(state.user?link('profile',t('profile'))+'<button class="sign-out" id="logout">'+t('logout')+'</button>':link('login',t('login'))+link('register',t('register')))
-    +'<button id="language" type="button" lang="'+(hy()?'en':'hy')+'">'+say('EN','Հայ')+'</button>';
+  const active=route==='map'?'dashboard':route;
+  document.querySelector('.brand').innerHTML=`<img src="./wind.svg" width="46" alt=""><span>Shunch<small>${say('Օդ · Հայաստան','Air · Armenia')}</small></span>`;
+  document.querySelector('#nav').innerHTML=[
+    ['dashboard',say('Ընդհանուր','Overview')],['analysis',say('Վերլուծություն','Analysis')],
+    ['planner',t('planner')],['information',say('Մասին','About')]
+  ].map(([key,label])=>`<a href="#${key}" ${active===key?'aria-current="page"':''}>${label}</a>`).join('');
+  const exportTitle=say('Արտահանել հաշվետվություն','Export report');
+  const initial=(displayName()||state.user?.email||'').slice(0,1).toUpperCase();
+  document.querySelector('#utilities').innerHTML=`
+    <button class="icon-button" id="export-report" title="${exportTitle}" aria-label="${exportTitle}" ${state.selection?'':'disabled'}>${icon('export')}</button>
+    <button class="icon-button" data-theme-toggle></button>
+    <button id="language" aria-label="${say('Switch to English','Փոխել հայերենի')}"><span lang="hy">ՀԱՅ</span><span lang="en">EN</span></button>
+    ${state.user?`<a class="account-chip" href="#profile"><b>${esc(initial)}</b><span>${esc(displayName()||t('profile'))}</span></a>`:link('login',t('login'))+link('register',t('register'))}`;
+  document.querySelector('#logout')?.remove();
+  if(state.user)document.querySelector('.brand').insertAdjacentHTML('afterend',
+    `<button class="icon-button" id="logout" title="${t('logout')}" aria-label="${t('logout')}">${icon('exit')}</button>`);
   document.querySelector('#language').onclick=()=>{
     state.language=hy()?'en':'hy';
     localStorage.setItem('airmenia.language',state.language);
@@ -577,7 +752,7 @@ function refresh(){
     document.querySelector('#language').focus();
   };
   document.querySelector('#export-report').onclick=openReport;
-  document.querySelector('#footer').innerHTML='<span>Airmenia · '+say('Օդի որակի մոնիթորինգ','Air quality monitoring')+'</span><span>'+source+' · '+cams+'</span>';
+  document.querySelector('#footer').innerHTML=link('privacy',say('Գաղտնիություն','Privacy'))+'<span>Shunch · '+say('Օդի որակի մոնիթորինգ','Air quality monitoring')+'</span><span>'+source+' · '+cams+'</span>';
   mapElement?.remove();
   const currentForm=main.querySelector('#account');
   if(!currentForm||currentForm.dataset.view!==route+state.language+Boolean(state.user)){
@@ -585,6 +760,7 @@ function refresh(){
   else if(route==='reports')dashboard();
   else main.innerHTML=lead('404',say('Էջը չի գտնվել։','Page not found.'))+link('dashboard',t('dashboard'));
   }
+  bindThemes();
   const accountForm=main.querySelector('#account');
   if(accountForm)accountForm.dataset.view=route+state.language+Boolean(state.user);
   renderMap();
@@ -607,15 +783,18 @@ function refresh(){
   if(strip)strip.scrollLeft=previousStrip;
   main.querySelectorAll('[data-locate]').forEach(button=>button.onclick=geolocate);
   main.querySelectorAll('[data-period]').forEach(button=>button.onclick=()=>{state.period=button.dataset.period;refresh();main.querySelector('[data-period="'+state.period+'"]')?.focus();});
-  const metric=main.querySelector('#metric');
-  if(metric)metric.onclick=()=>{state.metric=state.metric==='aqi'?'pm':'aqi';refresh();};
+  main.querySelectorAll('[data-metric]').forEach(button=>button.onclick=()=>{
+    state.metric=button.dataset.metric;
+    refresh();
+    main.querySelector('[data-metric="'+state.metric+'"]')?.focus();
+  });
   const historical=selectedHistory().rows;
   const inspect=button=>{
     const row=historical[Number(button.dataset.historyIndex)];
     document.querySelector('#history-value').textContent=date(row.at)+' · '+num(state.metric==='aqi'?row.aqi:row.pm);
     main.querySelectorAll('[data-history-index]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.historyIndex===button.dataset.historyIndex)));
   };
-  main.querySelectorAll('[data-history-index]').forEach(button=>{button.onclick=()=>inspect(button);button.onfocus=()=>inspect(button);});
+  main.querySelectorAll('[data-history-index]').forEach(button=>{button.onpointerenter=()=>inspect(button);button.onclick=()=>inspect(button);button.onfocus=()=>inspect(button);});
   main.querySelectorAll('[data-activity]').forEach(button=>button.onclick=()=>{state.activity=button.dataset.activity;clearPlan();refresh();main.querySelector('[data-activity="'+state.activity+'"]')?.focus();});
   const durationSelect=main.querySelector('#plan-duration');
   if(durationSelect)durationSelect.onchange=()=>{state.duration=Number(durationSelect.value);clearPlan();refresh();};
