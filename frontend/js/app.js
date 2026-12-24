@@ -111,7 +111,8 @@ function loadSelection(){
   if(prefix){
     if(ref.reading?.aqi!=null&&!state.observation)state.observation=ref.reading;
     apply('observation',api(prefix+'.json').then(observed),()=>ref.reading??state.observation);
-    apply('history',api(prefix+'-history.json'));
+    const previous=state.history;
+    apply('history',fetchHistory(prefix),()=>previous);
   }else{
     state.observation=null;
     state.historyState='missing';
@@ -208,7 +209,7 @@ function bindSearch(){
 function mapPanel(){
   return '<section class="map-panel surface"><div class="section-head"><div><h2>'+icon('map')+' '+t('map')+'</h2><p class="muted">'
     +say('Ընտրեք բնակավայր, կայան կամ քարտեզի կետ։','Choose a city, station or map point.')+'</p></div>'+placeSearch()+'</div>'
-    +'<div id="map-slot"></div><div class="map-foot">'+aqiScale(null)+'<p class="source">'+(state.catalogOnline?source:(state.stations.length?say('Կայանները՝ պահված արխիվից։','Stations from the local archive.')+' · '+source:say('Կայանների ընթացիկ շերտը հասանելի չէ։','Live station layer is unavailable.')))+'</p></div></section>';
+    +'<div id="map-slot"></div><div class="map-foot">'+aqiKey()+'<p class="source">'+(state.catalogOnline?source:(state.stations.length?say('Կայանները՝ պահված արխիվից։','Stations from the local archive.')+' · '+source:say('Կայանների ընթացիկ շերտը հասանելի չէ։','Live station layer is unavailable.')))+'</p></div></section>';
 }
 let lastMapCatalog;
 function renderMap(){
@@ -243,7 +244,7 @@ function renderMap(){
     markers.clearLayers();
     for(const place of [...state.regions,...state.stations]){
       const r=place.reading??place.archiveReading, aqi=r?.aqi;
-      const marker=L.marker([place.lat,place.lon],{title:name(place)+' · '+num(aqi,0)+' · '+date(r?.at),alt:name(place),zIndexOffset:place.kind==='region'?500:0,
+      const marker=L.marker([place.lat,place.lon],{title:name(place)+' · '+num(aqi,0)+' · '+catLabel(aqi)+' · '+date(r?.at),alt:name(place)+' · '+num(aqi,0)+' · '+catLabel(aqi),zIndexOffset:place.kind==='region'?500:0,
         icon:L.divIcon({className:'aq-marker '+place.kind,iconSize:[32,32],iconAnchor:[16,16],
           html:'<span '+tint(aqi)+' class="'+(aqi>150?'light':'')+'">'+num(aqi,0)+'</span>'})}).addTo(markers);
       marker.on('click',()=>select(place));
@@ -288,9 +289,29 @@ function airSummary(reading){
 const periodLabels={hour:['Ժամային','Hourly'],day:['Օրական','Daily'],week:['Շաբաթական','Weekly'],month:['Ամսական','Monthly']};
 function selectedHistory(){
   const ref=reference();
-  const backup=ref?.kind==='region'?state.archive?.city?.[ref.id]??[]:
-    ref?.archiveReading?[[ref.archiveReading.at,ref.archiveReading.pm25,ref.archiveReading.aqi]]:[];
-  return historyRows(state.history,state.period,backup);
+  const live=historyRows(state.history,state.period);
+  if(live.rows.some(row=>Number.isFinite(row[state.metric])))return live;
+  const cityId=ref?.kind==='region'?ref.id:ref?.cityId;
+  const archive=state.archive?.city?.[cityId];
+  if(archive?.length){
+    const saved=historyRows(null,state.period,archive);
+    if(saved.rows.some(row=>Number.isFinite(row[state.metric]))){
+      const city=state.regions.find(place=>place.id===cityId);
+      return {...saved,historyCity:name(city)||cityId,cityFallback:ref.kind==='station'};
+    }
+  }
+  const snapshot=ref?.archiveReading;
+  return snapshot?historyRows(null,state.period,[[snapshot.at,snapshot.pm25,snapshot.aqi]]):live;
+}
+
+async function fetchHistory(prefix){
+  const locale=state.language;
+  try{
+    return await api(prefix+'-history.json',locale);
+  }catch{
+    // The alternate language endpoint serves the same station and period.
+    return api(prefix+'-history.json',locale==='hy'?'en':'hy');
+  }
 }
 function bucketDate(at){
   if(state.period==='hour')return hour(at);
@@ -323,7 +344,7 @@ function trendChart(rows,values){
       segments.push(segment);
     }
     segment.push([x(i),y(v)]);
-    const label=esc(date(rows[i].at)+' · '+num(v)+' '+unit);
+    const label=esc(date(rows[i].at)+' · '+num(v)+' '+unit+' · '+catLabel(rows[i].aqi));
     dots.push(`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${category(rows[i].aqi)?.[1]??'var(--blue)'}" tabindex="0" data-history-index="${i}" aria-label="${label}"><title>${label}</title></circle>`);
   });
   return `<div class="summary-stats">${stats.map(([label,value])=>`<div><small>${label}</small><strong>${num(value)}</strong></div>`).join('')}<b>${unit}</b></div>
@@ -335,25 +356,73 @@ function trendChart(rows,values){
     </svg>`;
 }
 
+function aqiKey(){
+  return `<ul class="aq-key">${categories.map(([limit,color,arm,en],i)=>
+    `<li><i style="--aq:${color}"></i><div><strong>${i===5?'301+':(i?categories[i-1][0]+1:0)+'–'+limit}</strong>${say(arm,en)}</div></li>`).join('')}
+    <li><i style="--aq:#aebec9"></i><div><strong>—</strong>${say('Տվյալ չկա','No AQI')}</div></li></ul>`;
+}
+
+function distribution(){
+  const {rows,historyCity}=selectedHistory();
+  const groups=categories.map(group=>rows.filter(row=>category(row.aqi)===group).length);
+  const count=groups.reduce((sum,n)=>sum+n,0);
+  return `<section class="surface block breakdown">
+    <p class="eyebrow">US AQI · ${say(...periodLabels[state.period])}</p>
+    <h2>${say('Օդի որակն ըստ կատեգորիաների','Air quality by category')}</h2>
+    ${count?`<p class="muted">${esc(historyCity||name(reference()))} · ${say('Հաշվի են առնված միայն AQI ունեցող ժամանակահատվածները։','Only intervals with an AQI reading are counted.')} (${count}/${rows.length})</p>
+    <div class="shares">${categories.map(([,color,arm,en],i)=>{
+      const percentage=100*groups[i]/count;
+      return `<div style="--aq:${color}"><span>${say(arm,en)}</span><div class="track"><i style="width:${percentage}%"></i></div><b>${groups[i]}</b><span>${num(percentage)}%</span></div>`;
+    }).join('')}</div>`:`<p class="muted">${say('Ընտրեք AQI տվյալներով վայր կամ այլ ժամանակահատված։','Choose a location or period with AQI readings.')}</p>`}
+    <div class="actions">${link('forecast',t('forecast'))}${link('planner',t('planner'))}</div>
+  </section>`;
+}
+
+function exposureTips(){
+  const tips=[
+    ['clock','Ընտրեք ժամը','Choose your hour','Դուրս գալուց առաջ ստուգեք ժամային AQI-ն։ Վազքը կամ հեծանվային զբոսանքը պլանավորեք լավ կամ միջին օդի որակի ժամերին։','Check the hourly AQI before heading out. Schedule runs and bike rides for good or moderate air quality.'],
+    ['plan','Փոխեք ծրագիրը','Adjust your plans','Բարձր AQI-ի դեպքում հետաձգեք երկարատև մարզումը կամ մարզվեք ներսում։ Եթե զգայուն եք աղտոտման նկատմամբ, ընտրեք ավելի թեթև վարժություններ։','When AQI is high, postpone long workouts or exercise indoors. If you are sensitive to pollution, reduce the intensity.'],
+    ['air','Օդափոխեք ճիշտ պահին','Time your ventilation','Ծխի կամ փոշու բարձր մակարդակի դեպքում փակեք պատուհանները, եթե սենյակը չի գերտաքանում։ Օդափոխեք, երբ դրսի օդը մաքրվի։','Close windows during smoke or dust peaks if you can keep the room cool. Air it out when outdoor air improves.'],
+    ['particles','Մաքրեք սենյակի օդը','Filter indoor air','Հնարավորության դեպքում միացրեք սենյակի չափին համապատասխան HEPA զտիչով օդամաքրիչը այնտեղ, որտեղ ամենաշատ ժամանակն եք անցկացնում։','If available, run a HEPA air cleaner sized for the room where you spend the most time.'],
+    ['shield','Պաշտպանվեք մանր մասնիկներից','Reduce particle exposure','Եթե ծխի կամ փոշու բարձր մակարդակի դեպքում ստիպված եք դուրս գալ, օգտագործեք դեմքին ամուր նստող N95 կամ FFP2 դիմակ։ Այն չի զտում վնասակար գազերը։','If you must go out in heavy smoke or dust, wear a well-fitting N95 or FFP2 respirator. It filters particles, not gases.']
+  ];
+  return `<section class="surface block"><h2>${say('Ինչպես նվազեցնել ազդեցությունը','Reducing exposure')}</h2>
+    <div class="tip-list">${tips.map(([glyph,a,b,c,d])=>`<article><span>${icon(glyph)}</span><div><h3>${say(a,b)}</h3><p>${say(c,d)}</p></div></article>`).join('')}</div></section>`;
+}
+
 function analysis(){
   main.innerHTML=`<div class="analysis-head"><div><p class="eyebrow">Shunch · ${say('Դիտարկումներ','Observations')}</p>
     <h1>${say('Վերլուծություն','Analysis')}</h1></div>${placeSearch()}
     <button data-locate>${icon('target')} ${t('location')}</button></div>`
-    +historyPanel(true)+evaluationPanel();
+    +historyPanel(true)+distribution();
 }
 
 function historyPanel(analysisView=false){
-  const {rows,archived}=selectedHistory();
+  const {rows,archived,historyCity,cityFallback}=selectedHistory();
   const isAqi=state.metric==='aqi';
   const values=rows.map(row=>isAqi?row.aqi:row.pm);
   const has=values.some(Number.isFinite);
+  const pending=state.historyState==='loading';
+  const retry=analysisView&&reference()&&!pending
+    ? '<button type="button" data-retry-history>'+say('Կրկին փորձել','Retry history')+'</button>':'';
+  const message=!reference()?say('Ընտրեք քաղաք կամ կայան։','Choose a city or station.'):
+    pending?t('loading'):state.historyState==='missing'
+    ?say('Չհաջողվեց բեռնել պատմական տվյալները։','Could not load history.')
+    :say('Այս ժամանակահատվածի համար ընտրված ցուցանիշի տվյալներ չկան։','No readings for this metric and period.');
+  const notice=archived&&has?
+    '<div class="notice" role="status">'+(cityFallback?
+      say('Կայանի տվյալների փոխարեն ցուցադրված է քաղաքի արխիվը՝ ','Showing city archive instead of station readings for ')+esc(name(reference()))+' · ':'')+
+      say('Արխիվ','Archive')+' · '+esc(historyCity||name(reference()))+' · '+date(rows[0].at)+' – '+date(rows.at(-1).at)+' '+(pending?t('loading'):retry)+'</div>':
+    state.historyState==='missing'&&has?'<div class="notice">'+say('Թարմացումը ձախողվեց։ Ցուցադրված են նախորդ տվյալները։','Refresh failed. Showing the previous readings.')+' '+retry+'</div>':'';
   const maximum=Math.max(isAqi?50:10,...values.filter(Number.isFinite));
   const recent=rows.filter((row,i)=>Number.isFinite(values[i])).at(-1);
   const recentAqi=recent?.aqi;
   return '<section class="surface block history" '+tint(recentAqi)+'><div class="section-head"><div><h2>'+icon('clock')+' '+t('archive')+'</h2><p class="muted">'
-    +esc(name(reference())||selectedName())+'</p></div>'+(recent?badge(recentAqi):'')+'</div>'
+    +esc(historyCity||name(reference())||selectedName())+'</p></div>'+(recent?badge(recentAqi):'')+'</div>'
     +'<div class="tabs no-print">'+Object.entries(periodLabels).map(([key,labels])=>'<button class="tab" data-period="'+key+'" aria-pressed="'+(state.period===key)+'">'+say(...labels)+'</button>').join('')
     +'<span class="metric-tabs">'+['aqi','pm'].map(key=>'<button class="tab" data-metric="'+key+'" aria-pressed="'+(state.metric===key)+'">'+(key==='aqi'?'US AQI':'PM2.5')+'</button>').join('')+'</span></div>'
+    +notice
+    +(analysisView?'<div class="key-panel"><p>'+say('Գրաֆիկի կետերի, սյունակների և քարտեզի նշիչների գույնը ցույց է տալիս US AQI-ի կատեգորիան։ PM2.5 ընտրելիս բարձրությունը ցույց է տալիս խտությունը, իսկ գույնը՝ նույն ժամանակի AQI-ն։','Dots, bars and map markers use US AQI colors. In PM2.5 view, height shows concentration and color shows AQI for the same interval.')+'</p>'+aqiKey()+'</div>':'')
     +(analysisView&&has?trendChart(rows,values)+'<p id="history-value" class="history-value" aria-live="polite">'+date(recent.at)+' · '+num(isAqi?recent.aqi:recent.pm)+'</p><h3>'+say('Հիստոգրամ','Histogram')+'</h3>':'')
     +(has?'<p class="chart-heading">'+(isAqi?'US AQI':'PM2.5 (µg/m³)')+'</p><div class="history-chart" aria-label="'+t('trend')+'">'
       +rows.map((row,i)=>'<button type="button" class="bar" '+tint(row.aqi)+' data-history-index="'+i+'" title="'+esc(date(row.at)+' · '+num(values[i]))+'" aria-label="'+esc(date(row.at)+' · '+num(values[i]))+'"><span style="--height:'+(
@@ -363,7 +432,7 @@ function historyPanel(analysisView=false){
       +(state.period==='day'?'<div class="calendar-grid">'+rows.map((row,i)=>'<button class="calendar-cell" '+tint(row.aqi)+' data-history-index="'+i+'" title="'+esc(bucketDate(row.at))+'"><small>'+bucketDate(row.at)+'</small><strong>'+num(values[i],0)+'</strong></button>').join('')+'</div>':'')
       +'<p class="source">'+source+' · '+(archived?say('Պահված արխիվ · PM2.5 ենթաինդեքս','Local archive · PM2.5 sub-index'):say('Աղբյուրի պատմական տվյալներ','Provider history'))+
         (state.period==='week'||archived&&state.period!=='hour'?' · '+say('Միջինը՝ հասանելի արժեքներով','Mean of available values'):'')+'</p>'
-      :empty(state.selection&&state.historyState==='loading'?t('loading'):t('noArchive')) )+'</section>';
+      :empty(message+' '+retry) )+'</section>';
 }
 function forecastPanel(){
   const rows=hours();
@@ -380,7 +449,8 @@ function forecastPanel(){
     :empty(state.forecastState==='loading'?t('loading'):say('Ընտրված տեղադրության համար կանխատեսում չկա։','Forecast unavailable for the selected location.')) )+'</section>';
 }
 function dashboard(){
-  main.innerHTML=lead(say('Օդի որակ Հայաստանում','Air quality in Armenia'))+
+  main.innerHTML='<div class="home-heading"><p class="eyebrow">'+icon('air')+' Shunch · '+say('Հայաստան','Armenia')+'</p>'+
+    lead(say('Օդի որակ Հայաստանում','Air quality in Armenia'))+'</div>'+
     '<div class="overview map-overview">'+mapPanel()+widget()+'</div>'+
     pollutantPanel(true)+forecastPanel();
 }
@@ -531,11 +601,7 @@ function about(){
     +'<section class="surface block"><h2>'+t('pollutants')+'</h2>'
     +'<figure class="particle-scale" aria-label="'+say('Մասնիկների չափերի համեմատություն','Particle diameter comparison')+'"><div><i class="particle pm10"></i><span>PM10 · 10 µm</span></div><div><i class="particle pm25"></i><span>PM2.5 · 2.5 µm</span></div><figcaption>'+say('Շրջանները պատկերում են երկու խմբերի վերին չափային սահմանները՝ ըստ տրամագծի։','Circles compare the upper size bounds by diameter.')+'</figcaption></figure><div class="about-grid">'+Object.entries(pollutants).map(([key,[symbol,arm,en,originArm,originEn]])=>
       '<article class="tile"><div class="pollutant-symbol">'+icon(key.startsWith('pm')?'particles':'air')+' '+symbol+'</div><h3>'+say(arm,en)+'</h3><p>'+say(originArm,originEn)+'</p><p>'+say(...impacts[key])+'</p></article>').join('')+'</div><p class="source">'+who+'</p></section>'
-    +'<section class="surface block"><h2>'+icon('shield')+' '+say('Ինչպես նվազեցնել ազդեցությունը','Reducing exposure')+'</h2><ul class="advice">'
-    +'<li>'+say('Դիտեք ձեր տեղադրության ընթացիկ ցուցանիշն ու սպասվող ժամային փոփոխությունը։','Check current and forecast air quality for your location.')+'</li>'
-    +'<li>'+say('Բարձր AQI-ի դեպքում կրճատեք ինտենսիվ բացօթյա ակտիվության տևողությունը կամ ընտրեք ավելի մեղմ ժամ։','When AQI is high, shorten intense outdoor activity or choose a better hour.')+'</li>'
-    +'<li>'+say('Զգայուն խմբերը կարող են օգտվել տվյալ կատեգորիայի AirNow ուղեցույցից։','Sensitive groups can use the AirNow guidance for the displayed category.')+'</li></ul>'
-    +'<p class="source">'+epa+' · '+who+'</p></section>';
+    +exposureTips();
 }
 function privacy(){
   main.innerHTML=lead(say('Գաղտնիություն','Privacy'))+'<section class="surface block privacy">'
@@ -586,10 +652,10 @@ function openReport(){
   report.id='report';
   report.setAttribute('aria-label',say('Օդի որակի հաշվետվություն','Air quality report'));
   const r=reading();
-  const {rows,archived}=selectedHistory();
+  const {rows,archived,historyCity,cityFallback}=selectedHistory();
   const forecasts=hours().slice(0,24);
   const payload={location:selectedName(),source:r?.source??null,reading:r??null,
-    period:state.period,historySource:archived?'local archive':'AirQuality.am',history:rows,forecasts,
+    period:state.period,historyLocation:historyCity||name(reference())||selectedName(),historySource:archived?'local archive':'AirQuality.am',history:rows,forecasts,
     guidance:r?.aqi!=null?guidance(r.aqi,state.sensitive,hy()):null};
   report.innerHTML='<div class="report-controls no-print"><button class="primary" data-file="pdf">PDF</button><button data-file="csv" '+(rows.length?'':'disabled')+'>CSV</button><button data-file="json">JSON</button>'
     +'<button data-file="close" aria-label="'+say('Փակել','Close')+'">×</button></div><div class="report-body"><p class="eyebrow">Shunch</p><h2>'+say('Օդի որակի հաշվետվություն','Air quality report')+' · '+esc(selectedName())+'</h2><p>'+date(new Date().toISOString())+'</p>'
@@ -623,7 +689,7 @@ function openReport(){
     if(file==='pdf')window.print();
     if(file==='close')report.close();
     if(file==='json')download('shunch-report.json',JSON.stringify(payload,null,2),'application/json');
-    if(file==='csv')download('shunch-history.csv','\uFEFF'+csv(rows.map(row=>({...row,location:selectedName(),source:payload.historySource}))),'text/csv;charset=utf-8');
+    if(file==='csv')download('shunch-history.csv','\uFEFF'+csv(rows.map(row=>({...row,location:payload.historyLocation,source:payload.historySource}))),'text/csv;charset=utf-8');
   };
   report.addEventListener('close',()=>report.remove(),{once:true});
   report.showModal();
@@ -720,6 +786,7 @@ function bindThemes(){
 }
 function refresh(){
   const route=page();
+  main.dataset.page=route;
   const focused=document.activeElement;
   const search=main.querySelector('#place-search');
   const query=search?.value;
@@ -731,8 +798,8 @@ function refresh(){
   const active=route==='map'?'dashboard':route;
   document.querySelector('.brand').innerHTML=`<img src="./wind.svg" width="46" alt=""><span>Shunch<small>${say('Օդ · Հայաստան','Air · Armenia')}</small></span>`;
   document.querySelector('#nav').innerHTML=[
-    ['dashboard',say('Ընդհանուր','Overview')],['analysis',say('Վերլուծություն','Analysis')],
-    ['planner',t('planner')],['information',say('Մասին','About')]
+    ['dashboard',say('Գլխավոր','Home')],['analysis',say('Վերլուծություն','Analysis')],
+    ['planner',t('planner')],['information',say('Մասին','About')],['privacy',say('Գաղտնիություն','Privacy')]
   ].map(([key,label])=>`<a href="#${key}" ${active===key?'aria-current="page"':''}>${label}</a>`).join('');
   const exportTitle=say('Արտահանել հաշվետվություն','Export report');
   const initial=(displayName()||state.user?.email||'').slice(0,1).toUpperCase();
@@ -752,7 +819,7 @@ function refresh(){
     document.querySelector('#language').focus();
   };
   document.querySelector('#export-report').onclick=openReport;
-  document.querySelector('#footer').innerHTML=link('privacy',say('Գաղտնիություն','Privacy'))+'<span>Shunch · '+say('Օդի որակի մոնիթորինգ','Air quality monitoring')+'</span><span>'+source+' · '+cams+'</span>';
+  document.querySelector('#footer').innerHTML='<span class="footer-brand"><img alt="" src="./wind.svg" width="32">Shunch · '+say('Օդի որակի մոնիթորինգ','Air quality monitoring')+'</span><span>'+source+' · '+cams+'</span>';
   mapElement?.remove();
   const currentForm=main.querySelector('#account');
   if(!currentForm||currentForm.dataset.view!==route+state.language+Boolean(state.user)){
@@ -788,10 +855,16 @@ function refresh(){
     refresh();
     main.querySelector('[data-metric="'+state.metric+'"]')?.focus();
   });
+  const retryHistory=main.querySelector('[data-retry-history]');
+  if(retryHistory)retryHistory.onclick=()=>{
+    state.historyState='loading';
+    refresh();
+    loadSelection();
+  };
   const historical=selectedHistory().rows;
   const inspect=button=>{
     const row=historical[Number(button.dataset.historyIndex)];
-    document.querySelector('#history-value').textContent=date(row.at)+' · '+num(state.metric==='aqi'?row.aqi:row.pm);
+    document.querySelector('#history-value').textContent=date(row.at)+' · '+num(state.metric==='aqi'?row.aqi:row.pm)+' · '+catLabel(row.aqi);
     main.querySelectorAll('[data-history-index]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.historyIndex===button.dataset.historyIndex)));
   };
   main.querySelectorAll('[data-history-index]').forEach(button=>{button.onpointerenter=()=>inspect(button);button.onclick=()=>inspect(button);button.onfocus=()=>inspect(button);});
@@ -800,7 +873,7 @@ function refresh(){
   if(durationSelect)durationSelect.onchange=()=>{state.duration=Number(durationSelect.value);clearPlan();refresh();};
   const sensitive=main.querySelector('#sensitive');
   if(sensitive)sensitive.onchange=()=>{state.sensitive=sensitive.checked;clearPlan();refresh();};
-  const logout=main.querySelector('#logout');
+  const logout=document.querySelector('#logout');
   if(logout)logout.onclick=async()=>{
     try{await data.send('/api/auth/logout','POST',{});state.user=null;state.sensitive=false;clearPlan();refresh();}
     catch{logout.insertAdjacentText('afterend',t('failure'));}

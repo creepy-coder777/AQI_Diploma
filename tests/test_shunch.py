@@ -129,7 +129,11 @@ def test_browser(server):
         page.locator("[data-theme-toggle]").first.click()
         page.reload()
         page.wait_for_selector('html[data-theme="dark"]')
-        page.locator("#logout").click()
+        with page.expect_response(base+"api/auth/logout") as response:
+            page.locator("#logout").click()
+        assert response.value.status == 200
+        assert page.request.get(base+"api/auth/session").json()["user"] is None
+        page.reload()
         page.locator('a[href="#login?planner"]').first.wait_for()
         assert not errors
         browser.close()

@@ -14,6 +14,22 @@ def test_raw_manifest():
     assert set(raw.region_slug) == set(m.CITIES)
 
 
+def test_manifest_accepts_windows_newlines_only(tmp_path, monkeypatch):
+    name = "city_avg_hourly/sample.csv"
+    path = tmp_path / name
+    path.parent.mkdir()
+    original = b"region_slug,timestamp,avg_pm2.5\nyerevan,2025-01-01 00:00:00,12\n"
+    digest = hashlib.sha256(original).hexdigest()
+    (tmp_path / "source_manifest.json").write_text(json.dumps(
+        {"files": [{"file": name, "sha256": digest}]}))
+    monkeypatch.setattr(m, "RAW", tmp_path)
+    path.write_bytes(original.replace(b"\n", b"\r\n"))
+    assert m.load()[0].iloc[0]["avg_pm2.5"] == "12"
+    path.write_bytes(original.replace(b",12", b",13"))
+    with pytest.raises(ValueError, match="digest mismatch"):
+        m.load()
+
+
 def test_checkout_content_and_coverage(tmp_path, monkeypatch):
     # Compare logical CSV content separately from the strict production byte check.
     sources = json.loads((m.OUT / "run_manifest.json").read_text())["sources"]

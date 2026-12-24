@@ -42,7 +42,10 @@ def load():
     parts = []
     for name, digest in sorted(entries.items()):
         path = RAW / name
-        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        # Git may expand LF to CRLF in existing Windows checkouts.
+        content = path.read_bytes()
+        if (hashlib.sha256(content).hexdigest() != digest and
+                hashlib.sha256(content.replace(b"\r\n", b"\n")).hexdigest() != digest):
             raise ValueError(f"Source digest mismatch: {name}")
         with path.open(encoding="utf-8-sig") as source:
             skip = int(source.readline().strip() == "SET")
