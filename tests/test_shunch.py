@@ -123,18 +123,22 @@ def test_browser(server):
         page.fill('#account [name=password]',"sample-password")
         page.locator('#account [name=asthma][value=yes]').check(force=True)
         page.click('#account [type=submit]')
-        page.locator("#logout").wait_for()
+        page.locator("#avatar").wait_for()
         page.wait_for_url("**/#planner")
         page.locator("#plan-form").wait_for()
+        page.click("#tools-menu")
         page.locator("[data-theme-toggle]").first.click()
         page.reload()
         page.wait_for_selector('html[data-theme="dark"]')
+        page.click("#avatar")
         with page.expect_response(base+"api/auth/logout") as response:
             page.locator("#logout").click()
         assert response.value.status == 200
         assert page.request.get(base+"api/auth/session").json()["user"] is None
         page.reload()
-        page.locator('a[href="#login?planner"]').first.wait_for()
+        page.wait_for_url("**/#login")
+        page.locator('#account input[name=password]').wait_for()
+        assert page.locator('#avatar').count() == 0
         assert not errors
         browser.close()
 
@@ -157,6 +161,7 @@ def test_analysis_archive_report(server):
         page.locator(".chart-heading").first.wait_for()
         assert "PM2.5" in page.locator(".chart-heading").first.inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.click("#tools-menu")
         page.click("#export-report")
         with page.expect_download() as download:
             page.click('[data-file="csv"]')
@@ -165,4 +170,65 @@ def test_analysis_archive_report(server):
         page.locator('[data-file="close"]').wait_for(state="hidden")
         browser.close()
 
+
+
+def test_account_settings_and_weather(server):
+    from playwright.sync_api import sync_playwright
+    import time
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("QA_CHROME"))
+        page = browser.new_page(viewport={"width":1366,"height":900},
+                                geolocation={"latitude":40.18,"longitude":44.51},
+                                permissions=["geolocation"])
+        page.set_default_timeout(6000)
+        base = "http://"+server+"/"
+        def intercept(route):
+            url = route.request.url
+            if url.startswith(base):
+                return route.continue_()
+            if "open-meteo.com/" not in url:
+                return route.abort()
+            start = int(time.time()//3600+1)*3600
+            hourly = {"time":[start+3600*i for i in range(24)], "us_aqi":[64]*24,
+                      "pm2_5":[15]*24,"temperature_2m":[18]*24,"wind_speed_10m":[6]*24,
+                      "relative_humidity_2m":[50]*24,"precipitation_probability":[0]*24}
+            route.fulfill(json={"hourly":hourly})
+        page.route("**/*",intercept)
+        page.goto(base+"#register",wait_until="networkidle")
+        page.fill('[name=email]',"settings@example.org")
+        page.fill('[name=password]',"password1")
+        page.select_option('[name=ageGroup]',"18-64")
+        page.click("#account [type=submit]")
+        page.click("#avatar")
+        page.click('.drop a[href="#profile"]')
+        assert page.input_value("[name=ageGroup]") == "18-64"
+        page.click(".secure.password summary")
+        page.fill(".secure.password [name=current]","password1")
+        page.fill(".secure.password [name=password]","password2")
+        page.fill(".secure.password [name=repeat]","password2")
+        with page.expect_response(base+"api/auth/password") as response:
+            page.click(".secure.password button")
+        assert response.value.status == 200
+        page.click('#nav [href="#analysis"]')
+        page.click('[data-locate]')
+        page.wait_for_function("document.querySelector('#place-search').value.includes('40.1800')")
+        page.wait_for_selector(".weather-trends svg")
+        assert page.locator(".weather-trends svg").count() == 4
+        page.locator('.weather-trends svg').first.hover()
+        assert page.locator('.weather-trends output:visible').count() == 4
+        assert len(set(page.locator('.guide').evaluate_all("els=>els.map(e=>e.getAttribute('x1'))"))) == 1
+        page.locator('.weather-trends circle').first.focus()
+        page.keyboard.press('ArrowRight')
+        assert page.locator('circle.chosen[data-index="1"]').count() == 4
+        page.click("#avatar")
+        page.click('.drop a[href="#profile"]')
+        page.click(".secure.delete summary")
+        page.check(".secure.delete input[type=checkbox]")
+        for password, code in [("password1",403),("password2",200)]:
+            page.fill(".secure.delete [name=current]",password)
+            with page.expect_response(base+"api/auth/delete") as response:
+                page.click(".secure.delete button")
+            assert response.value.status == code
+        assert page.request.get(base+"api/auth/session").json()["user"] is None
+        browser.close()
 

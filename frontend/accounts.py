@@ -39,12 +39,16 @@ def hash_password(password, salt):
 
 def profile(value):
     supplied = value if isinstance(value, dict) else {}
-    return {key: supplied[key] for key in FIELDS if type(supplied.get(key)) is bool}
+    result = {key: supplied[key] for key in FIELDS if type(supplied.get(key)) is bool}
+    age = supplied.get("ageGroup")
+    if age in ("under18", "18-64", "65+"):
+        result.update(ageGroup=age, children=age=="under18", elderly=age=="65+")
+    return result
 
 
 def user(row):
     health = profile(json.loads(row["health"]))
-    return {"email": row["email"], "healthProfile": health, "sensitiveGroup": any(health.values())}
+    return {"email": row["email"], "healthProfile": health, "sensitiveGroup": any(health.get(k) is True for k in FIELDS)}
 
 
 def session_token(handler):
@@ -57,7 +61,7 @@ def session_token(handler):
 
 
 def cookie(value, max_age):
-    return f"{COOKIE}={value}; Path=/; HttpOnly; SameSite=Strict; Max-Age={max_age}"
+    return f"{COOKIE}={value}; Path=/; HttpOnly; SameSite=Strict" + (f"; Max-Age={max_age}" if max_age is not None else "")
 
 
 def json_response(handler, payload, status=200, set_cookie=None):
@@ -67,6 +71,7 @@ def json_response(handler, payload, status=200, set_cookie=None):
 def handle(handler, method):
     path = handler.path
     routes = {
+        ("POST", "/api/auth/password"), ("POST", "/api/auth/delete"),
         ("GET", "/api/auth/session"), ("POST", "/api/auth/login"), ("POST", "/api/auth/register"),
         ("POST", "/api/auth/logout"), ("PATCH", "/api/profile"), ("POST", "/api/planner"),
     }
@@ -96,6 +101,29 @@ def handle(handler, method):
         if path == "/api/auth/logout":
             db.execute("DELETE FROM session WHERE token=?", (token,))
             return json_response(handler, {}, set_cookie=cookie("", 0))
+        if path in ("/api/auth/password", "/api/auth/delete"):
+            if not row:
+                return json_response(handler, {"error":"login"}, 401)
+            current = body.get("current")
+            if (not isinstance(current, str) or not 8 <= len(current) <= 128 or
+                    not hmac.compare_digest(hash_password(current,row["salt"]),row["password"])):
+                return json_response(handler, {"error":"credentials"}, 403)
+            if path.endswith("/delete"):
+                if body.get("confirm") is not True:
+                    return json_response(handler, {"error":"confirm"}, 400)
+                db.execute("DELETE FROM session WHERE account_id=?", (row["id"],))
+                db.execute("DELETE FROM account WHERE id=?", (row["id"],))
+                db.commit()
+                return json_response(handler, {}, set_cookie=cookie("",0))
+            new = body.get("password")
+            if not isinstance(new,str) or not 8 <= len(new) <= 128 or not new.strip() or new == current:
+                return json_response(handler, {"error":"invalid"}, 400)
+            salt = secrets.token_bytes(16)
+            db.execute("UPDATE account SET password=?,salt=? WHERE id=?",
+                       (hash_password(new,salt),salt,row["id"]))
+            db.execute("DELETE FROM session WHERE account_id=? AND token<>?", (row["id"],token))
+            db.commit()
+            return json_response(handler, {})
         if path in ("/api/profile", "/api/planner"):
             if not row:
                 return json_response(handler, {"error": "login"}, 401)
@@ -109,7 +137,7 @@ def handle(handler, method):
             updated = db.execute("SELECT * FROM account WHERE id=?", (row["id"],)).fetchone()
             return json_response(handler, {"user": user(updated)})
         email, password = body.get("email"), body.get("password")
-        if not isinstance(email, str) or not isinstance(password, str) or not 8 <= len(password) <= 128:
+        if not isinstance(email, str) or not isinstance(password, str) or not 8 <= len(password) <= 128 or not password.strip():
             return json_response(handler, {"error": "invalid"}, 400)
         email = email.strip().casefold()
         if len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
@@ -131,7 +159,7 @@ def handle(handler, method):
         db.execute("DELETE FROM session WHERE expires<=? OR token=?", (now, token))
         db.execute("INSERT INTO session VALUES (?,?,?)", (hashlib.sha256(raw.encode()).hexdigest(), account["id"], now+LIFETIME))
         db.commit()
-        return json_response(handler, {"user": user(account)}, set_cookie=cookie(raw, LIFETIME))
+        return json_response(handler, {"user": user(account)}, set_cookie=cookie(raw, LIFETIME if body.get("remember") is True else None))
 
 
 def best_interval(body, sensitive, now):
