@@ -607,6 +607,87 @@ const plannerCopy={
   humidity: ['Խոնավություն', 'Humidity'],
 };
 const planText=key=>plannerCopy[key]?say(...plannerCopy[key]):t(key);
+// Tabler Icons (MIT), see planner/LICENSE.txt
+const activityShapes={
+  walk:'<path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M7 21l3 -4" /> <path d="M16 21l-2 -4l-3 -3l1 -6" /> <path d="M6 12l2 -3l4 -1l3 3l3 1" />',
+  run:'<path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M4 17l5 1l.75 -1.5" /> <path d="M15 21l0 -4l-4 -3l1 -6" /> <path d="M7 12l0 -3l5 -1l3 3l3 1" />',
+  cycle:'<path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M5 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M19 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M12 19l0 -4l-3 -3l5 -4l2 3l3 0" /> <path d="M17 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />',
+  play:'<path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M12 7l4.76 3.45l-1.76 5.55h-6l-1.76 -5.55z" /> <path d="M12 7v-4m3 13l2.5 3m-.74 -8.55l3.74 -1.45m-11.44 7.05l-2.56 2.95m.74 -8.55l-3.74 -1.45" />',
+  stroll:'<path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M16 5l3 3l-2 1l4 4l-3 1l4 4h-9" /> <path d="M15 21l0 -3" /> <path d="M8 13l-2 -2" /> <path d="M8 12l2 -2" /> <path d="M8 21v-13" /> <path d="M5.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4z" />'
+};
+function activityIcon(key) {
+  return `<svg class="activity-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${activityShapes[key]}</svg>`;
+}
+function planPerson(key){
+  if(key==='walk'||key==='run')return activityIcon(key);
+  const pose={
+    cycle:'M5 14a4 4 0 1 0 .01 0M19 14a4 4 0 1 0 .01 0M12 18v-5l-4-2 5-4 3 4h4',
+    play:'M3 7l6 2 6-3M9 9l1 6-5 6M10 15l4 2 3-5M20 16a2.8 2.8 0 1 0 .01 0',
+    stroll:'M6 12l2-5h3l2 5h4M10 7v8l3 6M10 15l-4 6M16 13q2-3 3 0v8'
+  };
+  return `<svg class="activity-symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="${key==='cycle'?15:10}" cy="3" r="1.5" fill="currentColor"/><path d="${pose[key]}"/></svg>`;
+}
+function bindTimeline(rows,duration) {
+  const box=main.querySelector('.plan-timeline');
+  if(!box || !rows.length)return;
+  const scene=box.querySelector('.plan-scene');
+  const bars=box.querySelector('.plan-bars');
+  const slider=box.querySelector('input');
+  const peak=Math.max(1,...rows.map(r=>r.aqi??0));
+  bars.innerHTML=rows.map(r=>`<i ${tint(r.aqi)} title="${esc(date(r.at))} · AQI ${num(r.aqi)}"><span style="height:${Number.isFinite(r.aqi)?Math.max(3,100*r.aqi/peak):0}%"></span></i>`).join('');
+  slider.max=Math.max(0,rows.length-duration);
+  slider.disabled=rows.length<=duration;
+  const start=state.planResult?.start;
+  slider.value=Math.max(0,rows.findIndex(r=>Date.parse(r.at)===Date.parse(start)));
+  const show=v=>Number.isFinite(v)?num(v):'—';
+  function paint(){
+    const i=+slider.value,r=rows[i],windowRows=rows.slice(i,i+duration);
+    const complete=windowRows.length===duration && windowRows.every((x,k)=>Number.isFinite(x.aqi)&&Date.parse(x.at)===Date.parse(r.at)+k*3600000);
+    const worst=complete?Math.max(...windowRows.map(x=>x.aqi)):null;
+    const h=parseInt(hour(r.at),10);
+    scene.dataset.sky=h<6||h>=19?'night':h<8||h>=17?'dusk':'day';
+    scene.querySelector('.plan-reading').innerHTML=`<small>${esc(date(r.at))}</small><small>${planText('windowWorst')} · AQI</small><strong>${show(worst)}</strong>${complete?badge(worst):planText('noForecast')}`;
+    scene.querySelector('.plan-weather').innerHTML=`<span>${show(r.temp)} °C</span><span>${planText('wind')} · ${show(r.wind)} km/h</span><span>${planText('rain')} · ${show(r.rain)}%</span>`;
+    slider.setAttribute('aria-valuetext',date(r.at)+' · AQI '+show(worst));
+    Array.from(bars.children).forEach((bar,k)=>bar.classList.toggle('chosen',k>=i&&k<i+duration));
+  }
+  slider.oninput=paint;
+  function seek(e){
+    const rect=bars.getBoundingClientRect();
+    slider.value=Math.floor((e.clientX-rect.left)*rows.length/rect.width);
+    paint();
+  }
+  bars.onpointerdown=e=>{bars.setPointerCapture(e.pointerId);seek(e)};
+  bars.onpointermove=e=>{if(bars.hasPointerCapture(e.pointerId))seek(e)};
+  paint();
+}
+
+function timelineMarkup(rows){
+  if(!rows.length)return '';
+  return `<div class="plan-timeline">
+    <div class="plan-scene">
+      <svg class="sky" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="plannerSky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#2d78c4"/><stop id="s2" offset="1" stop-color="#a9d6f5"/></linearGradient></defs>
+    <rect width="1000" height="300" fill="url(#plannerSky)"/>
+    <circle class="orb" id="orb" cx="500" cy="70" r="26" fill="#ffd86b"/>
+    <path d="M330 250 560 105q14-8 28 2l60 52 70-30q12-5 22 3l190 118z" fill="#5d7fa8" opacity=".8"/>
+    <path d="m522 129 38-24q14-8 28 2l33 29-20-5-14 12-22-15-19 8z" fill="#fff" opacity=".9"/>
+    <path d="M0 245q170-70 360-20t330 0 310-10v85H0z" fill="#2f6b72"/>
+    <path d="M0 270q220-40 450-5t550-10v45H0z" fill="#1d4a55"/>
+    <rect class="haze" id="haze" width="1000" height="300" fill="#c9a26b" opacity="0"/>
+  </svg>
+      <div class="plan-reading"></div><div class="plan-weather"></div>
+      <div class="plan-figure">${planPerson(state.activity)}${planText(state.activity)}</div>
+    </div>
+    <div class="card plan-hours">
+      <h2>${say('Ժամային կանխատեսում','Hourly forecast')} · AQI</h2>
+      <p class="muted">${say('Ընտրեք մեկնարկի ժամը՝ պայմանները համեմատելու համար։','Select a start time to compare conditions.')}</p>
+      <div class="plan-bars"></div>
+      <input type="range" min="0" step="1" aria-label="${say('Մեկնարկի ժամը','Start time')}">
+      <div class="plan-axis">${rows.filter((_,i)=>i===0||i===rows.length-1||i%12===0&&i<rows.length-5).map(r=>`<span>${hour(r.at)}</span>`).join('')}</div>
+    </div></div>`;
+}
+
 function plannerMarkup() {
   if (!state.user) {
     return `<section class="page-head"><div><h1>${planText('planner')}</h1><p class="lede">${planText('planIntro')}</p></div></section>
@@ -629,21 +710,21 @@ function plannerMarkup() {
       </div>
       <fieldset class="activity-set">
         <legend>${planText('activity')}</legend>
-        <div class="chip-grid">${['walk','run','cycle','play','stroll'].map(key => `<button type="button" class="chip" data-activity="${key}" aria-pressed="${state.activity === key}">${planText(key)}</button>`).join('')}</div>
+        <div class="chip-grid">${['walk','run','cycle','play','stroll'].map(key => `<button type="button" class="chip" data-activity="${key}" aria-pressed="${state.activity === key}">${activityIcon(key)}${planText(key)}</button>`).join('')}</div>
       </fieldset>
-      <label class="field"><span>${planText('duration')}</span>
-        <select id="plan-duration">${[1, 2, 3, 4].map(value => `<option value="${value}" ${(state.duration??1) === value ? 'selected' : ''}>${value} ${say('ժամ', 'hours')}</option>`).join('')}</select>
-      </label>
-      <label class="switch-row">
+      <fieldset class="activity-set"><legend>${planText('duration')}</legend>
+        <div class="plan-seg">${[1,2,3,4].map(n=>`<button type="button" data-duration="${n}" aria-pressed="${(state.duration??1)===n}">${n} ${say('ժ','h')}</button>`).join('')}</div>
+      </fieldset><label class="switch-row">
         <input type="checkbox" id="sensitive" ${state.sensitive || profileSensitive ? 'checked' : ''} ${profileSensitive ? 'disabled' : ''}>
         <span><strong>${planText('sensitivity')}</strong><small>${profileSensitive ? say('Միացված է ձեր պրոֆիլից։', 'Enabled from your profile.') : say('Ավելի զգույշ AQI սահմաններ։', 'Apply stricter AQI limits.')}</small></span>
       </label>
       ${link('profile',planText('profile'))}
       <button class="btn btn-ink btn-block" type="button" id="calculate-plan" ${state.planning || !rows.length ? 'disabled' : ''}>${state.planning ? planText('calculating') : planText('calculate')}</button>
       ${!rows.length ? `<p class="small muted">${state.forecastState === 'loading' ? planText('loading') : planText('noForecast')}</p>` : ''}
+      <div aria-live="polite">${planResultMarkup()}</div>
     </section>
     <section class="card plan-result" aria-live="polite" ${tint(state.planResult?.worstAqi)}>
-      ${planResultMarkup()}
+      ${timelineMarkup(hours())}
     </section>
   </div>`;
 }
@@ -651,19 +732,42 @@ function plannerMarkup() {
 function planResultMarkup() {
   if (state.planError) return `<div class="empty-state"><span>${icon('info')}</span><p>${planText('planFailed')}</p></div>`;
   if (state.planning) return `<div class="empty-state"><span class="spinner"></span><p>${planText('calculating')}</p></div>`;
-  if (state.planResult === undefined) return `<div class="empty-state"><span>${icon('target')}</span><p>${planText('planEmpty')}</p></div>`;
+  if (state.planResult === undefined) return '';
   if (state.planResult === null) return `<div class="empty-state"><span>${icon('info')}</span><p>${planText('planNone')}</p></div>`;
   const plan = state.planResult;
-  return `<p class="eyebrow">${planText('recommended')}</p>
-    <h2>${esc(date(plan.start))}</h2>
-    <p class="window-end">${icon('arrow')} ${esc(date(plan.end))}</p>
-    <div class="plan-facts">${badge(plan.worstAqi)}<span>${planText('windowWorst')}</span><strong>${num(plan.worstAqi)}</strong>${plan.sensitive ? `<span class="tag">${say('Զգայուն', 'Sensitive')}</span>` : ''}</div>
-    ${plan.caution ? `<p class="caution-note">${icon('info')} ${planText('cautionText')}</p>` : ''}
-    <div class="table-wrap"><table>
+  const range=esc(date(plan.start))+' – '+esc(hour(plan.end));
+  const peak=key=>Math.max(...plan.rows.map(r=>r[key]));
+  const details=[
+    [say('Ջերմաստիճան','Temperature'),num(Math.min(...plan.rows.map(r=>r.temp)))+' – '+num(peak('temp'))+' °C'],
+    [planText('wind'),num(peak('wind'))+' km/h'],
+    [planText('rain'),num(peak('rain'))+'%',peak('rain')],
+    [planText('humidity'),num(peak('humidity'))+'%',peak('humidity')]
+  ];
+  return `<div class="plan-brief"><div><small>${planText('recommended')}</small><strong>${range}</strong></div>
+    <button type="button" class="btn btn-small" id="plan-more">${say('Մանրամասն','Details')} ›</button></div>
+    <dialog class="plan-dialog" aria-labelledby="plan-title">
+      <div class="plan-top"><button type="button" aria-label="${say('Փակել','Close')}" class="plan-close">×</button>
+        <p class="eyebrow">${say('Ինչո՞ւ հենց այս ժամը','Why this time')}</p>
+        <h2 id="plan-title">${range}</h2>
+        <p class="muted">${esc(selectedName())} · ${planText(state.activity)} · ${plan.rows.length} ${say('ժ','h')}${plan.sensitive?' · '+planText('sensitivity'):''}</p>
+        <div class="plan-seg"><button type="button" aria-pressed="true">${say('Պայմաններ','Conditions')}</button><button type="button" aria-pressed="false">${say('Ժամերով','Hourly')}</button></div>
+      </div>
+      <div class="plan-pane">
+        <div class="plan-score" ${tint(plan.worstAqi)}>
+          <div class="plan-ring"><b>${num(plan.worstAqi)}</b><small>US AQI</small></div>
+          <div><small>${planText('windowWorst')}</small><h3>${catLabel(plan.worstAqi)}</h3>
+          <p>${plan.caution?planText('cautionText'):say('Պլանավորիչը համեմատել է ընտրված տևողությամբ միջակայքերի օդի որակն ու եղանակը։','The planner compared air quality and weather across windows of this duration.')}</p></div>
+        </div>
+        <h3>${say('Եղանակային պայմաններ','Weather conditions')}</h3>
+        <small>${say('Ջերմաստիճանի միջակայքը և մյուս ցուցանիշների առավելագույն արժեքները։','Temperature range and peak values for other measures.')}</small>
+        ${details.map(([label,value,pct])=>`<div class="plan-factor"><span>${label}</span><b>${value}</b>${pct==null?'':`<meter min="0" max="100" value="${pct}" aria-label="${label}"></meter>`}</div>`).join('')}
+      </div>
+      <div class="plan-pane" hidden>
+<div class="table-wrap"><table>
       <thead><tr><th>${planText('time')}</th><th>AQI</th><th>°C</th><th>${planText('rain')}</th><th>${planText('wind')}</th><th>${planText('humidity')}</th></tr></thead>
       <tbody>${plan.rows.map(row => `<tr><td>${esc(hour(row.at))}</td><td>${num(row.aqi)}</td><td>${num(row.temp)}</td><td>${num(row.rain)}%</td><td>${num(row.wind)} km/h</td><td>${num(row.humidity)}%</td></tr>`).join('')}</tbody>
     </table></div>
-    <p class="source">${say('Առաջարկը հիմնված է կանխատեսման վրա և մոտավոր է։', 'The result is based on the forecast and is a precautionary comparison.')} · <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">CAMS</a> · <a href="https://www.airnow.gov/aqi/aqi-basics/using-air-quality-index/" target="_blank" rel="noopener">US EPA</a></p>`;
+    </div><p class="source">${say('Առաջարկը հիմնված է կանխատեսման վրա և մոտավոր է։', 'The result is based on the forecast and is a precautionary comparison.')} · <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">CAMS</a> · <a href="https://www.airnow.gov/aqi/aqi-basics/using-air-quality-index/" target="_blank" rel="noopener">US EPA</a></p></dialog>`;
 }
 
 function planner(){
@@ -671,6 +775,19 @@ function planner(){
   if(!state.user)return;
   const rows=hours();
   const duration=state.duration??1;
+  bindTimeline(rows,duration);
+  const dlg=main.querySelector('.plan-dialog');
+  if(dlg){
+    const tabs=dlg.querySelectorAll('.plan-seg button');
+    const panes=dlg.querySelectorAll('.plan-pane');
+    tabs.forEach((tab,i)=>tab.onclick=()=>{
+      tabs.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(i===k)));
+      panes.forEach((pane,k)=>pane.hidden=i!==k);
+      dlg.scrollTop=0;
+    });
+    main.querySelector('#plan-more').onclick=()=>{tabs[0].click();dlg.showModal()};
+    dlg.querySelector('.plan-close').onclick=()=>dlg.close();
+  }
   const calculate=main.querySelector('#calculate-plan');
   calculate.onclick=async event=>{
     event.preventDefault();
@@ -689,7 +806,7 @@ function planner(){
       if(error.status===401)state.user=null;
       else state.planError=true;
     }finally{
-      if(version===planVersion){state.planning=false;refresh();}
+      if(version===planVersion){state.planning=false;refresh();main.querySelector("#plan-more")?.click();}
     }
   };
 }
@@ -1077,9 +1194,11 @@ function refresh(){
   };
   main.querySelectorAll('[data-history-index]').forEach(button=>{button.onpointerenter=()=>inspect(button);button.onclick=()=>inspect(button);button.onfocus=()=>inspect(button);});
   main.querySelectorAll('[data-activity]').forEach(button=>button.onclick=()=>{state.activity=button.dataset.activity;clearPlan();refresh();main.querySelector('[data-activity="'+state.activity+'"]')?.focus();});
-  const durationSelect=main.querySelector('#plan-duration');
-  if(durationSelect)durationSelect.onchange=()=>{state.duration=Number(durationSelect.value);clearPlan();refresh();};
-  const sensitive=main.querySelector('#sensitive');
+  main.querySelectorAll('[data-duration]').forEach(button=>button.onclick=()=>{
+    state.duration=Number(button.dataset.duration);
+    clearPlan();refresh();
+    main.querySelector('[data-duration="'+state.duration+'"]')?.focus();
+  });  const sensitive=main.querySelector('#sensitive');
   if(sensitive)sensitive.onchange=()=>{state.sensitive=sensitive.checked;clearPlan();refresh();};
   const logout=document.querySelector('#logout');
   if(logout)logout.onclick=async()=>{
