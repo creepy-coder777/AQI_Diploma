@@ -61,6 +61,7 @@ export function coordinatePlot(container,rows,{label,color,detail,dots,notice,li
     button.style.left=(5+90*(row.lon-bounds.west)/(bounds.east-bounds.west))+'%';
     button.style.top=(5+78*(bounds.north-row.lat)/(bounds.north-bounds.south))+'%';
     button.style.backgroundColor=color(row);
+    button.style.color=row.aqi>150?'#fff':'#101c24';
     button.title=label(row);button.setAttribute('aria-label',label(row));
     button.textContent=dots(row);button.onclick=()=>{show(row);onSelect?.(row);};
     container.append(button);controls.set(row.id,button);

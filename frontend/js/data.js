@@ -1,4 +1,4 @@
-const settings = { apiBase: document.querySelector('meta[name=airmenia-api-base]')?.content.trim() ?? '' };
+const settings = { apiBase: document.querySelector('meta[name=shunch-api-base]')?.content.trim() ?? '' };
 
 async function json(url, options) {
   const response = await fetch(url,{signal:AbortSignal.timeout(12000),...options});
@@ -27,7 +27,7 @@ export const send = (path,method,body) => api(path,{
 export const air = (lat,lon) => hourlyCache('air/'+lat+'/'+lon,()=>{
   const parameters=new URLSearchParams({latitude:lat,longitude:lon,
     current:'us_aqi,pm2_5,pm10,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,us_aqi_pm2_5,us_aqi_pm10,us_aqi_carbon_monoxide,us_aqi_nitrogen_dioxide,us_aqi_sulphur_dioxide,us_aqi_ozone',
-    hourly:'us_aqi',forecast_days:3,timeformat:'unixtime'});
+    hourly:'us_aqi,pm2_5',forecast_days:3,timeformat:'unixtime'});
   return json('https://air-quality-api.open-meteo.com/v1/air-quality?'+parameters);
 });
 export const weather = (lat,lon) => hourlyCache('weather/'+lat+'/'+lon,()=>{

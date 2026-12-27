@@ -23,7 +23,7 @@ class ThesisPipelineTest(unittest.TestCase):
             self.assertEqual(a.target, source.loc[issue+(horizon-1)*pipeline.HOUR])
 
     def test_saved_inference_matches_batch_and_rejects_stale_data(self):
-        data = pd.read_csv(pipeline.OUT / "processed_pm25.csv", parse_dates=["timestamp"])
+        data = pd.read_csv(pipeline.OUT / "processed_pm25.csv", parse_dates=["timestamp"], low_memory=False)
         run = pd.read_csv(pipeline.OUT / "test_predictions.csv",
                           parse_dates=["issue_utc"])
         for (city, horizon), part in run.loc[run.selected].groupby(["city", "horizon"]):

@@ -1,3 +1,28 @@
-.airmenia/
+.shunch/
 __pycache__/
 
+
+.airmenia/
+.venv/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+*.sqlite3*
+*.db
+*.log
+/node.xml
+/python.xml
+/test-results/
+/playwright-report/
+.coverage
+htmlcov/
+
+# Generated locally or rebuilt by CI from the verified source exports
+/model_artifacts/thesis_pm25/v2/*.joblib
+/data/processed/thesis_pm25/v2/processed_pm25.csv
+/data/processed/thesis_pm25/v2/test_predictions.csv
+/data/processed/thesis_pm25/legacy_replay/
+/model_artifacts/thesis_pm25/legacy_replay/

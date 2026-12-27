@@ -1,4 +1,4 @@
-"""Run Airmenia and forward documented public AirQuality.am requests."""
+"""Run Shunch and forward documented public AirQuality.am requests."""
 import argparse
 import json
 import re
@@ -40,7 +40,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self.respond(cached[1])
         request = Request(
             f"https://airquality.am/{locale}/air-quality-app/v1/{resource}",
-            headers={"User-Agent": "Airmenia-AQI-Diploma/1.0", "Accept": "application/json"},
+            headers={"User-Agent": "Shunch-AQI-Diploma/1.0", "Accept": "application/json"},
         )
         try:
             with urlopen(request, timeout=8) as response:
@@ -75,5 +75,5 @@ if __name__ == "__main__":
     options = parser.parse_args()
     handler = partial(Handler, directory=str(Path(__file__).resolve().parent))
     with ThreadingHTTPServer((options.bind, options.port), handler) as server:
-        print(f"Airmenia: http://{options.bind}:{options.port}/", flush=True)
+        print(f"Shunch: http://{options.bind}:{options.port}/", flush=True)
         server.serve_forever()
