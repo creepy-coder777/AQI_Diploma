@@ -33,13 +33,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .switch-row small { color: var(--muted); font-size: .68rem; }
 .plan-result { min-height: 280px; border-top: 4px solid var(--aq, #b2c8dc); }
 .plan-result h2 { margin-top: 4px; font-size: clamp(21px, 2.2vw, 28px); overflow-wrap: anywhere; }
-.window-end { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--ink-2); font-size: .86rem; font-weight: 650; }
-.window-end .icon { color: var(--muted); }
-.plan-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; padding: 10px 12px; border-radius: 11px; background: color-mix(in srgb, var(--aq, #b2c8dc) 9%, var(--card)); }
 .plan-facts > span:not(.cat-pill):not(.tag) { color: var(--muted); font-size: .72rem; }
-.plan-facts strong { font-size: 1.15rem; margin-inline-start: auto; }
-.caution-note { display: flex; gap: 7px; padding: 9px 11px; border-radius: 10px; background: #f8ecd4; color: #744b09; font-size: .78rem; }
-.duration-quick { display: flex; gap: 5px; }
 .auth-gate { max-width: 660px; display: grid; justify-items: start; gap: 10px; }
 .gate-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-deep); }
 .auth-gate h2 { font-size: 26px; }
@@ -49,7 +43,6 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .auth-shell { display: grid; place-items: center; padding: 16px 0 34px; }
 .auth-card { width: min(100%, 590px); padding: clamp(22px, 3vw, 36px); }
 .auth-brand { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px; color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
-.auth-brand .brand-mark { width: 30px; height: 30px; }
 .auth-card h1 { font-size: clamp(27px, 3vw, 35px); margin-top: 4px; }
 .auth-card form { display: grid; gap: 12px; margin-top: 18px; }
 .health-details { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; background: #f6faff; }
@@ -164,7 +157,6 @@ h1,.page-head h1 {font-family:"Noto Serif Armenian",Georgia,serif;letter-spacing
   .question {border-radius:0}
   #report .report-body [data-locate],#report .report-body .tabs {display:none}
   #report .report-body {overflow-wrap:anywhere}
-  .plan-facts .tag {padding:4px 8px;border-radius:10px;background:var(--card)}
   .btn-ink:hover,button.primary:hover,.utilities a[href="#register"]:hover {background:#1865a8}
 }
 
@@ -181,8 +173,6 @@ h1,.page-head h1 {font-family:"Noto Serif Armenian",Georgia,serif;letter-spacing
 #language,.account-chip {display:inline-flex;align-items:center;gap:4px;padding:4px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none}
 #language span,.account-chip b {padding:7px 9px;border-radius:28px}
 html[lang=hy] #language [lang=hy],html[lang=en] #language [lang=en],.account-chip b {color:var(--paper);background:var(--ink)}
-.account-chip b {display:grid;place-items:center;width:32px;height:32px;background:var(--blue)}
-.account-chip span {max-width:108px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;margin:0 9px 0 4px}
 .header-inner .button {display:inline-flex;align-items:center;padding:7px 14px}
 .identity input {font-size:1rem}
 @media(max-width:1160px){
@@ -213,7 +203,6 @@ main .history {background:var(--card);border-top:1px solid var(--line)}
 .history h3 {padding-top:20px;border-top:1px solid var(--line);margin-top:20px}
 .pollutant-details summary,.pollutant-details dd {color:var(--ink-2)}
 @media screen {
-  [data-theme=dark] .caution-note {color:#ffe6ab;background:#4a391f}
   [data-theme=dark] .badge,[data-theme=dark] .aqi-chip,[data-theme=dark] .calendar-cell {color:var(--ink);background:color-mix(in srgb,var(--aq) 15%,var(--card))}
   [data-theme=dark] :is(.tab,.button,button):hover:not(.primary,.bar,.chip,.btn-ink,.plot-point,.aq-marker) {background:var(--accent-soft);color:var(--ink)}
 }
@@ -284,10 +273,6 @@ main[data-page=planner]:has(.auth-gate) {display:grid;align-content:center;justi
 .key-panel {display:grid;gap:12px;margin:16px 0 20px}
 .key-panel p {font-size:.92rem;color:var(--muted)}
 .map-foot .aq-key {grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
-.breakdown h2 {margin-top:6px}
-.shares {margin:20px 0 24px;display:grid;gap:14px}
-.shares>div {display:grid;grid-template-columns:minmax(140px,28%) 1fr 4ch 7ch;align-items:center;gap:16px;font-variant-numeric:tabular-nums;font-size:.94rem}
-.shares b,.shares span:last-child {text-align:right}
 .track {background:var(--accent-soft);height:12px;border-radius:8px}
 .track i {display:block;height:100%;background:var(--aq);border-radius:inherit}
 .tip-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:16px;margin-top:20px}
@@ -429,7 +414,6 @@ main[data-page=planner]:has(.auth-gate) {display:grid;align-content:center;justi
 .plan-bars .chosen{opacity:1;background:var(--accent-soft);border-radius:6px;box-shadow:0 4px var(--accent)}
 .plan-hours input[type=range]{width:100%;accent-color:var(--accent);margin:14px 0 4px;padding:0;min-height:0;cursor:pointer}
 .plan-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
-.plan-summary .table-wrap{overflow:auto}
 @media(max-width:550px){.plan-scene{min-height:360px;flex-wrap:wrap}.plan-weather{display:flex;flex-wrap:wrap}.plan-figure .activity-symbol{width:44px;height:44px}}
 
 .plan-form .activity-symbol {display:block;width:23px;height:23px;flex:none}

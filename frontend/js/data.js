@@ -1,4 +1,4 @@
-const settings = { apiBase: document.querySelector('meta[name=airmenia-api-base]')?.content.trim() ?? '' };
+const settings = { apiBase: document.querySelector('meta[name=shunch-api-base]')?.content.trim() ?? '' };
 
 async function json(url, options) {
   const response = await fetch(url,{signal:AbortSignal.timeout(12000),...options});

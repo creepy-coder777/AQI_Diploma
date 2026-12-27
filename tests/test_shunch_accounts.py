@@ -1,6 +1,5 @@
 import importlib
 import json
-import sys
 import threading
 from datetime import datetime, timedelta, timezone
 from functools import partial
@@ -69,3 +68,21 @@ def test_registered_planner_flow(tmp_path, monkeypatch):
             server.shutdown()
             thread.join()
 
+
+
+def test_account_directory_upgrade(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "frontend"))
+    accounts = importlib.import_module("accounts")
+    monkeypatch.delenv("SHUNCH_ACCOUNTS_DB", raising=False)
+    monkeypatch.delenv("AIRMENIA_ACCOUNTS_DB", raising=False)
+    old = tmp_path / ".airmenia" / "accounts.sqlite3"
+    old.parent.mkdir()
+    old.write_bytes(b"preserve")
+    current = accounts.account_path(tmp_path)
+    assert current == tmp_path / ".shunch" / old.name
+    assert current.read_bytes() == b"preserve"
+    assert accounts.account_path(tmp_path) == current
+    monkeypatch.setenv("AIRMENIA_ACCOUNTS_DB", str(old))
+    assert accounts.account_path(tmp_path) == old
+    monkeypatch.setenv("SHUNCH_ACCOUNTS_DB", str(current))
+    assert accounts.account_path(tmp_path) == current

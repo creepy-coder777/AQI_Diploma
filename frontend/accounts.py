@@ -1,4 +1,4 @@
-"""Local Airmenia accounts and authenticated activity planning."""
+"""Local Shunch accounts and authenticated activity planning."""
 import hashlib
 import hmac
 import json
@@ -12,9 +12,22 @@ from datetime import datetime, timedelta, timezone
 from http.cookies import SimpleCookie, CookieError
 from pathlib import Path
 
-DATABASE = Path(os.environ.get("AIRMENIA_ACCOUNTS_DB", Path(__file__).resolve().parents[1] / ".airmenia" / "accounts.sqlite3"))
+def account_path(root):
+    configured = os.getenv("SHUNCH_ACCOUNTS_DB") or os.getenv("AIRMENIA_ACCOUNTS_DB")
+    if configured:
+        return Path(configured)
+    current = root / ".shunch"
+    legacy = root / ".airmenia"
+    if (legacy / "accounts.sqlite3").exists():
+        if current.exists():
+            raise RuntimeError("Both account directories exist. Set SHUNCH_ACCOUNTS_DB explicitly.")
+        legacy.rename(current)
+    return current / "accounts.sqlite3"
+
+
+DATABASE = account_path(Path(__file__).resolve().parents[1])
 FIELDS = ("asthma", "copd", "cardiovascular", "allergies", "pregnancy", "children", "elderly")
-COOKIE = "airmenia_session"
+COOKIE = "shunch_session"
 LIFETIME = 86400 * 7
 
 

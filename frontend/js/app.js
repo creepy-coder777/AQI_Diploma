@@ -1,3 +1,4 @@
+import {readLanguage} from './language.js';
 import {coordinatePlot} from './visual-fallback.js';
 import * as data from './data.js';
 import {copy} from './copy.js';
@@ -5,7 +6,7 @@ import {pollutants,categories,category,guidance,csv} from './domain.js';
 import {regions,catalog,locate,distance,observed,modeled,historyRows,forecastRows} from './monitor.js';
 
 const main=document.querySelector('main');
-const state={language:localStorage.getItem('airmenia.language')==='en'?'en':'hy',regions,stations:[],
+const state={language:readLanguage(),regions,stations:[],
   selection:null,status:'initial',period:'hour',metric:'aqi',activity:'walk',sensitive:false,user:null};
 let map, selectedMarker, mapElement, markers, loadVersion=0, locationVersion=0, refreshTimer;
 let catalogTask;
@@ -1124,7 +1125,7 @@ function refresh(){
     <button data-theme-toggle></button></div></details>`;
   document.querySelector('#language').onclick=()=>{
     state.language=hy()?'en':'hy';
-    localStorage.setItem('airmenia.language',state.language);
+    localStorage.setItem('shunch.language',state.language);
     lastMapCatalog=null;
     refresh();
     document.querySelector('#language').focus();
