@@ -21,12 +21,26 @@ from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data/raw/airquality_am"
-OUT = ROOT / "data/processed/thesis_pm25"
-MODELS = ROOT / "model_artifacts/thesis_pm25"
+OUT = ROOT / "data/processed/thesis_pm25/v2"
+MODELS = ROOT / "model_artifacts/thesis_pm25/v2"
 HOUR = pd.Timedelta(hours=1)
 HORIZONS = (1, 6, 12, 24)
 ZONE = "Asia/Yerevan"
 CITIES = ("yerevan", "gyumri")
+
+
+def metadata_json(value):
+    """Preserve NaN parameter names as strings in standards-compliant JSON."""
+    def normalize(item):
+        if isinstance(item, dict):
+            return {key: normalize(val) for key, val in item.items()}
+        if isinstance(item, (list, tuple)):
+            return [normalize(val) for val in item]
+        if isinstance(item, float) and np.isnan(item):
+            return "NaN"
+        return item
+
+    return json.dumps(normalize(value), default=str, allow_nan=False, indent=2)
 
 
 def write(frame, name):
@@ -123,19 +137,24 @@ def clean(raw):
     return clean_data
 
 
-def features(pm, horizon, delay=1):
+def features(pm, horizon, delay=1, *, extended=True):
     issue = pm.index
     target_bucket = issue + (horizon-1)*HOUR
     latest = pm.shift(delay+1)
     frame = pd.DataFrame(index=issue)
     for lag in (0, 1, 3, 6, 12, 24, 48, 168):
         frame[f"lag_{lag}"] = latest.shift(lag)
-    for window in (6, 24, 72):
+    for window in ((6, 12, 24, 72) if extended else (6, 24, 72)):
         rolling = latest.rolling(window, min_periods=(window+1)//2)
         frame[f"mean_{window}"] = rolling.mean()
         frame[f"count_{window}"] = latest.notna().rolling(window).sum()
-        if window != 72:
+        if extended or window != 72:
             frame[f"std_{window}"] = rolling.std()
+        if extended:
+            frame[f"min_{window}"] = rolling.min()
+            frame[f"max_{window}"] = rolling.max()
+    if extended:
+        frame["missing_24"] = 24 - frame.count_24
     frame["delta_3"] = frame.lag_0 - frame.lag_3
     local = target_bucket.tz_convert(ZONE)
     for label, position, period in (("hour", local.hour, 24), ("week", local.dayofweek, 7),
@@ -182,7 +201,7 @@ def experiment(clean_data):
         val_start = (first+pd.Timedelta(days=int(days*.70))).ceil("D")
         test_start = (first+pd.Timedelta(days=int(days*.85))).ceil("D")
         for horizon in HORIZONS:
-            frame = features(pm, horizon)
+            frame = features(pm, horizon, extended=False)
             cols = list(frame.columns[:frame.columns.get_loc("baseline_persistence")])
             frame["split"] = np.select(
                 [frame.target_ready_utc.lt(val_start),
@@ -223,7 +242,7 @@ def experiment(clean_data):
                 ("additional_delay_1h", pm, 2), ("additional_delay_3h", pm, 4),
                 ("periodic_6h_outage", pm.mask((np.arange(len(pm)) % (7*24)) < 6), 1),
                 ("periodic_24h_outage", pm.mask((np.arange(len(pm)) % (7*24)) < 24), 1)):
-                scenario_data = features(altered_pm, horizon, delay).reindex(test.index)
+                scenario_data = features(altered_pm, horizon, delay, extended=False).reindex(test.index)
                 available = scenario_data.lag_0.notna()
                 current = scenario_data.loc[available]
                 if chosen in fitted:
@@ -285,7 +304,7 @@ def figures(predictions, scores):
 
 def audit_weather():
     records = []
-    for path in sorted((OUT.parent / "system").glob("weather_snapshot_*.json")):
+    for path in sorted((ROOT / "data/processed/system").glob("weather_snapshot_*.json")):
         snapshot = json.loads(path.read_text(encoding="utf-8-sig"))
         received = pd.Timestamp(snapshot["received_at_utc"])
         if received.tzinfo is None:
@@ -310,7 +329,7 @@ def audit_weather():
     ]), "weather_audit")
 
 
-def predict_saved(city, horizon, history, issue):
+def predict_saved(city, horizon, history, issue, *, weather=None):
     """Predict at an aligned UTC hour from timezone-aware, published bucket observations."""
     if city not in CITIES or horizon not in HORIZONS:
         raise ValueError("Unsupported city or horizon")
@@ -322,7 +341,11 @@ def predict_saved(city, horizon, history, issue):
         raise ValueError("Expected timezone-aware bucket timestamps")
     if history.index.has_duplicates or not (history.index == history.index.floor("h")).all():
         raise ValueError("Expected unique, hour-aligned buckets")
-    artifact = joblib.load(MODELS / f"{city}_{horizon}h.joblib")
+    suffix = "_weather" if weather is not None else ""
+    try:
+        artifact = joblib.load(MODELS / f"{city}_{horizon}h{suffix}.joblib")
+    except FileNotFoundError:
+        return dict(city=city, horizon_hours=horizon, status="model_missing", pm25_ug_m3=None)
     delay = artifact["assumed_delay_hours"]
     latest = issue-(delay+1)*HOUR
     timeline = pd.date_range(issue-200*HOUR, issue, freq="h")
@@ -335,6 +358,18 @@ def predict_saved(city, horizon, history, issue):
                   expected_latest_bucket_utc=latest.isoformat(), model=artifact["selected"])
     if row.lag_0.isna().iloc[0]:
         return dict(result, status="stale_or_missing")
+    if weather is not None:
+        from .study import context, WEATHER
+        if (not isinstance(weather.index, pd.DatetimeIndex) or weather.index.tz is None
+                or weather.index.has_duplicates or not weather.index.equals(weather.index.floor("h"))):
+            raise ValueError("Expected unique timezone-aware weather hours")
+        required = WEATHER + ["avg_wind_direction"]
+        observed = weather[required].reindex(timeline).apply(pd.to_numeric, errors="raise")
+        observed = observed.where(np.isfinite(observed))
+        observed.loc[observed.index > latest] = np.nan
+        extra = context(observed.assign(pm10=np.nan,avg_no2=np.nan))
+        row = row.join(extra)
+        result["weather_missing"] = bool(row.weather_missing.iloc[0])
     if artifact["model"] is None:
         prediction = row[f'baseline_{artifact["selected"]}'].fillna(row.baseline_persistence).iloc[0]
     else:
@@ -342,7 +377,7 @@ def predict_saved(city, horizon, history, issue):
     return dict(result, status="ok", pm25_ug_m3=float(max(0, prediction)))
 
 
-def main():
+def legacy_replay():
     OUT.mkdir(parents=True, exist_ok=True)
     MODELS.mkdir(parents=True, exist_ok=True)
     raw, entries = load()
@@ -365,6 +400,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    OUT = OUT.parent / "legacy_replay"
+    MODELS = MODELS.parent / "legacy_replay"
+    legacy_replay()
 
 

@@ -73,9 +73,9 @@ def test_inference_contract(h, monkeypatch):
         m.predict_saved("gyumri",h,history,issue.tz_localize(None))
 
 
-def test_selection_by_validation_and_counts():
-    decisions = pd.read_csv(m.OUT / "selection.csv")
-    scores = pd.read_csv(m.OUT / "metrics.csv")
+def test_legacy_selection_by_validation_and_counts():
+    decisions = pd.read_csv(m.OUT.parent / "selection.csv")
+    scores = pd.read_csv(m.OUT.parent / "metrics.csv")
     assert len(decisions) == 8
     for city in m.CITIES:
         for h in m.HORIZONS:

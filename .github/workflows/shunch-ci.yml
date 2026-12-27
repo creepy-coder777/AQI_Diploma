@@ -27,7 +27,7 @@ jobs:
             node.log
   python:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
         with:
@@ -41,6 +41,10 @@ jobs:
       - name: Install Chromium and system dependencies
         shell: bash
         run: python -m playwright install --with-deps chromium 2>&1 | tee -a setup.log
+      - name: Rebuild PM2.5 models from verified hourly sources
+        run: |
+          python -m backend.forecasting.study
+          python -m backend.forecasting.daily
       - name: API, database, browser, data and forecast tests
         shell: bash
         run: |
